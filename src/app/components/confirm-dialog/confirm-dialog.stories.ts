@@ -1,18 +1,17 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { ConfirmService } from '../../services/confirm/confirm.service';
+import { ButtonComponent } from '../button/button.component';
 import { ConfirmDialogComponent } from './confirm-dialog.component';
 
 @Component({
   selector: 'story-confirm',
-  imports: [ConfirmDialogComponent],
+  imports: [ButtonComponent, ConfirmDialogComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div style="display:flex;flex-wrap:wrap;gap:12px">
-      <button type="button" class="m-btn" (click)="ask()"><span>Confirmer une commande</span></button>
-      <button type="button" class="m-btn m-btn-danger m-btn-outlined" (click)="remove()">
-        <span>Supprimer un design</span>
-      </button>
+      <m-button (click)="ask()">Confirmer une commande</m-button>
+      <m-button severity="danger" variant="outlined" (click)="remove()">Supprimer un design</m-button>
     </div>
     <p role="status" style="margin-top:12px">{{ answer() }}</p>
     <m-confirm-dialog />

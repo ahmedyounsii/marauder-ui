@@ -1,10 +1,25 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-bottom-drawer overrides them
+:where(:host) {
+  /* --m-bottom-drawer-padding and --m-bottom-drawer-radius take a single value */
+  --m-bottom-drawer-padding: 15px;
+  --m-bottom-drawer-radius: var(--m-card-radius);
+  --m-bottom-drawer-max-height: 100dvh;
+  --m-bottom-drawer-background: var(--m-surface-0);
+  --m-bottom-drawer-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  --m-bottom-drawer-backdrop: rgba(0, 0, 0, 0.4);
+  --m-bottom-drawer-handle-padding: 10px 0 6px;
+  --m-bottom-drawer-handle-width: 40px;
+  --m-bottom-drawer-handle-height: 5px;
+  --m-bottom-drawer-handle-color: var(--m-surface-300);
+}
+
 @mixin drawer {
   .bottom-drawer-backdrop {
     display: block;
     position: fixed;
     inset: 0;
     z-index: 1000;
-    background: rgba(0, 0, 0, 0.4);
+    background: var(--m-bottom-drawer-backdrop);
     animation: backdrop-in 0.2s ease-out;
   }
 
@@ -15,11 +30,12 @@
     bottom: 0;
     z-index: 1001;
     height: auto;
-    max-height: calc(100dvh - var(--m-header-height, 60px));
-    padding: 0 15px calc(15px + env(safe-area-inset-bottom, 0px));
-    border-radius: var(--m-card-radius) var(--m-card-radius) 0 0;
-    background: var(--m-surface-0);
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+    max-height: var(--m-bottom-drawer-max-height);
+    padding: 0 var(--m-bottom-drawer-padding)
+      calc(var(--m-bottom-drawer-padding) + env(safe-area-inset-bottom, 0px));
+    border-radius: var(--m-bottom-drawer-radius) var(--m-bottom-drawer-radius) 0 0;
+    background: var(--m-bottom-drawer-background);
+    box-shadow: var(--m-bottom-drawer-shadow);
     display: flex;
     flex-direction: column;
     transition: transform 0.2s ease-out;
@@ -41,13 +57,13 @@
   .bottom-drawer-handle {
     display: flex;
     justify-content: center;
-    padding: 10px 0 6px;
+    padding: var(--m-bottom-drawer-handle-padding);
 
     span {
-      width: 40px;
-      height: 5px;
-      border-radius: var(--m-tags-radius);
-      background: var(--m-surface-400);
+      width: var(--m-bottom-drawer-handle-width);
+      height: var(--m-bottom-drawer-handle-height);
+      border-radius: 14px;
+      background: var(--m-bottom-drawer-handle-color);
     }
   }
 

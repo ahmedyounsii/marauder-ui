@@ -10,6 +10,8 @@
     "clear": "Clear",
     "loading": "Loading...",
     "yes": "Yes",
+    "expand": "Expand",
+    "collapse": "Collapse",
     "no": "No"
   },
   "confirm": {
@@ -38,6 +40,14 @@
   },
   "chat": {
     "view": "View"
+  },
+  "country": {
+    "label": "Country",
+    "placeholder": "Choose a country"
+  },
+  "currency": {
+    "label": "Currency",
+    "placeholder": "Choose a currency"
   },
   "theme": {
     "menu": "Appearance",

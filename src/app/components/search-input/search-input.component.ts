@@ -5,14 +5,14 @@ import {
   OnDestroy,
   Output,
 } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { InputComponent } from '../input/input.component';
 
 // Wait for a pause in the typing before searching, instead of one request per key
 const DEBOUNCE_MS = 300;
 
 @Component({
     selector: 'm-search-input',
-    imports: [FormsModule],
+    imports: [InputComponent],
     templateUrl: './search-input.component.html',
     styleUrl: './search-input.component.scss'
 })

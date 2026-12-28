@@ -10,6 +10,8 @@
     "clear": "Effacer",
     "loading": "Chargement...",
     "yes": "Oui",
+    "expand": "Déplier",
+    "collapse": "Replier",
     "no": "Non"
   },
   "confirm": {
@@ -38,6 +40,14 @@
   },
   "chat": {
     "view": "Voir"
+  },
+  "country": {
+    "label": "Pays",
+    "placeholder": "Choisir un pays"
+  },
+  "currency": {
+    "label": "Devise",
+    "placeholder": "Choisir une devise"
   },
   "theme": {
     "menu": "Apparence",

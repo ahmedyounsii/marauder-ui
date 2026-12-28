@@ -22,7 +22,6 @@ const EDGE = 8;
 // Rendered in the browser top layer (native popover), so no overflow / transform / z-index of an
 // ancestor clips it, while its content keeps the styles of the component that declares it.
 // Closes on outside click, Escape and resize; follows the trigger on scroll.
-// Padding can be overridden by the parent: --m-popover-padding
 @Component({
     selector: 'm-popover',
     templateUrl: './popover.component.html',
@@ -127,7 +126,8 @@ export class PopoverComponent {
     event.preventDefault();
     const anchor = this.anchor;
     this.hide();
-    anchor?.focus();
+    // The trigger may be a component holding the button (m-button)
+    (anchor?.querySelector<HTMLElement>('button, a') ?? anchor)?.focus();
   };
 
   private onScroll = () => this.position();

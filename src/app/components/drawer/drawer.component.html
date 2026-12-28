@@ -11,14 +11,7 @@
     <div class="drawer-header-content">
       <ng-content select="[drawerHeader]" />
     </div>
-    <button
-      type="button"
-      class="m-btn-close"
-      [attr.aria-label]="'common.close' | translate"
-      (click)="close()"
-    >
-      <i class="mi mi-close"></i>
-    </button>
+    <m-button severity="secondary" variant="text" size="xs" iconOnly icon="mi mi-close" [ariaLabel]="'common.close' | translate" (click)="close()" />
   </div>
   <div class="drawer-body">
     <ng-content />

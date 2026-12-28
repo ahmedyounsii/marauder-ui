@@ -1,4 +1,5 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
@@ -7,6 +8,7 @@ import {
   ElementRef,
   forwardRef,
   inject,
+  input,
   Input,
   signal,
   TemplateRef,
@@ -16,6 +18,9 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { PopoverComponent } from '../popover/popover.component';
+
+// Options drawn at a time with [lazy]
+const PAGE = 30;
 
 let nextId = 0;
 
@@ -66,6 +71,8 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   @Input() inputId?: string;
   // Stretches the field to the available width
   @Input() fluid = false;
+  // Long lists: draws the first options only, then the next ones while scrolling
+  readonly lazy = input(false, { transform: booleanAttribute });
 
   readonly itemTpl = contentChild<TemplateRef<{ $implicit: T }>>('item');
   readonly selectedItemTpl = contentChild<TemplateRef<{ $implicit: T }>>('selectedItem');
@@ -82,11 +89,25 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   readonly visibleOptions = computed(() => {
-    const query = this.query().trim().toLowerCase();
+    const query = searchable(this.query().trim());
     const options = this.optionList();
     if (!query) return options;
-    return options.filter((o) => this.text(o).toLowerCase().includes(query));
+    // First the ones with a word that starts with the search: "yen" is not "paraguayen"
+    const starts: T[] = [];
+    const others: T[] = [];
+    for (const option of options) {
+      const text = searchable(this.text(option));
+      if (text.startsWith(query) || text.includes(` ${query}`)) starts.push(option);
+      else if (text.includes(query)) others.push(option);
+    }
+    return [...starts, ...others];
   });
+
+  // The ones in the page
+  private readonly limit = signal(PAGE);
+  readonly drawnOptions = computed(() =>
+    this.lazy() ? this.visibleOptions().slice(0, this.limit()) : this.visibleOptions(),
+  );
 
   readonly selectedOptions = computed(() => {
     const value = this.value();
@@ -144,6 +165,7 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
     this.query.set('');
     const selected = this.optionList().findIndex((o) => this.isSelected(o));
     this.active.set(selected >= 0 ? selected : 0);
+    this.limit.set(PAGE);
     this.popover().show(this.host.nativeElement);
     this.scrollActiveIntoView();
   }
@@ -195,6 +217,21 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   onQuery(event: Event) {
     this.query.set((event.target as HTMLInputElement).value);
     this.active.set(0);
+    this.limit.set(PAGE);
+    this.scrollActiveIntoView();
+  }
+
+  // Next options, a little before the end of the list
+  onScroll(event: Event) {
+    const list = event.target as HTMLElement;
+    if (list.scrollHeight - list.scrollTop - list.clientHeight < 200) this.drawUpTo(this.limit());
+  }
+
+  // Draws the option at this index, and a few more
+  private drawUpTo(index: number) {
+    if (index + PAGE / 2 > this.limit() && this.limit() < this.visibleOptions().length) {
+      this.limit.set(index + PAGE);
+    }
   }
 
   // Keyboard on the field or the search: arrows move in the list, Enter / Space pick
@@ -236,6 +273,7 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   }
 
   private scrollActiveIntoView() {
+    this.drawUpTo(this.active());
     // After the list renders
     requestAnimationFrame(() => {
       this.host.nativeElement.ownerDocument
@@ -267,4 +305,9 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
     if (disabled && this.popover().open()) this.close();
     this.cdr.markForCheck();
   }
+}
+
+// Without capitals and accents: "algerie" finds "Algérie"
+function searchable(text: string): string {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }

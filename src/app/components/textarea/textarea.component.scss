@@ -1,0 +1,53 @@
+@use '../../shared/field/field' as *;
+
+// Defaults of the variables. :where() keeps them weak: any rule on m-textarea overrides them
+:where(:host) {
+  --m-textarea-padding: 0.5rem 0.75rem;
+  --m-textarea-font-size: 14px;
+  --m-textarea-radius: var(--m-input-radius);
+  --m-textarea-background: var(--m-surface-0);
+  --m-textarea-color: var(--m-surface-700);
+  --m-textarea-border-color: var(--m-surface-200);
+  --m-textarea-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  --m-textarea-placeholder-color: var(--m-surface-500);
+  --m-textarea-hover-border-color: var(--m-surface-400);
+  --m-textarea-focus-border-color: var(--m-primary-500);
+  --m-textarea-invalid-color: var(--m-red-400);
+  --m-textarea-disabled-background: var(--m-surface-200);
+  --m-textarea-disabled-color: var(--m-surface-500);
+  --m-textarea-readonly-background: var(--m-surface-100);
+}
+
+:host {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+:host(.fluid) {
+  display: flex;
+  width: 100%;
+}
+
+textarea {
+  @include field('textarea');
+
+  max-width: 100%;
+  resize: vertical;
+}
+
+:host(.fluid) textarea {
+  width: 100%;
+}
+
+// Grows with its content in supporting browsers (at least two lines), keeps its rows elsewhere
+:host(.autoresize) textarea {
+  field-sizing: content;
+  min-height: calc(2lh + 1rem + 2px);
+  resize: none;
+}
+
+:host(.ng-invalid.ng-dirty) textarea,
+:host(.invalid) textarea:enabled {
+  @include field-invalid('textarea');
+}

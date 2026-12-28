@@ -1,7 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ButtonComponent } from './components/button/button.component';
 import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dialog.component';
 import { HeaderThemeComponent } from './components/header-theme/header-theme.component';
+import { InputComponent } from './components/input/input.component';
 import { LoaderMaskComponent } from './components/loader-mask/loader-mask.component';
 import { SelectComponent } from './components/select/select.component';
 import { ToastComponent } from './components/toast/toast.component';
@@ -16,9 +18,11 @@ import { DialogComponent } from './shared/ui/dialog/dialog.component';
   selector: 'app-root',
   imports: [
     FormsModule,
+    ButtonComponent,
     ConfirmDialogComponent,
     DialogComponent,
     HeaderThemeComponent,
+    InputComponent,
     LoaderMaskComponent,
     SelectComponent,
     ToastComponent,
@@ -31,7 +35,7 @@ import { DialogComponent } from './shared/ui/dialog/dialog.component';
     </header>
     <main>
       <label for="name">Nom du design</label>
-      <input id="name" class="m-input m-input-fluid" placeholder="Nom du design..." [(ngModel)]="name" />
+      <m-input inputId="name" fluid placeholder="Nom du design..." [(ngModel)]="name" />
       <label for="category">Catégorie</label>
       <m-select
         inputId="category"
@@ -41,24 +45,18 @@ import { DialogComponent } from './shared/ui/dialog/dialog.component';
         [(ngModel)]="category"
       />
       <div class="actions">
-        <button type="button" class="m-btn" (click)="dialogOpen.set(true)"><span>Enregistrer</span></button>
-        <button type="button" class="m-btn m-btn-danger m-btn-outlined" (click)="remove()">
-          <span>Supprimer</span>
-        </button>
+        <m-button (click)="dialogOpen.set(true)">Enregistrer</m-button>
+        <m-button severity="danger" variant="outlined" (click)="remove()">Supprimer</m-button>
       </div>
     </main>
 
     <m-dialog header="Enregistrer le design" [(open)]="dialogOpen">
       <p>« {{ name() || 'Sans nom' }} » sera ajouté à vos designs.</p>
       <div dialogFooter class="dialog-actions">
-        <button
-          type="button"
-          class="m-btn m-btn-xs m-btn-secondary m-btn-text"
-          (click)="dialogOpen.set(false)"
+        <m-button severity="secondary" variant="text" size="xs" (click)="dialogOpen.set(false)"
+          >Annuler</m-button
         >
-          <span>Annuler</span>
-        </button>
-        <button type="button" class="m-btn m-btn-xs" (click)="save()"><span>Enregistrer</span></button>
+        <m-button size="xs" (click)="save()">Enregistrer</m-button>
       </div>
     </m-dialog>
 
@@ -74,8 +72,8 @@ import { DialogComponent } from './shared/ui/dialog/dialog.component';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: var(--m-header-height);
-      padding-inline: var(--m-layout-padding);
+      height: 60px;
+      padding-inline: 20px;
       border-bottom: var(--m-global-border);
     }
     main {
@@ -83,7 +81,7 @@ import { DialogComponent } from './shared/ui/dialog/dialog.component';
       gap: 8px;
       max-width: 480px;
       margin: 40px auto;
-      padding-inline: var(--m-layout-padding);
+      padding-inline: 20px;
     }
     .actions {
       display: flex;
@@ -106,7 +104,11 @@ export class App {
   async save() {
     this.dialogOpen.set(false);
     await this.loader.during(new Promise<void>((resolve) => setTimeout(resolve, 800)));
-    this.toasts.show({ type: 'success', title: 'Design enregistré', message: this.name() || 'Sans nom' });
+    this.toasts.show({
+      type: 'success',
+      title: 'Design enregistré',
+      message: this.name() || 'Sans nom',
+    });
   }
 
   async remove() {

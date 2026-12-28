@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 // Loading placeholder with a shimmer: the host itself is the box.
 // Sized by width / height (or size for both), round with shape="circle".
-// Colors can be overridden by the parent: --m-skeleton-bg, --m-skeleton-shine, --m-skeleton-radius
 @Component({
     selector: 'm-skeleton',
     template: '',

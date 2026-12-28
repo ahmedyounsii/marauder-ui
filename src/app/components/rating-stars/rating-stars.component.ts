@@ -73,30 +73,38 @@ const STARS = [1, 2, 3, 4, 5];
     }
   `,
   styles: `
-    :host {
+    /* Defaults of the variables. :where() keeps them weak: any rule on m-rating-stars overrides them */
+    :where(:host) {
       --m-stars-size: 14px;
+      --m-stars-gap: 6px;
       --m-stars-color: var(--m-amber-400);
       --m-stars-empty-color: var(--m-surface-300);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      line-height: 1;
-      font-size: calc(var(--m-stars-size) * 0.85);
-      color: var(--m-surface-600);
-      vertical-align: middle;
+      --m-stars-font-size: calc(var(--m-stars-size) * 0.85);
+      --m-stars-text-color: var(--m-surface-600);
     }
 
-    :host(.size-xs) {
+    /* Sizes (sm: above) */
+    :where(:host(.size-xs)) {
       --m-stars-size: 11px;
-      gap: 4px;
+      --m-stars-gap: 4px;
     }
 
-    :host(.size-md) {
+    :where(:host(.size-md)) {
       --m-stars-size: 18px;
     }
 
-    :host(.size-lg) {
+    :where(:host(.size-lg)) {
       --m-stars-size: 28px;
+    }
+
+    :host {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--m-stars-gap);
+      line-height: 1;
+      font-size: var(--m-stars-font-size);
+      color: var(--m-stars-text-color);
+      vertical-align: middle;
     }
 
     .stars {
@@ -128,7 +136,7 @@ const STARS = [1, 2, 3, 4, 5];
 
     .stars-value {
       font-weight: 700;
-      color: var(--m-surface-600);
+      color: var(--m-stars-text-color);
     }
 
     // Picking: the empty star shows until it is reached, the full one replaces it

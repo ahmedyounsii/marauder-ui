@@ -1,9 +1,34 @@
-// Can be overridden by the parent: --m-table-cell-padding, --m-table-image-size
+// Defaults of the variables. :where() keeps them weak: any rule on m-table overrides them
+:where(:host) {
+  --m-table-border: var(--m-global-border);
+  --m-table-radius: var(--m-card-radius);
+  --m-table-background: var(--m-surface-0);
+
+  --m-table-header-font-size: 11px;
+  --m-table-header-font-weight: 600;
+  --m-table-header-color: var(--m-surface-600);
+  --m-table-header-background: var(--m-surface-100);
+  --m-table-header-icon-size: 14px;
+  --m-table-header-gap: 6px;
+
+  --m-table-font-size: 13px;
+  --m-table-cell-padding: 12px;
+  --m-table-cell-color: var(--m-surface-700);
+  --m-table-row-border-color: var(--m-surface-100);
+  --m-table-striped-background: var(--m-surface-100);
+  --m-table-frozen-border-color: var(--m-surface-200);
+  --m-table-tag-gap: 4px;
+  --m-table-image-size: 40px;
+  --m-table-image-background: var(--m-surface-100);
+  --m-table-yes-color: var(--m-green-500);
+  --m-table-no-color: var(--m-surface-400);
+}
+
 :host {
   display: block;
-  border: var(--m-global-border);
-  border-radius: var(--m-card-radius);
-  background: var(--m-surface-0);
+  border: var(--m-table-border);
+  border-radius: var(--m-table-radius);
+  background: var(--m-table-background);
 }
 
 .scroll {
@@ -19,50 +44,50 @@ table {
   // Not collapsed: the borders of the frozen cells would scroll away
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 13px;
+  font-size: var(--m-table-font-size);
 }
 
 th,
 td {
-  padding: var(--m-table-cell-padding, 12px);
+  padding: var(--m-table-cell-padding);
   vertical-align: middle;
 }
 
 th {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--m-table-header-font-size);
+  font-weight: var(--m-table-header-font-weight);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--m-surface-600);
-  background: var(--m-surface-100);
-  border-bottom: var(--m-global-border);
+  color: var(--m-table-header-color);
+  background: var(--m-table-header-background);
+  border-bottom: var(--m-table-border);
 }
 
 .title {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--m-table-header-gap);
 
   i {
-    font-size: 14px;
+    font-size: var(--m-table-header-icon-size);
   }
 }
 
 td {
-  color: var(--m-surface-700);
+  color: var(--m-table-cell-color);
 }
 
 tbody tr {
-  background: var(--m-surface-0);
+  background: var(--m-table-background);
 }
 
 tbody tr + tr td {
-  border-top: 1px solid var(--m-surface-100);
+  border-top: 1px solid var(--m-table-row-border-color);
 }
 
 .striped tbody tr:nth-child(even) {
-  background: var(--m-surface-100);
+  background: var(--m-table-striped-background);
 }
 
 // Frozen columns: opaque (the row's color) over the ones scrolling under them
@@ -82,13 +107,13 @@ td.frozen {
 
 .hidden-left .edge-left {
   box-shadow:
-    inset -1px 0 0 var(--m-surface-200),
+    inset -1px 0 0 var(--m-table-frozen-border-color),
     6px 0 8px -6px rgba(0, 0, 0, 0.25);
 }
 
 .hidden-right .edge-right {
   box-shadow:
-    inset 1px 0 0 var(--m-surface-200),
+    inset 1px 0 0 var(--m-table-frozen-border-color),
     -6px 0 8px -6px rgba(0, 0, 0, 0.25);
 }
 
@@ -113,23 +138,23 @@ td.frozen {
 .tags {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--m-table-tag-gap);
 }
 
 img {
-  width: var(--m-table-image-size, 40px);
-  height: var(--m-table-image-size, 40px);
+  width: var(--m-table-image-size);
+  height: var(--m-table-image-size);
   object-fit: contain;
-  background: var(--m-surface-100);
+  background: var(--m-table-image-background);
 }
 
 .yes {
-  color: var(--m-green-500);
+  color: var(--m-table-yes-color);
 }
 
 .no,
 .none {
-  color: var(--m-surface-400);
+  color: var(--m-table-no-color);
 }
 
 .empty {

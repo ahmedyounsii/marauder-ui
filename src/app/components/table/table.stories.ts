@@ -1,4 +1,5 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
+import { ButtonComponent } from '../button/button.component';
 import { TableCellDirective, TableComponent, type TableColumn } from './table.component';
 
 // Small drawing standing for a product picture
@@ -105,7 +106,7 @@ const WIDE: TableColumn[] = [
 const meta: Meta<TableArgs> = {
   title: 'Display/Table',
   component: TableComponent,
-  decorators: [moduleMetadata({ imports: [TableComponent, TableCellDirective] })],
+  decorators: [moduleMetadata({ imports: [ButtonComponent, TableComponent, TableCellDirective] })],
   parameters: {
     docs: {
       description: {
@@ -182,12 +183,8 @@ export const CustomCell: Story = {
     template: `
       <m-table [config]="config" [data]="data" [ariaLabel]="ariaLabel" [locale]="locale">
         <ng-template mTableCell="actions" let-row="row">
-          <button type="button" class="m-btn m-btn-secondary m-btn-text m-btn-icon-xs" [attr.aria-label]="'Modifier ' + row.id">
-            <i class="mi mi-edit-1" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="m-btn m-btn-danger m-btn-text m-btn-icon-xs" [attr.aria-label]="'Supprimer ' + row.id">
-            <i class="mi mi-trash-1" aria-hidden="true"></i>
-          </button>
+          <m-button severity="secondary" variant="text" size="xs" iconOnly icon="mi mi-edit-1" [ariaLabel]="'Modifier ' + row.id" />
+          <m-button severity="danger" variant="text" size="xs" iconOnly icon="mi mi-trash-1" [ariaLabel]="'Supprimer ' + row.id" />
         </ng-template>
       </m-table>`,
   }),

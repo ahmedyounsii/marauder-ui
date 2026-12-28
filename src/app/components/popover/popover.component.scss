@@ -1,3 +1,13 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-popover overrides them
+:where(:host) {
+  --m-popover-padding: 0.75rem;
+  --m-popover-border: var(--m-global-border);
+  --m-popover-radius: var(--m-card-radius);
+  --m-popover-background: var(--m-surface-0);
+  --m-popover-color: var(--m-surface-700);
+  --m-popover-shadow: var(--m-shadow-md);
+}
+
 :host {
   display: contents;
 }
@@ -11,13 +21,13 @@
   max-width: calc(100vw - 16px);
   max-height: calc(100vh - 16px);
   margin: 0;
-  padding: var(--m-popover-padding, 0.75rem);
+  padding: var(--m-popover-padding);
   overflow: auto;
-  border: var(--m-global-border);
-  border-radius: var(--m-card-radius);
-  background: var(--m-surface-0);
-  color: var(--m-surface-700);
-  box-shadow: var(--m-shadow-md);
+  border: var(--m-popover-border);
+  border-radius: var(--m-popover-radius);
+  background: var(--m-popover-background);
+  color: var(--m-popover-color);
+  box-shadow: var(--m-popover-shadow);
   // Invisible until measured and placed, then fades in
   opacity: 0;
   transform: translateY(-4px);

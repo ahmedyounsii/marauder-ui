@@ -1,13 +1,20 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-skeleton overrides them
+:where(:host) {
+  --m-skeleton-radius: var(--m-card-radius);
+  --m-skeleton-bg: var(--m-surface-200);
+  --m-skeleton-shine: var(--m-surface-0);
+}
+
+:where(:host(.circle)) {
+  --m-skeleton-radius: 50%;
+}
+
 :host {
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: var(--m-skeleton-radius, var(--m-card-radius));
-  background: var(--m-skeleton-bg, var(--m-surface-200));
-}
-
-:host(.circle) {
-  border-radius: 50%;
+  border-radius: var(--m-skeleton-radius);
+  background: var(--m-skeleton-bg);
 }
 
 // Shine sweeping from left to right
@@ -18,7 +25,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    var(--m-skeleton-shine, var(--m-surface-0)),
+    var(--m-skeleton-shine),
     transparent
   );
   transform: translateX(-100%);

@@ -11,6 +11,8 @@ const config: StorybookConfig = {
     // The components' inline `styles` are written in SCSS
     options: { inlineStylesExtension: 'scss' },
   },
+  // Logo and favicon
+  staticDirs: ['../public'],
   core: { disableTelemetry: true },
 };
 

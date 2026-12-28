@@ -5,12 +5,13 @@ import {
   Input,
   Output,
 } from '@angular/core';
+import { ButtonComponent } from '../button/button.component';
 import { IconComponent } from '../icon/icon.component';
 
 // Placeholder displayed when a list has no data; the button only shows when buttonLabel is set
 @Component({
     selector: 'm-empty',
-    imports: [IconComponent],
+    imports: [ButtonComponent, IconComponent],
     templateUrl: './empty.component.html',
     styleUrl: './empty.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush

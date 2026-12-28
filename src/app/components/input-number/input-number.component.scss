@@ -1,3 +1,24 @@
+@use '../../shared/field/field' as *;
+
+// Defaults of the variables. :where() keeps them weak: any rule on m-input-number overrides them
+:where(:host) {
+  --m-input-number-padding: 0.5rem 0.75rem;
+  --m-input-number-font-size: 14px;
+  --m-input-number-radius: var(--m-input-radius);
+  --m-input-number-background: var(--m-surface-0);
+  --m-input-number-color: var(--m-surface-700);
+  --m-input-number-border-color: var(--m-surface-200);
+  --m-input-number-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  --m-input-number-placeholder-color: var(--m-surface-500);
+  --m-input-number-hover-border-color: var(--m-surface-400);
+  --m-input-number-focus-border-color: var(--m-primary-500);
+  --m-input-number-invalid-color: var(--m-red-400);
+  --m-input-number-disabled-background: var(--m-surface-200);
+  --m-input-number-disabled-color: var(--m-surface-500);
+  --m-input-number-readonly-background: var(--m-surface-100);
+  --m-input-number-height: 38px;
+}
+
 :host {
   display: inline-flex;
   min-width: 0;
@@ -10,8 +31,11 @@
 }
 
 input {
+  @include field('input-number');
+
   flex: 1 1 auto;
   min-width: 0;
+  height: var(--m-input-number-height);
 }
 
 :host(.fluid) input {
@@ -20,5 +44,5 @@ input {
 
 // Invalid on the host (ngModel or set by hand) shows on the field
 :host(.ng-invalid.ng-dirty) input {
-  border-color: var(--m-red-400);
+  @include field-invalid('input-number');
 }

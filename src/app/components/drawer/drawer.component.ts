@@ -16,6 +16,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ButtonComponent } from '../button/button.component';
 
 // Shown drawers, last one on top: only the top one reacts to Escape
 const openDrawers: DrawerComponent[] = [];
@@ -27,7 +28,7 @@ let scrollLocks = 0;
 // Slots: [drawerHeader] (next to the close button), default body, [drawerFooter] (sticks under the body).
 @Component({
   selector: 'm-drawer',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, ButtonComponent],
   templateUrl: './drawer.component.html',
   styleUrl: './drawer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,9 +1,27 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-dialog overrides them
+:where(:host) {
+  --m-dialog-width: 480px;
+  --m-dialog-background: var(--m-surface-0);
+  --m-dialog-border: var(--m-global-border);
+  --m-dialog-radius: var(--m-card-radius);
+  --m-dialog-shadow: var(--m-shadow-md);
+  --m-dialog-backdrop: rgba(0, 0, 0, 0.4);
+  --m-dialog-header-padding: 16px 16px 12px 20px;
+  --m-dialog-header-gap: 12px;
+  --m-dialog-title-font-size: 18px;
+  --m-dialog-title-font-weight: 700;
+  --m-dialog-title-color: var(--m-surface-700);
+  --m-dialog-body-padding: 4px 20px 20px;
+  --m-dialog-footer-padding: 12px 20px;
+  --m-dialog-actions-gap: 8px;
+}
+
 :host {
   display: contents;
 }
 
 .dialog {
-  width: min(var(--m-dialog-width, 480px), calc(100vw - 24px));
+  width: min(var(--m-dialog-width), calc(100vw - 24px));
   max-width: none;
   max-height: calc(100dvh - 48px);
   // Centered in the viewport, whatever the global resets say
@@ -13,10 +31,10 @@
   margin: auto;
   padding: 0;
   color: inherit;
-  background: var(--m-surface-0);
-  border: var(--m-global-border);
-  border-radius: var(--m-card-radius);
-  box-shadow: var(--m-shadow-md);
+  background: var(--m-dialog-background);
+  border: var(--m-dialog-border);
+  border-radius: var(--m-dialog-radius);
+  box-shadow: var(--m-dialog-shadow);
   overflow: hidden;
 
   &[open] {
@@ -25,7 +43,8 @@
   }
 
   &::backdrop {
-    background: rgba(0, 0, 0, 0.4);
+    // The fallback is for the browsers whose backdrop does not inherit the variables
+    background: var(--m-dialog-backdrop, rgba(0, 0, 0, 0.4));
     animation: backdrop-in 0.2s ease-out;
   }
 }
@@ -42,29 +61,33 @@
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 16px 16px 12px 20px;
+  gap: var(--m-dialog-header-gap);
+  padding: var(--m-dialog-header-padding);
 }
 
 .dialog-title {
   margin: 0;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--m-surface-700);
+  font-size: var(--m-dialog-title-font-size);
+  font-weight: var(--m-dialog-title-font-weight);
+  color: var(--m-dialog-title-color);
+}
+
+.dialog-header m-button {
+  margin-left: auto;
 }
 
 .dialog-body {
   flex: 1;
   min-height: 0;
-  padding: 4px 20px 20px;
+  padding: var(--m-dialog-body-padding);
   overflow: auto;
   overscroll-behavior: contain;
 }
 
 .dialog-footer {
   flex-shrink: 0;
-  padding: 12px 20px;
-  border-top: var(--m-global-border);
+  padding: var(--m-dialog-footer-padding);
+  border-top: var(--m-dialog-border);
 
   &:empty {
     display: none;
@@ -74,7 +97,7 @@
   ::ng-deep .dialog-actions {
     display: flex;
     justify-content: flex-end;
-    gap: 8px;
+    gap: var(--m-dialog-actions-gap);
   }
 }
 

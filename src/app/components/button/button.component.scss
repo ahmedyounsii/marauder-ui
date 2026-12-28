@@ -1,0 +1,215 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-button overrides them.
+// Each severity and size only sets variables, each variant decides how to use them
+:where(:host) {
+  /* Filled */
+  --m-btn-bg: var(--m-primary-color);
+  --m-btn-bg-hover: var(--m-primary-hover-color);
+  --m-btn-bg-active: var(--m-primary-active-color);
+  --m-btn-color: var(--m-primary-contrast-color);
+  /* Outlined and text: accent text, a soft border and a tinted hover */
+  --m-btn-accent: var(--m-primary-color);
+  --m-btn-accent-border: color-mix(in srgb, var(--m-btn-accent) 40%, transparent);
+  --m-btn-accent-hover: color-mix(in srgb, var(--m-btn-accent) 10%, transparent);
+  --m-btn-accent-active: color-mix(in srgb, var(--m-btn-accent) 18%, transparent);
+
+  --m-btn-padding: 0.375rem 0.75rem;
+  --m-btn-font-size: 0.875rem;
+  --m-btn-icon-size: 1.15rem;
+  --m-btn-size: 38px;
+  --m-btn-font-weight: 500;
+  --m-btn-gap: 0.5rem;
+  --m-btn-radius: var(--m-button-radius);
+  --m-btn-badge-size: 1.25rem;
+  --m-btn-badge-padding: 0 0.375rem;
+  --m-btn-badge-font-size: 0.75rem;
+}
+
+:host {
+  display: inline-flex;
+  flex-shrink: 0;
+  max-width: 100%;
+  vertical-align: bottom;
+}
+
+:host(.block) {
+  display: flex;
+  width: 100%;
+}
+
+// The clicks of a disabled button don't reach the (click) of the host
+:host(.disabled) {
+  pointer-events: none;
+}
+
+/* Severities */
+:where(:host(.secondary)) {
+  --m-btn-bg: var(--m-surface-100);
+  --m-btn-bg-hover: var(--m-surface-200);
+  --m-btn-bg-active: var(--m-surface-300);
+  --m-btn-color: var(--m-surface-700);
+  --m-btn-accent: var(--m-surface-600);
+  --m-btn-accent-border: var(--m-surface-200);
+  --m-btn-accent-hover: var(--m-surface-100);
+  --m-btn-accent-active: var(--m-surface-200);
+}
+
+:where(:host(.success)) {
+  --m-btn-bg: var(--m-green-500);
+  --m-btn-bg-hover: var(--m-green-600);
+  --m-btn-bg-active: var(--m-green-700);
+  --m-btn-color: #ffffff;
+  --m-btn-accent: var(--m-green-500);
+}
+
+:where(:host(.info)) {
+  --m-btn-bg: var(--m-blue-500);
+  --m-btn-bg-hover: var(--m-blue-600);
+  --m-btn-bg-active: var(--m-blue-700);
+  --m-btn-color: #ffffff;
+  --m-btn-accent: var(--m-blue-500);
+}
+
+:where(:host(.warn)) {
+  --m-btn-bg: var(--m-orange-500);
+  --m-btn-bg-hover: var(--m-orange-600);
+  --m-btn-bg-active: var(--m-orange-700);
+  --m-btn-color: #ffffff;
+  --m-btn-accent: var(--m-orange-500);
+}
+
+:where(:host(.danger)) {
+  --m-btn-bg: var(--m-red-500);
+  --m-btn-bg-hover: var(--m-red-600);
+  --m-btn-bg-active: var(--m-red-700);
+  --m-btn-color: #ffffff;
+  --m-btn-accent: var(--m-red-500);
+}
+
+/* Sizes */
+:where(:host(.sm)) {
+  --m-btn-size: 34px;
+  --m-btn-padding: 0.25rem 0.625rem;
+  --m-btn-font-size: 0.8125rem;
+}
+
+:where(:host(.xs)) {
+  --m-btn-size: 32px;
+  --m-btn-padding: 0.25rem 0.5rem;
+  --m-btn-font-size: 0.75rem;
+  --m-btn-icon-size: 0.9rem;
+}
+
+.btn {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--m-btn-gap);
+  min-width: 0;
+  min-height: var(--m-btn-size);
+  padding: var(--m-btn-padding);
+  border: 1px solid var(--m-btn-bg);
+  border-radius: var(--m-btn-radius);
+  background: var(--m-btn-bg);
+  color: var(--m-btn-color);
+  font-family: inherit;
+  font-size: var(--m-btn-font-size);
+  font-weight: var(--m-btn-font-weight);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    opacity 0.2s;
+
+  &:hover {
+    border-color: var(--m-btn-bg-hover);
+    background: var(--m-btn-bg-hover);
+  }
+
+  &:active {
+    border-color: var(--m-btn-bg-active);
+    background: var(--m-btn-bg-active);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-btn-accent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+/* Variants: transparent with the accent color */
+:host(.outlined) .btn,
+:host(.text) .btn {
+  border-color: transparent;
+  background: transparent;
+  color: var(--m-btn-accent);
+
+  &:hover {
+    background: var(--m-btn-accent-hover);
+  }
+
+  &:active {
+    background: var(--m-btn-accent-active);
+  }
+}
+
+:host(.outlined) .btn {
+  border-color: var(--m-btn-accent-border);
+}
+
+/* Content */
+i {
+  flex-shrink: 0;
+  font-size: var(--m-btn-icon-size);
+  line-height: 1;
+}
+
+.end {
+  order: 1;
+}
+
+.label:empty {
+  display: none;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--m-btn-badge-size);
+  height: var(--m-btn-badge-size);
+  padding: var(--m-btn-badge-padding);
+  border-radius: var(--m-btn-radius);
+  background: var(--m-btn-color);
+  color: var(--m-btn-bg);
+  font-size: var(--m-btn-badge-font-size);
+  font-weight: 700;
+
+  :host(.outlined) &,
+  :host(.text) & {
+    background: var(--m-btn-accent);
+    color: var(--m-surface-0);
+  }
+}
+
+:host(.icon-only) {
+  width: var(--m-btn-size);
+  height: var(--m-btn-size);
+
+  .btn {
+    padding: 0;
+  }
+
+  .label {
+    display: none;
+  }
+}

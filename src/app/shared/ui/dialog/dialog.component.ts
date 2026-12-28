@@ -1,7 +1,7 @@
 import {
+  afterRenderEffect,
   ChangeDetectionStrategy,
   Component,
-  effect,
   ElementRef,
   inject,
   input,
@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ButtonComponent } from '../../../components/button/button.component';
 
 let nextId = 0;
 
@@ -22,7 +23,7 @@ let nextId = 0;
 // Selects and popovers inside open in the top layer above it, nothing to wire.
 @Component({
     selector: 'm-dialog',
-    imports: [TranslatePipe],
+    imports: [TranslatePipe, ButtonComponent],
     templateUrl: './dialog.component.html',
     styleUrl: './dialog.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush
@@ -36,8 +37,9 @@ export class DialogComponent {
   // False while saving: Escape, the backdrop and the close button do nothing
   closable = input(true);
   dismissableMask = input(true);
-  // Max width, narrowed to the screen with a 12px margin on each side
-  width = input('480px');
+  // Max width, narrowed to the screen with a 12px margin on each side.
+  // Empty: --m-dialog-width (480px)
+  width = input('');
 
   readonly titleId = `m-dialog-title-${nextId++}`;
   private dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
@@ -45,20 +47,36 @@ export class DialogComponent {
   private pressedBackdrop = false;
 
   constructor() {
-    effect((onCleanup) => {
+    // After render: the buttons inside must be there to receive the focus
+    afterRenderEffect((onCleanup) => {
       if (!this.isBrowser) return;
       const el = this.dialog().nativeElement;
       if (!this.open()) {
         if (el.open) el.close();
         return;
       }
-      if (!el.open) el.showModal();
+      if (!el.open) {
+        el.showModal();
+        this.focusContent(el);
+      }
       // The page can't scroll while open
       const body = this.document.body;
       const overflow = body.style.overflow;
       body.style.overflow = 'hidden';
       onCleanup(() => (body.style.overflow = overflow));
     });
+  }
+
+  // First control of the body or footer rather than the close button, unless one asks for the
+  // focus with autofocus
+  private focusContent(el: HTMLDialogElement) {
+    if (el.querySelector('[autofocus]')) return;
+    const controls =
+      'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled)';
+    for (const part of ['.dialog-body', '.dialog-footer']) {
+      const control = el.querySelector(part)?.querySelector<HTMLElement>(controls);
+      if (control) return control.focus();
+    }
   }
 
   close() {

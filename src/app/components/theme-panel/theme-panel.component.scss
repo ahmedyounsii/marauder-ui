@@ -1,0 +1,90 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-theme-panel overrides them
+:where(:host) {
+  --m-theme-panel-width: 16.5rem;
+  --m-theme-panel-border: var(--m-global-border);
+  --m-theme-panel-radius: var(--m-card-radius);
+  --m-theme-panel-background: var(--m-surface-0);
+  --m-theme-panel-separator-color: var(--m-surface-200);
+
+  --m-theme-panel-section-padding: 0.75rem;
+  --m-theme-panel-section-gap: 0.25rem;
+  --m-theme-panel-title-font-size: 0.75rem;
+  --m-theme-panel-title-font-weight: 600;
+  --m-theme-panel-title-color: var(--m-surface-600);
+
+  --m-theme-panel-swatch-size: 1.6rem;
+  --m-theme-panel-swatch-gap: 0.6rem;
+  --m-theme-panel-swatch-radius: var(--m-button-radius);
+}
+
+:host {
+  display: block;
+  box-sizing: border-box;
+  width: var(--m-theme-panel-width);
+  max-width: 100%;
+  border: var(--m-theme-panel-border);
+  border-radius: var(--m-theme-panel-radius);
+  background: var(--m-theme-panel-background);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--m-theme-panel-section-gap);
+  padding: var(--m-theme-panel-section-padding);
+
+  & + & {
+    border-top: 1px solid var(--m-theme-panel-separator-color);
+  }
+}
+
+.title {
+  margin-bottom: 0.25rem;
+  font-size: var(--m-theme-panel-title-font-size);
+  font-weight: var(--m-theme-panel-title-font-weight);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--m-theme-panel-title-color);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--m-theme-panel-swatch-gap);
+  max-width: 15rem;
+  padding: 0.25rem;
+}
+
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--m-theme-panel-swatch-size);
+  height: var(--m-theme-panel-swatch-size);
+  padding: 0;
+  border: none;
+  border-radius: var(--m-theme-panel-swatch-radius);
+  background: var(--m-_swatch);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+
+  i {
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  &:focus-visible,
+  &[aria-pressed='true'] {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--m-theme-panel-background),
+      0 0 0 4px var(--m-_swatch);
+  }
+}

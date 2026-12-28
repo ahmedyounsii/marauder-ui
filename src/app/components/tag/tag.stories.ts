@@ -2,7 +2,7 @@ import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vit
 import { TagComponent, type TagDisplay, type TagSize, type TagVariant } from './tag.component';
 
 const VARIANTS: TagVariant[] = [
-  'neutral', 'outlined', 'primary', 'soft', 'accent', 'contrast', 'success', 'info', 'warning', 'danger', 'help',
+  'neutral', 'primary', 'contrast', 'success', 'info', 'warning', 'danger', 'help',
 ];
 const SIZES: TagSize[] = ['xs', 'sm', 'md', 'lg'];
 
@@ -52,7 +52,7 @@ export const Sizes: Story = {
     props: { sizes: SIZES },
     template: `
       <div style="display:flex;align-items:center;gap:8px">
-        @for (size of sizes; track size) { <m-tag variant="soft" [size]="size">{{ size }}</m-tag> }
+        @for (size of sizes; track size) { <m-tag variant="primary" [size]="size">{{ size }}</m-tag> }
       </div>`,
   }),
 };

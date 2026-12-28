@@ -1,25 +1,24 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
 import { AppToast, ToastService } from '../../services/toast/toast.service';
+import { ButtonComponent } from '../button/button.component';
 import { ToastComponent } from './toast.component';
 
 const TOASTS: AppToast[] = [
-  { type: 'success', title: 'Design enregistré', message: 'Vous le trouverez dans vos designs.', icon: 'mi mi-tick-circle' },
+  { type: 'success', title: 'Design enregistré', message: 'Vous le trouverez dans vos designs.' },
   { type: 'info', title: 'Nouveau message', message: 'Un client vous a écrit.', icon: 'mi mi-mail', link: { commands: ['/messages'] } },
-  { type: 'warn', title: 'Stock faible', message: 'Il reste 2 t-shirts noirs.', icon: 'mi mi-warning-triangle' },
-  { type: 'error', title: 'Envoi impossible', message: 'Vérifiez votre connexion.', icon: 'mi mi-close-circle' },
+  { type: 'warn', title: 'Stock faible', message: 'Il reste 2 t-shirts noirs.' },
+  { type: 'error', title: 'Envoi impossible', message: 'Vérifiez votre connexion.' },
 ];
 
 @Component({
   selector: 'story-toast',
-  imports: [ToastComponent],
+  imports: [ButtonComponent, ToastComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div style="display:flex;flex-wrap:wrap;gap:12px">
       @for (toast of toasts; track toast.type) {
-        <button type="button" class="m-btn m-btn-secondary m-btn-outlined" (click)="service.show(toast)">
-          <span>{{ toast.type }}</span>
-        </button>
+        <m-button severity="secondary" variant="outlined" (click)="service.show(toast)">{{ toast.type }}</m-button>
       }
     </div>
     <m-toast />

@@ -1,35 +1,46 @@
-:host {
+// Defaults of the variables. :where() keeps them weak: any rule on m-message overrides them
+:where(:host) {
+  --m-message-padding: 0.6rem 0.85rem;
+  --m-message-gap: 10px;
+  --m-message-font-size: 0.875rem;
+  --m-message-font-weight: 500;
+  --m-message-icon-size: 1rem;
+  --m-message-radius: var(--m-input-radius);
   --m-message-color: var(--m-blue-500);
-
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 0.6rem 0.85rem;
-  border: 1px solid color-mix(in srgb, var(--m-message-color) 35%, transparent);
-  border-radius: var(--m-input-radius);
-  background: color-mix(in srgb, var(--m-message-color) 10%, transparent);
-  color: var(--m-message-color);
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.4;
+  --m-message-background: color-mix(in srgb, var(--m-message-color) 10%, transparent);
+  --m-message-border-color: color-mix(in srgb, var(--m-message-color) 35%, transparent);
 }
 
-:host([data-severity="success"]) {
+:where(:host([data-severity="success"])) {
   --m-message-color: var(--m-green-600);
 }
 
-:host([data-severity="warn"]) {
+:where(:host([data-severity="warn"])) {
   --m-message-color: var(--m-amber-600);
 }
 
-:host([data-severity="error"]) {
+:where(:host([data-severity="error"])) {
   --m-message-color: var(--m-red-500);
+}
+
+:host {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--m-message-gap);
+  padding: var(--m-message-padding);
+  border: 1px solid var(--m-message-border-color);
+  border-radius: var(--m-message-radius);
+  background: var(--m-message-background);
+  color: var(--m-message-color);
+  font-size: var(--m-message-font-size);
+  font-weight: var(--m-message-font-weight);
+  line-height: 1.4;
 }
 
 i {
   flex-shrink: 0;
   margin-top: 0.15em;
-  font-size: 1rem;
+  font-size: var(--m-message-icon-size);
 }
 
 .text {

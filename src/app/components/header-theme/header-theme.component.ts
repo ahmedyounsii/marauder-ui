@@ -1,231 +1,62 @@
-import {
-  Component,
-  inject,
-  signal,
-  viewChild,
-  ViewEncapsulation,
-} from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
-import { PopoverComponent } from '../popover/popover.component';
-import { ThemeMode, ThemeService } from '../../services/theme.service';
-import { PRIMARY_COLORS, SURFACE_COLORS } from '../../themes/palettes';
 import {
   BottomDrawerComponent,
   injectIsMobile,
 } from '../bottom-drawer/bottom-drawer.component';
-import {
-  SelectButtonComponent,
-  SelectButtonOption,
-} from '../selectbutton/selectbutton.component';
+import { ButtonComponent } from '../button/button.component';
+import { PopoverComponent } from '../popover/popover.component';
+import { ThemePanelComponent } from '../theme-panel/theme-panel.component';
 
-// Appearance menu of the header: light / dark / system mode, the primary and the surface colors.
-// The popover is appended to body, so its styles can't be encapsulated
-// On mobile the same panel opens in a bottom sheet instead of the popover
+// Appearance menu of the header: a button that opens m-theme-panel, in a popover or, on mobile,
+// in a bottom sheet
 @Component({
   selector: 'm-header-theme',
   imports: [
-    NgTemplateOutlet,
     TranslatePipe,
     BottomDrawerComponent,
+    ButtonComponent,
     PopoverComponent,
-    SelectButtonComponent,
+    ThemePanelComponent,
   ],
-  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <button
-      type="button"
-      class="m-btn m-btn-secondary m-btn-text m-btn-icon-xs"
-      (click)="toggle($event)"
-      [attr.aria-label]="'theme.menu' | translate"
-    >
-      <i class="mi mi-color-palette" aria-hidden="true"></i>
-    </button>
-    <!-- Mobile: a bottom sheet; desktop: a popover. Both share the panel template -->
+    <m-button severity="secondary" variant="text" size="xs" iconOnly icon="mi mi-color-palette" (click)="toggle($event)" [ariaLabel]="'theme.menu' | translate" />
     @if (isMobile()) {
       @if (sheetOpen()) {
-        <m-bottom-drawer
-          class="theme-sheet"
-          [ariaLabel]="'theme.menu' | translate"
-          (doClose)="sheetOpen.set(false)"
-        >
-          <ng-container [ngTemplateOutlet]="themePanel" />
+        <m-bottom-drawer [ariaLabel]="'theme.menu' | translate" (doClose)="sheetOpen.set(false)">
+          <m-theme-panel class="in-sheet" />
         </m-bottom-drawer>
       }
     } @else {
-      <m-popover class="theme-popover">
-        <ng-container [ngTemplateOutlet]="themePanel" />
+      <m-popover>
+        <m-theme-panel />
       </m-popover>
     }
-    <ng-template #themePanel>
-      <div class="theme-panel">
-        <div class="theme-section">
-          <span class="theme-section-title">{{
-            'theme.mode' | translate
-          }}</span>
-          <m-selectbutton
-            layout="vertical"
-            [fluid]="true"
-            [options]="modes"
-            [value]="themeService.mode()"
-            [ariaLabel]="'theme.mode' | translate"
-            (valueChange)="themeService.setMode($event)"
-          />
-        </div>
-
-        <div
-          class="theme-section"
-          role="group"
-          [attr.aria-label]="'theme.color' | translate"
-        >
-          <span class="theme-section-title">{{
-            'theme.color' | translate
-          }}</span>
-          <div class="theme-swatches">
-            @for (color of primaryColors; track color) {
-              <button
-                type="button"
-                class="theme-swatch"
-                [style.--m-swatch-color]="'var(--m-' + color + '-500)'"
-                [attr.aria-label]="'theme.colors.' + color | translate"
-                [title]="'theme.colors.' + color | translate"
-                [attr.aria-pressed]="themeService.primary() === color"
-                (click)="themeService.setPrimary(color)"
-              >
-                @if (themeService.primary() === color) {
-                  <i class="mi mi-tick"></i>
-                }
-              </button>
-            }
-          </div>
-        </div>
-
-        <div
-          class="theme-section"
-          role="group"
-          [attr.aria-label]="'theme.surface' | translate"
-        >
-          <span class="theme-section-title">{{
-            'theme.surface' | translate
-          }}</span>
-          <div class="theme-swatches">
-            @for (color of surfaceColors; track color) {
-              <button
-                type="button"
-                class="theme-swatch"
-                [style.--m-swatch-color]="'var(--m-' + color + '-500)'"
-                [attr.aria-label]="'theme.surfaces.' + color | translate"
-                [title]="'theme.surfaces.' + color | translate"
-                [attr.aria-pressed]="themeService.surface() === color"
-                (click)="themeService.setSurface(color)"
-              >
-                @if (themeService.surface() === color) {
-                  <i class="mi mi-tick"></i>
-                }
-              </button>
-            }
-          </div>
-        </div>
-      </div>
-    </ng-template>
   `,
   styles: `
-    m-header-theme {
+    :host {
       display: flex;
       align-items: center;
     }
 
-    .theme-popover {
+    m-popover {
       --m-popover-padding: 0;
     }
 
-    .theme-panel {
-      color: var(--m-surface-700);
-      min-width: 250px;
+    /* The popover and the sheet already have a border */
+    m-theme-panel {
+      --m-theme-panel-border: none;
     }
 
-    .theme-section {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      padding: 0.75rem;
-    }
-
-    .theme-section + .theme-section {
-      border-top: 1px solid var(--m-surface-200);
-    }
-
-    .theme-section-title {
-      font-size: 0.75rem;
-      margin-bottom: 0.25rem;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--m-surface-600);
-    }
-
-    .theme-swatches {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      max-width: 15rem;
-      padding: 0.25rem;
-    }
-
-    .theme-swatch {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.6rem;
-      height: 1.6rem;
-      padding: 0;
-      border: none;
-      border-radius: var(--m-button-radius);
-      background: var(--m-swatch-color);
-      color: #fff;
-      cursor: pointer;
-      transition:
-        box-shadow 0.15s,
-        transform 0.15s;
-    }
-
-    .theme-swatch i {
-      font-size: 0.7rem;
-      font-weight: 700;
-    }
-
-    .theme-swatch:hover {
-      transform: scale(1.1);
-    }
-
-    .theme-swatch:focus-visible,
-    .theme-swatch[aria-pressed='true'] {
-      outline: none;
-      box-shadow:
-        0 0 0 2px var(--m-surface-0),
-        0 0 0 4px var(--m-swatch-color);
-    }
-
-    /* Mobile bottom sheet: it already pads its sides */
-    .theme-sheet .theme-section {
-      padding-inline: 0;
+    /* The sheet already pads its sides */
+    .in-sheet {
+      --m-theme-panel-width: 100%;
+      --m-theme-panel-section-padding: 0.75rem 0;
     }
   `,
 })
 export class HeaderThemeComponent {
-  themeService = inject(ThemeService);
-  readonly primaryColors = PRIMARY_COLORS;
-  readonly surfaceColors = SURFACE_COLORS;
-  readonly modes: SelectButtonOption<ThemeMode>[] = [
-    { value: 'light', label: 'theme.modes.light', icon: 'mi mi-sun-1' },
-    { value: 'dark', label: 'theme.modes.dark', icon: 'mi mi-moon' },
-    {
-      value: 'system',
-      label: 'theme.modes.system',
-      icon: 'mi mi-monitor-1',
-    },
-  ];
-
   readonly isMobile = injectIsMobile();
   readonly sheetOpen = signal(false);
   private popover = viewChild(PopoverComponent);

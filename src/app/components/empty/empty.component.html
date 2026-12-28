@@ -6,8 +6,5 @@
   <p class="empty-description">{{ description }}</p>
 }
 @if (buttonLabel) {
-  <button class="m-btn m-btn-sm" (click)="doAction.emit()">
-    <i [class]="buttonIcon" aria-hidden="true"></i>
-    <span>{{ buttonLabel }}</span>
-  </button>
+  <m-button size="sm" [icon]="buttonIcon" (click)="doAction.emit()">{{ buttonLabel }}</m-button>
 }

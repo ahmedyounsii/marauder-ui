@@ -5,16 +5,11 @@
   --m-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.08);
   --m-shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
 
-  --m-header-height: 60px;
-  --m-input-height: 38px;
-  --m-layout-padding: 20px;
   --m-global-border: 1px solid var(--m-surface-200);
 
-  --m-tags-radius: 0;
   --m-card-radius: 0;
   --m-input-radius: 0;
   --m-button-radius: 0;
-  --m-icon-radius: 0;
 }
 
 /* Native UI (scrollbars, form controls) follows the app dark mode class. App colors live in themes/colors.scss. */
@@ -48,8 +43,7 @@
 @supports not selector(::-webkit-scrollbar) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--m-surface-500) 35%, transparent)
-      transparent;
+    scrollbar-color: color-mix(in srgb, var(--m-surface-500) 35%, transparent) transparent;
   }
 }
 
@@ -93,51 +87,6 @@ hr {
   position: relative;
   // Page font for the pill, not the button's default one
   font-family: inherit;
-}
-
-.preview-pill {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-  color: var(--m-surface-0);
-  background: var(--m-surface-950);
-  border-radius: var(--m-button-radius);
-  box-shadow: var(--m-shadow-md);
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, 8px);
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-
-  @media (hover: none) {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-
-  i {
-    font-size: 10px;
-  }
-}
-
-.preview-trigger:hover .preview-pill,
-.preview-trigger:focus-visible .preview-pill {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .preview-pill {
-    transition: none;
-  }
 }
 
 /* Marauder icons (themes/marauder-icons, font + CSS are generated): the font only sets the glyphs,

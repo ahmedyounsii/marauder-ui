@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { InputComponent } from '../components/input/input.component';
 import iconsCss from './marauder-icons/marauder-icons.css?raw';
 
 const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
@@ -50,19 +51,15 @@ class ColorsStory {
 
 @Component({
   selector: 'story-icons',
+  imports: [InputComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="m-input-icon">
-      <i class="mi mi-search-1" aria-hidden="true"></i>
-      <input
-        class="m-input"
-        type="text"
-        aria-label="Search an icon"
-        placeholder="cart, heart, trash..."
-        [value]="query()"
-        (input)="search($event)"
-      />
-    </span>
+    <m-input
+      icon="mi mi-search-1"
+      ariaLabel="Search an icon"
+      placeholder="cart, heart, trash..."
+      [(value)]="query"
+    />
     <p role="status">{{ found().length }} icons. Click one to copy its class.</p>
     <div class="grid">
       @for (icon of found(); track icon) {
@@ -117,10 +114,6 @@ class IconsStory {
     return this.all.filter((icon) => icon.includes(query));
   });
 
-  search(event: Event) {
-    this.query.set((event.target as HTMLInputElement).value);
-  }
-
   async copy(icon: string) {
     await navigator.clipboard?.writeText(`mi ${icon}`);
     this.copied.set(icon);
@@ -129,6 +122,23 @@ class IconsStory {
 
 const meta: Meta = { title: 'Foundations', parameters: { controls: { disable: true } }, tags: ['!autodocs'] };
 export default meta;
+
+/** Files in `public/logo`. The `-dark` ones go on dark backgrounds. */
+export const Logo: StoryObj = {
+  render: () => ({
+    template: `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px">
+        <div style="display:grid;gap:32px;justify-items:center;padding:40px 24px;background:#fafafa;border:var(--m-global-border)">
+          <img src="logo/marauder-ui.svg" alt="marauder ui" style="max-width:100%" />
+          <img src="logo/icon.svg" alt="" />
+        </div>
+        <div style="display:grid;gap:32px;justify-items:center;padding:40px 24px;background:#09090b;border:var(--m-global-border)">
+          <img src="logo/marauder-ui-dark.svg" alt="marauder ui" style="max-width:100%" />
+          <img src="logo/icon-dark.svg" alt="" />
+        </div>
+      </div>`,
+  }),
+};
 
 export const Colors: StoryObj = { render: () => ({ template: '<story-colors />', moduleMetadata: { imports: [ColorsStory] } }) };
 

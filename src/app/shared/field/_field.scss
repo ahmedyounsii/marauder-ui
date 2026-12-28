@@ -1,0 +1,50 @@
+// Look of the native field inside the text components: m-input, m-textarea, m-input-number, m-password.
+// $name: prefix of the variables, which each component lists: --m-<name>-padding...
+@mixin field($name) {
+  padding: var(--m-#{$name}-padding);
+  border: 1px solid var(--m-#{$name}-border-color);
+  border-radius: var(--m-#{$name}-radius);
+  background: var(--m-#{$name}-background);
+  color: var(--m-#{$name}-color);
+  font-family: inherit;
+  font-size: var(--m-#{$name}-font-size);
+  line-height: normal;
+  box-shadow: var(--m-#{$name}-shadow);
+  outline: none;
+  appearance: none;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+  &::placeholder {
+    color: var(--m-#{$name}-placeholder-color);
+  }
+
+  &:enabled:hover {
+    border-color: var(--m-#{$name}-hover-border-color);
+  }
+
+  &:enabled:focus {
+    border-color: var(--m-#{$name}-focus-border-color);
+  }
+
+  &:disabled {
+    background: var(--m-#{$name}-disabled-background);
+    color: var(--m-#{$name}-disabled-color);
+    opacity: 1;
+  }
+
+  &:read-only:enabled {
+    background: var(--m-#{$name}-readonly-background);
+  }
+}
+
+@mixin field-invalid($name) {
+  border-color: var(--m-#{$name}-invalid-color);
+
+  &::placeholder {
+    color: var(--m-#{$name}-invalid-color);
+  }
+}
