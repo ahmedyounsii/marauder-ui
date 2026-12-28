@@ -1,0 +1,43 @@
+:host {
+  display: inline-block;
+  line-height: 0;
+  cursor: pointer;
+  user-select: none;
+  // Turning it with a finger doesn't scroll the page
+  touch-action: none;
+}
+
+:host(.readonly) {
+  cursor: default;
+  touch-action: auto;
+}
+
+:host(.disabled) {
+  cursor: default;
+  opacity: 0.6;
+  touch-action: auto;
+}
+
+:host(:focus-visible) {
+  outline: 2px solid var(--m-primary-500);
+  outline-offset: 2px;
+}
+
+path {
+  fill: none;
+}
+
+.track {
+  stroke: var(--m-knob-track-bg, var(--m-surface-200));
+}
+
+.range {
+  stroke: var(--m-knob-color, var(--m-primary-500));
+}
+
+text {
+  fill: var(--m-knob-text-color, var(--m-surface-700));
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

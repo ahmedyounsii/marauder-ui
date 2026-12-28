@@ -1,0 +1,75 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "save": "Save",
+    "search": "Search...",
+    "noResults": "No results",
+    "clear": "Clear",
+    "loading": "Loading...",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "confirm": {
+    "delete": "Delete"
+  },
+  "auth": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "strength": {
+      "weak": "Weak",
+      "medium": "Medium",
+      "strong": "Strong"
+    }
+  },
+  "ratings": {
+    "pick": "Your rating",
+    "starsCount": "{{count}} out of 5",
+    "outOf": "Rated {{value}} out of 5",
+    "levels": {
+      "1": "Poor",
+      "2": "Fair",
+      "3": "Good",
+      "4": "Very good",
+      "5": "Excellent"
+    }
+  },
+  "chat": {
+    "view": "View"
+  },
+  "theme": {
+    "menu": "Appearance",
+    "mode": "Mode",
+    "modes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "color": "Theme color",
+    "colors": {
+      "emerald": "Emerald",
+      "blue": "Blue",
+      "violet": "Violet",
+      "orange": "Orange",
+      "rose": "Rose"
+    },
+    "surface": "Surface color",
+    "surfaces": {
+      "slate": "Slate",
+      "gray": "Gray",
+      "zinc": "Zinc",
+      "neutral": "Neutral",
+      "stone": "Stone",
+      "soho": "Soho",
+      "viva": "Viva",
+      "ocean": "Ocean",
+      "sand": "Sand",
+      "navy": "Navy",
+      "forest": "Forest",
+      "plum": "Plum",
+      "blush": "Blush"
+    }
+  }
+}

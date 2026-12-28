@@ -1,0 +1,100 @@
+<div
+  #scroller
+  class="scroll"
+  [class.hidden-left]="hiddenLeft()"
+  [class.hidden-right]="hiddenRight()"
+  (scroll)="onScroll()"
+>
+  <table [class.striped]="striped()" [attr.aria-label]="ariaLabel() || null">
+    <thead>
+      <tr>
+        @for (column of config(); track column.field; let i = $index) {
+          <th
+            #head
+            scope="col"
+            [class]="'align-' + alignOf(column)"
+            [class.frozen]="frozen()[i]"
+            [class.edge-left]="frozen()[i]?.edge && frozen()[i]?.side === 'left'"
+            [class.edge-right]="frozen()[i]?.edge && frozen()[i]?.side === 'right'"
+            [style.left.px]="frozen()[i]?.side === 'left' ? frozen()[i]?.offset : null"
+            [style.right.px]="frozen()[i]?.side === 'right' ? frozen()[i]?.offset : null"
+            [style.width]="column.width"
+          >
+            <span class="title">
+              @if (column.icon) {
+                <i [class]="column.icon" aria-hidden="true"></i>
+              }
+              @if (column.title) {
+                {{ column.title | translate }}
+              }
+            </span>
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of rows(); track item.key) {
+        <tr>
+          @for (column of config(); track column.field; let i = $index) {
+            @let cell = item.cells[i];
+            <td
+              [class]="'align-' + alignOf(column)"
+              [class.nowrap]="column.type === 'date'"
+              [class.frozen]="frozen()[i]"
+              [class.edge-left]="frozen()[i]?.edge && frozen()[i]?.side === 'left'"
+              [class.edge-right]="frozen()[i]?.edge && frozen()[i]?.side === 'right'"
+              [style.left.px]="frozen()[i]?.side === 'left' ? frozen()[i]?.offset : null"
+              [style.right.px]="frozen()[i]?.side === 'right' ? frozen()[i]?.offset : null"
+            >
+              @if (templates().get(column.field); as template) {
+                <ng-container
+                  [ngTemplateOutlet]="template"
+                  [ngTemplateOutletContext]="{ $implicit: cell.value, row: item.row }"
+                />
+              } @else if (cell.empty) {
+                <span class="none">—</span>
+              } @else {
+                @switch (column.type) {
+                  @case ('tag') {
+                    <span class="tags">
+                      @for (tag of cell.tags; track $index) {
+                        <m-tag
+                          [variant]="tag.variant"
+                          [icon]="tag.icon"
+                          [display]="column.display ?? 'filled'"
+                          [size]="column.size ?? 'sm'"
+                          >{{ tag.label | translate }}</m-tag
+                        >
+                      }
+                    </span>
+                  }
+                  @case ('boolean') {
+                    <i
+                      [class]="cell.value ? 'mi mi-tick yes' : 'mi mi-close no'"
+                      aria-hidden="true"
+                    ></i>
+                    <span class="visually-hidden">{{
+                      (cell.value ? 'common.yes' : 'common.no') | translate
+                    }}</span>
+                  }
+                  @case ('image') {
+                    <img [src]="cell.text" [alt]="altOf(item.row, column)" loading="lazy" />
+                  }
+                  @default {
+                    {{ cell.text }}
+                  }
+                }
+              }
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td class="empty" [attr.colspan]="config().length">
+            <m-empty [icon]="emptyIcon()" [title]="emptyTitle() | translate" />
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

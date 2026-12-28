@@ -1,0 +1,75 @@
+// Sizes and colors can be overridden by the parent:
+// --m-toggleswitch-width, --m-toggleswitch-height, --m-toggleswitch-gutter,
+// --m-toggleswitch-on-bg, --m-toggleswitch-off-bg
+:host {
+  --m-toggleswitch-width: 2.5rem;
+  --m-toggleswitch-height: 1.5rem;
+  --m-toggleswitch-gutter: 0.25rem;
+  --m-toggleswitch-on-bg: var(--m-primary-500);
+  --m-toggleswitch-off-bg: var(--m-surface-300);
+
+  display: inline-flex;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+input {
+  --m-handle-size: calc(var(--m-toggleswitch-height) - 2 * var(--m-toggleswitch-gutter));
+
+  position: relative;
+  flex-shrink: 0;
+  width: var(--m-toggleswitch-width);
+  height: var(--m-toggleswitch-height);
+  margin: 0;
+  border: none;
+  border-radius: var(--m-toggleswitch-height);
+  background: var(--m-toggleswitch-off-bg);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+
+  // Handle
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--m-toggleswitch-gutter);
+    left: var(--m-toggleswitch-gutter);
+    width: var(--m-handle-size);
+    height: var(--m-handle-size);
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+  }
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--m-toggleswitch-off-bg) 80%, var(--m-surface-950));
+  }
+
+  &:checked {
+    background: var(--m-toggleswitch-on-bg);
+
+    &::before {
+      transform: translateX(
+        calc(var(--m-toggleswitch-width) - var(--m-handle-size) - 2 * var(--m-toggleswitch-gutter))
+      );
+    }
+
+    &:hover:not(:disabled) {
+      background: var(--m-primary-600);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-primary-500);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}

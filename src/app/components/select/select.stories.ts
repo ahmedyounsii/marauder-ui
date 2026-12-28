@@ -1,0 +1,59 @@
+import { FormsModule } from '@angular/forms';
+import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
+import { SelectComponent } from './select.component';
+
+const PRODUCTS = [
+  { id: 'tshirt', name: 'T-shirt', icon: 'mi mi-bag-1' },
+  { id: 'hoodie', name: 'Sweat à capuche', icon: 'mi mi-bag-2' },
+  { id: 'cap', name: 'Casquette', icon: 'mi mi-bag-3' },
+  { id: 'totebag', name: 'Tote bag', icon: 'mi mi-bag-4' },
+  { id: 'mug', name: 'Mug', icon: 'mi mi-bag-5' },
+];
+
+type SelectArgs = Pick<
+  SelectComponent,
+  'placeholder' | 'multiple' | 'filter' | 'showClear' | 'disabled' | 'fluid' | 'ariaLabel'
+> & { model: unknown };
+
+const meta: Meta<SelectArgs> = {
+  title: 'Forms/Select',
+  component: SelectComponent,
+  decorators: [moduleMetadata({ imports: [FormsModule, SelectComponent] })],
+  args: {
+    model: null,
+    placeholder: 'Choisir un produit',
+    ariaLabel: 'Produit',
+    multiple: false,
+    filter: false,
+    showClear: false,
+    disabled: false,
+    fluid: false,
+  },
+  render: (args) => ({
+    props: { ...args, options: PRODUCTS },
+    template: `
+      <m-select style="min-width:260px" [options]="options" optionLabel="name" optionValue="id"
+        [placeholder]="placeholder" [ariaLabel]="ariaLabel" [multiple]="multiple" [filter]="filter"
+        [showClear]="showClear" [fluid]="fluid" [disabled]="disabled" [(ngModel)]="model" />`,
+  }),
+};
+export default meta;
+type Story = StoryObj<SelectArgs>;
+
+export const Playground: Story = {};
+export const WithFilter: Story = { args: { filter: true, showClear: true, model: 'hoodie' } };
+export const Multiple: Story = { args: { multiple: true, model: ['tshirt', 'cap'] } };
+export const Disabled: Story = { args: { disabled: true, model: 'mug' } };
+
+export const CustomTemplates: Story = {
+  args: { model: 'cap' },
+  render: (args) => ({
+    props: { ...args, options: PRODUCTS },
+    template: `
+      <m-select style="min-width:260px" [options]="options" optionLabel="name" optionValue="id"
+        [ariaLabel]="ariaLabel" [(ngModel)]="model">
+        <ng-template #item let-option><i [class]="option.icon" aria-hidden="true"></i> {{ option.name }}</ng-template>
+        <ng-template #selectedItem let-option><i [class]="option.icon" aria-hidden="true"></i> {{ option.name }}</ng-template>
+      </m-select>`,
+  }),
+};

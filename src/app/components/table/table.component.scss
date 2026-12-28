@@ -1,0 +1,137 @@
+// Can be overridden by the parent: --m-table-cell-padding, --m-table-image-size
+:host {
+  display: block;
+  border: var(--m-global-border);
+  border-radius: var(--m-card-radius);
+  background: var(--m-surface-0);
+}
+
+.scroll {
+  // Keeps the absolute screen reader texts inside, so they scroll with their cell
+  position: relative;
+  // and the frozen columns under the page's own overlays
+  z-index: 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  // Not collapsed: the borders of the frozen cells would scroll away
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: var(--m-table-cell-padding, 12px);
+  vertical-align: middle;
+}
+
+th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--m-surface-600);
+  background: var(--m-surface-100);
+  border-bottom: var(--m-global-border);
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  i {
+    font-size: 14px;
+  }
+}
+
+td {
+  color: var(--m-surface-700);
+}
+
+tbody tr {
+  background: var(--m-surface-0);
+}
+
+tbody tr + tr td {
+  border-top: 1px solid var(--m-surface-100);
+}
+
+.striped tbody tr:nth-child(even) {
+  background: var(--m-surface-100);
+}
+
+// Frozen columns: opaque (the row's color) over the ones scrolling under them
+.frozen {
+  position: sticky;
+  z-index: 1;
+}
+
+td.frozen {
+  background: inherit;
+}
+
+.edge-left,
+.edge-right {
+  transition: box-shadow 0.15s;
+}
+
+.hidden-left .edge-left {
+  box-shadow:
+    inset -1px 0 0 var(--m-surface-200),
+    6px 0 8px -6px rgba(0, 0, 0, 0.25);
+}
+
+.hidden-right .edge-right {
+  box-shadow:
+    inset 1px 0 0 var(--m-surface-200),
+    -6px 0 8px -6px rgba(0, 0, 0, 0.25);
+}
+
+.align-left {
+  text-align: left;
+}
+
+.align-center {
+  text-align: center;
+}
+
+.align-right {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+img {
+  width: var(--m-table-image-size, 40px);
+  height: var(--m-table-image-size, 40px);
+  object-fit: contain;
+  background: var(--m-surface-100);
+}
+
+.yes {
+  color: var(--m-green-500);
+}
+
+.no,
+.none {
+  color: var(--m-surface-400);
+}
+
+.empty {
+  padding: 0;
+}

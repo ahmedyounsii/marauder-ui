@@ -1,0 +1,38 @@
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--m-skeleton-radius, var(--m-card-radius));
+  background: var(--m-skeleton-bg, var(--m-surface-200));
+}
+
+:host(.circle) {
+  border-radius: 50%;
+}
+
+// Shine sweeping from left to right
+:host::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--m-skeleton-shine, var(--m-surface-0)),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: skeleton-shine 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host::after {
+    animation: none;
+  }
+}
+
+@keyframes skeleton-shine {
+  to {
+    transform: translateX(100%);
+  }
+}

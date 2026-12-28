@@ -1,0 +1,75 @@
+{
+  "common": {
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "confirm": "Confirmer",
+    "delete": "Supprimer",
+    "save": "Enregistrer",
+    "search": "Rechercher...",
+    "noResults": "Aucun résultat",
+    "clear": "Effacer",
+    "loading": "Chargement...",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "confirm": {
+    "delete": "Supprimer"
+  },
+  "auth": {
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "strength": {
+      "weak": "Faible",
+      "medium": "Moyen",
+      "strong": "Fort"
+    }
+  },
+  "ratings": {
+    "pick": "Votre note",
+    "starsCount": "{{count}} sur 5",
+    "outOf": "Noté {{value}} sur 5",
+    "levels": {
+      "1": "Décevant",
+      "2": "Moyen",
+      "3": "Bien",
+      "4": "Très bien",
+      "5": "Excellent"
+    }
+  },
+  "chat": {
+    "view": "Voir"
+  },
+  "theme": {
+    "menu": "Apparence",
+    "mode": "Mode",
+    "modes": {
+      "light": "Clair",
+      "dark": "Sombre",
+      "system": "Système"
+    },
+    "color": "Couleur du thème",
+    "colors": {
+      "emerald": "Émeraude",
+      "blue": "Bleu",
+      "violet": "Violet",
+      "orange": "Orange",
+      "rose": "Rose"
+    },
+    "surface": "Couleur de surface",
+    "surfaces": {
+      "slate": "Ardoise",
+      "gray": "Gris",
+      "zinc": "Zinc",
+      "neutral": "Neutre",
+      "stone": "Pierre",
+      "soho": "Soho",
+      "viva": "Viva",
+      "ocean": "Océan",
+      "sand": "Sable",
+      "navy": "Marine",
+      "forest": "Forêt",
+      "plum": "Prune",
+      "blush": "Poudré"
+    }
+  }
+}

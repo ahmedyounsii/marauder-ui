@@ -1,0 +1,33 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--m-surface-0) 97%, transparent);
+}
+
+:host(.opaque) {
+  background: var(--m-surface-0);
+}
+
+.loader-mask-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.loader-mask-spinner {
+  font-size: 40px;
+  color: var(--m-primary-500);
+}
+
+.loader-mask-text {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--m-surface-500);
+}

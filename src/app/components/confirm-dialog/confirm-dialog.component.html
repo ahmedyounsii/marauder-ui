@@ -1,0 +1,27 @@
+@let request = confirm.request();
+<m-dialog
+  [header]="request?.header ?? ''"
+  [open]="!!request"
+  (openChange)="onOpenChange($event)"
+  width="360px"
+>
+  <p class="confirm-text">{{ request?.message }}</p>
+  <div dialogFooter class="dialog-actions">
+    <button
+      class="m-btn m-btn-xs m-btn-secondary m-btn-text"
+      (click)="confirm.close(false)"
+    >
+      <span>{{ request?.rejectLabel ?? ('common.cancel' | translate) }}</span>
+    </button>
+    <button
+      class="m-btn m-btn-xs"
+      [class.m-btn-danger]="request?.severity === 'danger'"
+      [class.m-btn-success]="request?.severity !== 'danger'"
+      [class.m-btn-outlined]="request?.severity !== 'danger'"
+      (click)="confirm.close(true)"
+    >
+      <i [class]="request?.acceptIcon ?? 'mi mi-tick'" aria-hidden="true"></i>
+      <span>{{ request?.acceptLabel ?? ('common.confirm' | translate) }}</span>
+    </button>
+  </div>
+</m-dialog>

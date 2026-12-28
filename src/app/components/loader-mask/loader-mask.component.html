@@ -1,0 +1,8 @@
+<div class="loader-mask-content">
+  <i class="mi mi-loading mi-spin loader-mask-spinner" aria-hidden="true"></i>
+  @if (text(); as text) {
+    <p class="loader-mask-text">{{ text }}</p>
+  } @else {
+    <span class="visually-hidden">{{ 'common.loading' | translate }}</span>
+  }
+</div>

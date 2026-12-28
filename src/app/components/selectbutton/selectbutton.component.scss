@@ -1,0 +1,116 @@
+// Colors can be overridden by the parent, e.g. on a card or over an image:
+// --m-selectbutton-bg, --m-selectbutton-active-bg, --m-selectbutton-border,
+// --m-selectbutton-option-flex (1 to share the width between the options)
+:host {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-height: var(--m-input-height);
+  padding: 4px;
+  border: var(--m-selectbutton-border, 1px solid var(--m-surface-200));
+  border-radius: var(--m-button-radius);
+  background: var(--m-selectbutton-bg, var(--m-surface-0));
+}
+
+:host(.fluid) {
+  display: flex;
+  --m-selectbutton-option-flex: 1;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: var(--m-selectbutton-option-flex, 0 0 auto);
+  gap: 6px;
+  // Fills the group's min-height: --m-input-height minus 4px padding and 1px border on each side
+  min-height: calc(var(--m-input-height) - 10px);
+  padding: 0 12px;
+  border: none;
+  border-radius: calc(var(--m-button-radius) - 3px);
+  background: none;
+  color: var(--m-surface-500);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+
+  &:hover:not(:disabled) {
+    color: var(--m-surface-800);
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--m-selectbutton-active-bg, var(--m-surface-100));
+    color: var(--m-primary-500) !important;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-primary-500);
+    outline-offset: 1px;
+  }
+}
+
+i {
+  font-size: 14px;
+}
+
+.label {
+  font-size: 12px;
+}
+
+// Icon on top of the label
+:host(.vertical) button {
+  flex-direction: column;
+  gap: 4px;
+  height: auto;
+  padding: 8px 12px;
+
+  i {
+    font-size: 16px;
+  }
+}
+
+// Options on several lines: separate buttons, no group background or border.
+// The group keeps its size (transparent border, same padding) and the buttons
+// get an inset ring instead of a border, so the wrap doesn't toggle back and forth
+:host(.wrapped) {
+  border-color: transparent;
+  background: none;
+
+  button {
+    background: var(--m-selectbutton-bg, var(--m-surface-0));
+    box-shadow: inset 0 0 0 1px var(--m-surface-200);
+
+    &[aria-pressed="true"] {
+      background: var(--m-selectbutton-active-bg, var(--m-surface-100));
+      box-shadow: inset 0 0 0 1px var(--m-primary-500);
+    }
+  }
+}
+
+// Number of items behind the option
+.count {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--m-tags-radius);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--m-surface-500);
+  background: var(--m-surface-100);
+}
+
+[aria-pressed="true"] .count {
+  color: var(--m-surface-0);
+  background: var(--m-primary-500);
+}
