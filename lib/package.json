@@ -26,6 +26,15 @@
   "exports": {
     "./styles.css": {
       "default": "./styles.css"
+    },
+    "./reset.css": {
+      "default": "./reset.css"
+    },
+    "./utilities.css": {
+      "default": "./utilities.css"
+    },
+    "./montserrat.css": {
+      "default": "./montserrat.css"
     }
   }
 }

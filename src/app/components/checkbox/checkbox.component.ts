@@ -17,7 +17,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 @Component({
     selector: 'm-checkbox',
     templateUrl: './checkbox.component.html',
-    styleUrl: './checkbox.component.scss',
+    styleUrls: ['../../shared/base.scss', './checkbox.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
       {

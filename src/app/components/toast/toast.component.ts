@@ -38,6 +38,7 @@ const ICONS: Record<AppToast['type'], { severity: IconSeverity; icon: string }> 
       </div>
     }
   `,
+  styleUrl: '../../shared/base.scss',
   styles: `
     /* Defaults of the variables. :where() keeps them weak: any rule on m-toast overrides them */
     :where(:host) {

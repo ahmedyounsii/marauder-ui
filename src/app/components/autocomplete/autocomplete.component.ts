@@ -36,7 +36,7 @@ let nextId = 0;
   selector: 'm-autocomplete',
   imports: [NgTemplateOutlet, UiTranslatePipe, PopoverComponent],
   templateUrl: './autocomplete.component.html',
-  styleUrls: ['./autocomplete.component.scss'],
+  styleUrls: ['../../shared/base.scss', './autocomplete.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {

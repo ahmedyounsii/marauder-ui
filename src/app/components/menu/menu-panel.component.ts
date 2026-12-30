@@ -67,7 +67,7 @@ let nextId = 0;
   selector: 'm-menu-panel',
   imports: [UiTranslatePipe],
   templateUrl: './menu-panel.component.html',
-  styleUrl: './menu-panel.component.scss',
+  styleUrls: ['../../shared/base.scss', './menu-panel.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MenuPanelComponent {

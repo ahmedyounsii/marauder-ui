@@ -22,74 +22,6 @@
   color-scheme: dark;
 }
 
-/* Thin rounded scrollbars without arrows. Chromium/Safari use the ::-webkit-scrollbar
-   pseudo elements (the standard properties would override them), Firefox the standard ones. */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track,
-::-webkit-scrollbar-corner {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--m-surface-500) 35%, transparent);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--m-surface-500) 60%, transparent);
-}
-::-webkit-scrollbar-button {
-  display: none;
-}
-@supports not selector(::-webkit-scrollbar) {
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--m-surface-500) 35%, transparent) transparent;
-  }
-}
-
-body {
-  background: var(--m-surface-0);
-  color: var(--m-surface-700);
-  min-height: 100dvh;
-}
-
-html {
-  overflow-y: scroll;
-  scrollbar-gutter: auto;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  font-style: normal;
-}
-
-p {
-  margin: 0;
-}
-
-button {
-  cursor: pointer;
-  &:active {
-    opacity: 0.6;
-  }
-}
-
-hr {
-  border-color: var(--m-surface-300);
-  margin: 0;
-}
-
-/* "Aperçu" pill at the bottom of a picture that opens the previewer: slides up when its
-   .preview-trigger is hovered or focused, always visible on touch screens */
-.preview-trigger {
-  position: relative;
-  // Page font for the pill, not the button's default one
-  font-family: inherit;
-}
-
 /* Marauder icons (themes/marauder-icons, font + CSS are generated): the font only sets the glyphs,
    these add the inline-block display and spin animation the glyphs need. */
 .mi {
@@ -104,4 +36,17 @@ hr {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* Hidden on screen, still read by screen readers */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }

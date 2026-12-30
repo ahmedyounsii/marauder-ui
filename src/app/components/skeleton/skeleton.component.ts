@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 @Component({
     selector: 'm-skeleton',
     template: '',
-    styleUrl: './skeleton.component.scss',
+    styleUrls: ['../../shared/base.scss', './skeleton.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
       '[class.circle]': "shape() === 'circle'",

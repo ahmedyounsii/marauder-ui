@@ -36,6 +36,7 @@ export function initialsOf(name: string): string {
     }
     <ng-content />
   `,
+  styleUrl: '../../shared/base.scss',
   styles: `
     /* Defaults of the variables. :where() keeps them weak: any rule on m-avatar overrides them */
     :where(:host) {
@@ -151,6 +152,7 @@ export class AvatarComponent {
       </span>
     }
   `,
+  styleUrl: '../../shared/base.scss',
   styles: `
     :where(:host) {
       --m-avatar-group-overlap: -10px;

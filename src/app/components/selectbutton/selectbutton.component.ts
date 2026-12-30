@@ -39,7 +39,7 @@ export const toSelectOptions = <T>(
     selector: 'm-selectbutton',
     imports: [UiTranslatePipe],
     templateUrl: './selectbutton.component.html',
-    styleUrl: './selectbutton.component.scss',
+    styleUrls: ['../../shared/base.scss', './selectbutton.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
       role: 'group',

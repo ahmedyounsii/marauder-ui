@@ -32,7 +32,7 @@ let scrollLocks = 0;
   selector: 'm-drawer',
   imports: [UiTranslatePipe, ButtonComponent],
   templateUrl: './drawer.component.html',
-  styleUrl: './drawer.component.scss',
+  styleUrls: ['../../shared/base.scss', './drawer.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.left]': "position() === 'left'",

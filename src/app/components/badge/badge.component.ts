@@ -24,6 +24,7 @@ export type BadgeSize = 'sm' | 'md' | 'lg';
       }
     }
   `,
+  styleUrl: '../../shared/base.scss',
   styles: `
     /* Defaults of the variables. :where() keeps them weak: any rule on m-badge overrides them */
     :where(:host) {

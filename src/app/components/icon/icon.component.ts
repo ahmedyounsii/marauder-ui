@@ -25,6 +25,7 @@ export type IconSize = 'xs' | 'sm' | 'md' | 'lg';
     }
     <ng-content />
   `,
+  styleUrl: '../../shared/base.scss',
   styles: `
     /* Defaults of the variables. :where() keeps them weak: any rule on m-icon overrides them */
     :where(:host) {

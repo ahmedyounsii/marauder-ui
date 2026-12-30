@@ -23,6 +23,7 @@ let nextId = 0;
 @Component({
   selector: 'm-nav-tab',
   template: '<ng-content />',
+  styleUrl: '../../shared/base.scss',
   styles: `
     :host {
       display: block;
@@ -127,7 +128,7 @@ export class NavTabComponent {
     </div>
     <ng-content />
   `,
-  styleUrl: './nav-tabs.component.scss',
+  styleUrls: ['../../shared/base.scss', './nav-tabs.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class.fluid]': 'fluid()' },
 })

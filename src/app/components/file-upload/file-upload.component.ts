@@ -48,7 +48,7 @@ export function acceptsFile(file: File, accept: string): boolean {
   selector: 'm-file-upload',
   imports: [UiTranslatePipe],
   templateUrl: './file-upload.component.html',
-  styleUrl: './file-upload.component.scss',
+  styleUrls: ['../../shared/base.scss', './file-upload.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {

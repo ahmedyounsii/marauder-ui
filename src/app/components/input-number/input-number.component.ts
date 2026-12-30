@@ -28,7 +28,7 @@ const optionalNumber = (value: unknown): number | undefined =>
 @Component({
     selector: 'm-input-number',
     templateUrl: './input-number.component.html',
-    styleUrl: './input-number.component.scss',
+    styleUrls: ['../../shared/base.scss', './input-number.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
       {

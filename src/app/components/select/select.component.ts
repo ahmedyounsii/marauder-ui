@@ -37,7 +37,7 @@ let nextId = 0;
     selector: 'm-select',
     imports: [NgTemplateOutlet, UiTranslatePipe, PopoverComponent],
     templateUrl: './select.component.html',
-    styleUrl: './select.component.scss',
+    styleUrls: ['../../shared/base.scss', './select.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
       {

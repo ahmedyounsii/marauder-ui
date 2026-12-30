@@ -10,7 +10,7 @@ const DEBOUNCE_MS = 300;
     selector: 'm-search-input',
     imports: [InputComponent, UiTranslatePipe],
     templateUrl: './search-input.component.html',
-    styleUrl: './search-input.component.scss',
+    styleUrls: ['../../shared/base.scss', './search-input.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchInputComponent {

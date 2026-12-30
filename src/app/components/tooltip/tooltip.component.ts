@@ -45,7 +45,7 @@ let nextId = 0;
       {{ content() }}
     }
   `,
-  styleUrl: './tooltip.component.scss',
+  styleUrls: ['../../shared/base.scss', './tooltip.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'tooltip',

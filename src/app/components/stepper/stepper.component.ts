@@ -26,6 +26,7 @@ let nextId = 0;
 @Component({
   selector: 'm-step',
   template: '<ng-content /><ng-content select="[stepActions]" />',
+  styleUrl: '../../shared/base.scss',
   styles: `
     :host {
       display: block;
@@ -138,7 +139,7 @@ export class StepComponent {
     </ol>
     <div class="contents"><ng-content /></div>
   `,
-  styleUrl: './stepper.component.scss',
+  styleUrls: ['../../shared/base.scss', './stepper.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class.vertical]': "orientation() === 'vertical'" },
 })

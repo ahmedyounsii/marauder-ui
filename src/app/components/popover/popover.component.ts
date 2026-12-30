@@ -27,7 +27,7 @@ const EDGE = 8;
 @Component({
     selector: 'm-popover',
     templateUrl: './popover.component.html',
-    styleUrl: './popover.component.scss',
+    styleUrls: ['../../shared/base.scss', './popover.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PopoverComponent {

@@ -17,7 +17,7 @@ const ICONS: Record<MessageSeverity, string> = {
     <i [class]="icon()" aria-hidden="true"></i>
     <span class="text">{{ text() }}<ng-content /></span>
   `,
-    styleUrl: './message.component.scss',
+    styleUrls: ['../../shared/base.scss', './message.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
       '[attr.data-severity]': 'severity()',

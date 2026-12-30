@@ -129,7 +129,7 @@ export type PageChange = {
 
     <div class="end"><ng-content select="[paginatorEnd]" /></div>
   `,
-  styleUrl: './paginator.component.scss',
+  styleUrls: ['../../shared/base.scss', './paginator.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'navigation',

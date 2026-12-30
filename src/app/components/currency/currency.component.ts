@@ -36,7 +36,7 @@ export type CurrencySize = 'xs' | 'sm' | 'md' | 'lg';
       }
     }
   `,
-  styleUrl: './currency.component.scss',
+  styleUrls: ['../../shared/base.scss', './currency.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': '"size-" + size()' },
 })

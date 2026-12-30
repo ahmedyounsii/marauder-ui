@@ -53,7 +53,7 @@ export type DatepickerValue = Date | string | readonly (Date | string)[] | null;
   selector: 'm-datepicker',
   imports: [UiTranslatePipe, ButtonComponent, PopoverComponent],
   templateUrl: './datepicker.component.html',
-  styleUrl: './datepicker.component.scss',
+  styleUrls: ['../../shared/base.scss', './datepicker.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {

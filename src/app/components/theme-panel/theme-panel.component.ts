@@ -73,7 +73,7 @@ import {
       </div>
     </div>
   `,
-  styleUrl: './theme-panel.component.scss',
+  styleUrls: ['../../shared/base.scss', './theme-panel.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ThemePanelComponent {

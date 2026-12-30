@@ -21,19 +21,27 @@ In `angular.json`, add the styles, and the flags and currency icons if you use t
 ]
 ```
 
-`styles.css` holds the colors, the icon font, the Montserrat font and a CSS reset that applies to the whole page.
+`styles.css` is the only one needed: the colors and the icon font. It doesn't change the rest of the page. The others are optional, to add next to it:
 
-In `app.config.ts`, pick the language of the texts built in the components (`'fr'` or `'en'`):
+| File | What it does |
+| ---- | ------------ |
+| `reset.css` | Base look of the whole page: no margins, headings, thin scrollbars, background and text color of the theme, Montserrat as the font. Put it before `styles.css` |
+| `montserrat.css` | Loads the Montserrat font |
+| `utilities.css` | The classes for spacing, flex and grid, texts, colors and radius described below |
+
+Without `reset.css`, the components take the font of the page, and the page chooses its own background: `var(--m-surface-0)` follows the theme and the dark mode.
+
+In `app.config.ts`, pick the language of the texts built in the components (`'en'`, the default, or `'fr'`):
 
 ```ts
 import { provideUi } from '@marauder/ui';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideUi({ lang: 'fr' })],
+  providers: [provideUi({ lang: 'en' })],
 };
 ```
 
-No translation library is needed. Change the language with `inject(LanguageService).use('en')`: the texts, the country and currency names and the dates follow.
+No translation library is needed. Change the language with `inject(LanguageService).use('fr')`: the texts, the country and currency names and the dates follow.
 
 ## Use
 
@@ -139,7 +147,7 @@ Import `MenuComponent` and `MenuTriggerDirective`. For a right click, put `[mCon
 
 The labels you give the components (select options, table columns, tags...) can be plain texts or translation keys.
 
-**Another language, or other texts:** pass them to `provideUi`. Missing keys fall back to French.
+**Another language, or other texts:** pass them to `provideUi`. Missing keys fall back to English.
 
 ```ts
 provideUi({
@@ -198,6 +206,8 @@ m-panel {
   --m-panel-header-padding: 20px;
 }
 ```
+
+The classes of the next sections are in `utilities.css`.
 
 ## Spacing
 
@@ -343,6 +353,10 @@ Put `hover:` before any text, background or border color class to apply it on ho
 ```
 
 They have no effect on touch screens, where the hover would stay after a tap.
+
+## License
+
+MIT.
 
 ## Credits
 

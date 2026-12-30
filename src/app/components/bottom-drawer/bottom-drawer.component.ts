@@ -51,7 +51,7 @@ let scrollLocks = 0;
   selector: 'm-bottom-drawer',
   standalone: true,
   templateUrl: './bottom-drawer.component.html',
-  styleUrl: './bottom-drawer.component.scss',
+  styleUrls: ['../../shared/base.scss', './bottom-drawer.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.mobile-only]': 'mobileOnly()',

@@ -81,7 +81,7 @@ import { cleanPhone, formatPhone, guidePhone, parsePhone, PHONE_COUNTRIES, PHONE
       (blur)="onBlur()"
     />
   `,
-  styleUrl: './phone-input.component.scss',
+  styleUrls: ['../../shared/base.scss', './phone-input.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {

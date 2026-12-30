@@ -13,7 +13,7 @@ import {
 @Component({
     selector: 'm-slider',
     templateUrl: './slider.component.html',
-    styleUrl: './slider.component.scss',
+    styleUrls: ['../../shared/base.scss', './slider.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
       '[style.--m-slider-fill]': 'fill() + "%"',

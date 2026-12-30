@@ -44,7 +44,7 @@ export type InputType = 'text' | 'email' | 'tel' | 'url' | 'search';
       (blur)="onTouched()"
     />
   `,
-  styleUrl: './input.component.scss',
+  styleUrls: ['../../shared/base.scss', './input.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {

@@ -34,6 +34,7 @@ import { ThemePanelComponent } from '../theme-panel/theme-panel.component';
       </m-popover>
     }
   `,
+  styleUrl: '../../shared/base.scss',
   styles: `
     :host {
       display: flex;

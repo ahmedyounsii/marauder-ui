@@ -1,20 +1,4 @@
-// Global styles, compiled by Sass (@use) instead of url() imports
-@use './app/themes/reboot';
-@use './app/themes/colors';
-@use './app/themes/global';
-@use './app/themes/spacing';
-@use './app/themes/layout';
-@use './app/themes/font-size';
-@use './app/themes/font-weight';
-@use './app/themes/text';
-@use './app/themes/background';
-@use './app/themes/border';
-@use './app/themes/radius';
-
-ol,
-ul,
-dl {
-  margin-top: 0;
-  margin-bottom: 0;
-  padding: 0;
-}
+// Everything, for the demo page and Storybook. The package has one file for each
+@use './styles/reset';
+@use './styles/core';
+@use './styles/utilities';

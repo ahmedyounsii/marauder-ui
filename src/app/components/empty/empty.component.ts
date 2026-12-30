@@ -7,7 +7,7 @@ import { IconComponent } from '../icon/icon.component';
     selector: 'm-empty',
     imports: [ButtonComponent, IconComponent],
     templateUrl: './empty.component.html',
-    styleUrl: './empty.component.scss',
+    styleUrls: ['../../shared/base.scss', './empty.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class EmptyComponent {

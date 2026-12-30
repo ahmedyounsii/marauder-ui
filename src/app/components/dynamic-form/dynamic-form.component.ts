@@ -144,7 +144,7 @@ function sameValues(a: DynamicFormValue, b: DynamicFormValue): boolean {
     ToggleSwitchComponent,
   ],
   templateUrl: './dynamic-form.component.html',
-  styleUrl: './dynamic-form.component.scss',
+  styleUrls: ['../../shared/base.scss', './dynamic-form.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DynamicFormComponent {

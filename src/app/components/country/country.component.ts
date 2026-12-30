@@ -34,7 +34,7 @@ export type CountrySize = 'xs' | 'sm' | 'md' | 'lg';
       <span class="name">{{ label() }}</span>
     }
   `,
-  styleUrl: './country.component.scss',
+  styleUrls: ['../../shared/base.scss', './country.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': '"size-" + size()' },
 })

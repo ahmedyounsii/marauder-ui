@@ -43,6 +43,7 @@ export type ProgressBarSize = 'sm' | 'md' | 'lg';
       <div class="fill" [style.width.%]="indeterminate() ? null : percent()"></div>
     </div>
   `,
+  styleUrl: '../../shared/base.scss',
   styles: `
     /* Defaults of the variables. :where() keeps them weak: any rule on m-progress-bar overrides them */
     :where(:host) {

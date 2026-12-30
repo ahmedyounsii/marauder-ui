@@ -25,7 +25,7 @@ let nextId = 0;
     selector: 'm-dialog',
     imports: [UiTranslatePipe, ButtonComponent],
     templateUrl: './dialog.component.html',
-    styleUrl: './dialog.component.scss',
+    styleUrls: ['../../base.scss', './dialog.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DialogComponent {

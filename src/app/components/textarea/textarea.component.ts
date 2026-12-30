@@ -35,7 +35,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
       (blur)="onTouched()"
     ></textarea>
   `,
-  styleUrl: './textarea.component.scss',
+  styleUrls: ['../../shared/base.scss', './textarea.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {

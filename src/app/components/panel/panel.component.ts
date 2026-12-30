@@ -87,7 +87,7 @@ let nextId = 0;
       </span>
     </ng-template>
   `,
-  styleUrl: './panel.component.scss',
+  styleUrls: ['../../shared/base.scss', './panel.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.collapsible]': 'collapsible()',

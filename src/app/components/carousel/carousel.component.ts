@@ -23,6 +23,7 @@ import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
 @Component({
   selector: 'm-carousel-item',
   template: '<ng-content />',
+  styleUrl: '../../shared/base.scss',
   styles: `
     :host {
       flex: 0 0 calc((100% - (var(--m-carousel-visible) - 1) * var(--m-carousel-gap)) / var(--m-carousel-visible));
@@ -57,7 +58,7 @@ export class CarouselItemComponent {
   selector: 'm-carousel',
   imports: [UiTranslatePipe],
   templateUrl: './carousel.component.html',
-  styleUrl: './carousel.component.scss',
+  styleUrls: ['../../shared/base.scss', './carousel.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'region',

@@ -3,15 +3,6 @@
    Sides: none = all, t = top, b = bottom, s = start, e = end, x = start + end, y = top + bottom.
    Start / end are left / right, swapped in right-to-left pages.
    Steps: 0 = none, 1 = xs, 2 = sm, 3 = md, 4 = lg, 5 = xl, 6 = xxl. Margins also have auto. */
-:root {
-  --m-spacing-xs: 4px;
-  --m-spacing-sm: 8px;
-  --m-spacing-md: 16px;
-  --m-spacing-lg: 24px;
-  --m-spacing-xl: 32px;
-  --m-spacing-xxl: 48px;
-}
-
 $steps: (
   '0': 0,
   '1': var(--m-spacing-xs),

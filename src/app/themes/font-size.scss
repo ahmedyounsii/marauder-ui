@@ -1,14 +1,5 @@
 /* Font size tokens (--m-font-size-*) and their classes: text-xs ... text-xxl.
    In rem, so they follow the font size set in the browser (values below at the default 16px). */
-:root {
-  --m-font-size-xs: 0.75rem; // 12px
-  --m-font-size-sm: 0.875rem; // 14px
-  --m-font-size-md: 1rem; // 16px
-  --m-font-size-lg: 1.25rem; // 20px
-  --m-font-size-xl: 1.5rem; // 24px
-  --m-font-size-xxl: 2rem; // 32px
-}
-
 // !important: a utility class wins over the component's own styles
 @each $size in xs, sm, md, lg, xl, xxl {
   .text-#{$size} {

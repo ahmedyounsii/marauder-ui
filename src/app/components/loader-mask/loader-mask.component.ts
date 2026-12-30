@@ -6,7 +6,7 @@ import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
   selector: 'm-loader-mask',
   imports: [UiTranslatePipe],
   templateUrl: './loader-mask.component.html',
-  styleUrl: './loader-mask.component.scss',
+  styleUrls: ['../../shared/base.scss', './loader-mask.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'status',

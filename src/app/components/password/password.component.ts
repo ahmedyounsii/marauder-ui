@@ -27,7 +27,7 @@ let nextId = 0;
     selector: 'm-password',
     imports: [UiTranslatePipe],
     templateUrl: './password.component.html',
-    styleUrl: './password.component.scss',
+    styleUrls: ['../../shared/base.scss', './password.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
       {

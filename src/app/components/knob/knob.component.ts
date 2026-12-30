@@ -39,7 +39,7 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
       }
     </svg>
   `,
-  styleUrl: './knob.component.scss',
+  styleUrls: ['../../shared/base.scss', './knob.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {

@@ -42,7 +42,7 @@ const KEY_STEP = 5;
       <ng-content />
     </div>
   `,
-  styleUrl: './splitter-panel.component.scss',
+  styleUrls: ['../../shared/base.scss', './splitter-panel.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { style: 'display: contents', '[class.vertical]': "splitter.layout() === 'vertical'" },
 })
@@ -70,7 +70,7 @@ let nextId = 0;
 @Component({
   selector: 'm-splitter',
   template: '<ng-content />',
-  styleUrl: './splitter.component.scss',
+  styleUrls: ['../../shared/base.scss', './splitter.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.vertical]': "layout() === 'vertical'",

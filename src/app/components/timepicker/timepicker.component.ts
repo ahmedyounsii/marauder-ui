@@ -60,7 +60,7 @@ export function parseTime(text: string | null | undefined): number | null {
   selector: 'm-timepicker',
   imports: [FormsModule, UiTranslatePipe, InputNumberComponent, PopoverComponent, SelectButtonComponent],
   templateUrl: './timepicker.component.html',
-  styleUrl: './timepicker.component.scss',
+  styleUrls: ['../../shared/base.scss', './timepicker.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {

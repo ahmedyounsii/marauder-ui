@@ -8,7 +8,7 @@ import { DialogComponent } from '../../shared/ui/dialog/dialog.component';
     selector: 'm-confirm-dialog',
     imports: [UiTranslatePipe, ButtonComponent, DialogComponent],
     templateUrl: './confirm-dialog.component.html',
-    styleUrl: './confirm-dialog.component.scss'
+    styleUrls: ['../../shared/base.scss', './confirm-dialog.component.scss'],
 })
 export class ConfirmDialogComponent {
   confirm = inject(ConfirmService);

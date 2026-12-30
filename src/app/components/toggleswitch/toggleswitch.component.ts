@@ -15,7 +15,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 @Component({
     selector: 'm-toggleswitch',
     templateUrl: './toggleswitch.component.html',
-    styleUrl: './toggleswitch.component.scss',
+    styleUrls: ['../../shared/base.scss', './toggleswitch.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     providers: [
       {

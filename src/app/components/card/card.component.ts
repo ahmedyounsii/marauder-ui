@@ -24,6 +24,7 @@ import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@ang
     <div class="body"><ng-content /></div>
     <ng-content select="[cardFooter]" />
   `,
+  styleUrl: '../../shared/base.scss',
   styles: `
     /* Defaults of the variables. :where() keeps them weak: any rule on m-card overrides them */
     :where(:host) {

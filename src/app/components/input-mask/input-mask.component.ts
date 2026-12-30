@@ -65,7 +65,7 @@ import {
       (blur)="onBlur()"
     />
   `,
-  styleUrl: './input-mask.component.scss',
+  styleUrls: ['../../shared/base.scss', './input-mask.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {

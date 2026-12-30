@@ -45,6 +45,7 @@ const controlOf = (element: HTMLElement): HTMLElement =>
     />
   `,
   // Defaults of the variables. :where() keeps them weak: any rule on m-menu overrides them
+  styleUrl: '../../shared/base.scss',
   styles: `
     :where(:host) {
       --m-menu-min-width: 180px;

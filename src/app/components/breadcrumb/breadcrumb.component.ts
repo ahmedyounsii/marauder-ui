@@ -80,6 +80,7 @@ export interface BreadcrumbClick {
       }
     </ng-template>
   `,
+  styleUrl: '../../shared/base.scss',
   styles: `
     /* Defaults of the variables. :where() keeps them weak: any rule on m-breadcrumb overrides them */
     :where(:host) {

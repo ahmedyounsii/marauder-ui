@@ -28,7 +28,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
       (blur)="onTouched()"
     />
   `,
-  styleUrl: './radio.component.scss',
+  styleUrls: ['../../shared/base.scss', './radio.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {

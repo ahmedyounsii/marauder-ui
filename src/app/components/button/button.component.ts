@@ -56,7 +56,7 @@ export type ButtonSize = 'xs' | 'sm' | 'md';
       }
     </ng-template>
   `,
-  styleUrl: './button.component.scss',
+  styleUrls: ['../../shared/base.scss', './button.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class]': 'hostClass()' },
 })

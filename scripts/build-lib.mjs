@@ -1,5 +1,5 @@
 // Builds the npm package in dist/ui: the list of what it exports (src/public-api.ts), the
-// components (ng-packagr), then styles.css with its fonts and the images. Run it with: npm run build:lib
+// components (ng-packagr), then the styles, the fonts and the images. Run it with: npm run build:lib
 import { execSync } from 'node:child_process';
 import { copyFileSync, cpSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { compile } from 'sass';
@@ -28,16 +28,22 @@ writeFileSync(
 
 execSync('npx ng-packagr -p lib/ng-package.json -c lib/tsconfig.json', { stdio: 'inherit' });
 
-// One file: the icon font, Montserrat and the global styles
-const fonts = ['marauder-icons', 'montserrat'].map((name) => {
+// styles.css is what the components need, with the icon font. The others are optional
+const font = (name) => {
   cpSync(`${THEMES}/${name}/files`, `${DIST}/fonts`, { recursive: true });
   return readFileSync(`${THEMES}/${name}/${name}.css`, 'utf8').replaceAll('./files/', './fonts/');
-});
-const styles = compile('src/styles.scss').css.replace('@charset "UTF-8";', '');
-writeFileSync(`${DIST}/styles.css`, ['@charset "UTF-8";', ...fonts, styles].join('\n'));
+};
+const sass = (name) => compile(`src/styles/${name}.scss`).css.replace('@charset "UTF-8";', '');
+const write = (name, ...parts) =>
+  writeFileSync(`${DIST}/${name}.css`, ['@charset "UTF-8";', ...parts].join('\n'));
+write('styles', font('marauder-icons'), sass('core'));
+write('reset', sass('reset'));
+write('utilities', sass('utilities'));
+write('montserrat', font('montserrat'));
 
 // Images of m-country and m-currency
 for (const name of ['flags', 'currencies']) {
   cpSync(`public/${name}`, `${DIST}/assets/${name}`, { recursive: true });
 }
 copyFileSync('lib/README.md', `${DIST}/README.md`);
+copyFileSync('LICENSE', `${DIST}/LICENSE`);

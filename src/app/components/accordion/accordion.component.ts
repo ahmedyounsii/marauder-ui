@@ -46,7 +46,7 @@ let nextId = 0;
       </div>
     </div>
   `,
-  styleUrl: './accordion-item.component.scss',
+  styleUrls: ['../../shared/base.scss', './accordion-item.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class.open]': 'isOpen()' },
 })
@@ -92,6 +92,7 @@ export class AccordionItemComponent {
   selector: 'm-accordion',
   template: '<ng-content />',
   host: { '(keydown)': 'onKeydown($event)' },
+  styleUrl: '../../shared/base.scss',
   styles: `
     /* Defaults of the variables. :where() keeps them weak: any rule on m-accordion overrides them */
     :where(:host) {

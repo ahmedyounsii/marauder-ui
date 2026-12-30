@@ -58,7 +58,7 @@ let nextId = 0;
   selector: 'm-tree',
   imports: [NgTemplateOutlet, UiTranslatePipe],
   templateUrl: './tree.component.html',
-  styleUrl: './tree.component.scss',
+  styleUrls: ['../../shared/base.scss', './tree.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TreeComponent<T = unknown> {

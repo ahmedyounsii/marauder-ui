@@ -72,6 +72,7 @@ const STARS = [1, 2, 3, 4, 5];
       }
     }
   `,
+  styleUrl: '../../shared/base.scss',
   styles: `
     /* Defaults of the variables. :where() keeps them weak: any rule on m-rating-stars overrides them */
     :where(:host) {

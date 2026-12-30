@@ -43,6 +43,7 @@ import { SelectComponent } from '../select/select.component';
       <ng-template #selectedItem let-currency><m-currency [code]="currency.code" showCode /></ng-template>
     </m-select>
   `,
+  styleUrl: '../../shared/base.scss',
   styles: `
     /* Defaults of the variables. :where() keeps them weak: any rule on m-currency-select overrides them */
     :where(:host) {

@@ -3,16 +3,6 @@
    (start / end follow right-to-left pages), radius-tl / tr / bl / br-<name> for one corner:
    top left, top right, bottom left, bottom right (the same corner in right-to-left pages).
    card, button and input are the radius of these components (themes/global.scss). */
-:root {
-  --m-radius-xs: 2px;
-  --m-radius-sm: 4px;
-  --m-radius-md: 8px;
-  --m-radius-lg: 12px;
-  --m-radius-xl: 16px;
-  --m-radius-xxl: 24px;
-  --m-radius-full: 999px;
-}
-
 $radii: (
   '0': 0,
   'xs': var(--m-radius-xs),
