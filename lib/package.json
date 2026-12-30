@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Angular UI components: buttons, fields, dialogs, overlays, table, country and currency pickers, with light / dark mode and color themes",
   "keywords": ["angular", "ui", "components", "design-system", "marauder"],
+  "license": "MIT",
   "homepage": "https://github.com/ahmedyounsii/marauder-ui#readme",
   "repository": {
     "type": "git",
