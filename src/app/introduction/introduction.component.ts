@@ -70,7 +70,7 @@ export class IntroductionComponent {
   protected readonly padding = signal(20);
 
   protected readonly themeCode = computed(
-    () => `import { ThemeService } from '@marauder/ui';
+    () => `import { ThemeService } from 'marauder-ui';
 
 const theme = inject(ThemeService);
 
@@ -91,24 +91,24 @@ m-button {
   { "glob": "**/*", "input": "public" },
   {
     "glob": "**/*",
-    "input": "node_modules/@marauder/ui/assets",
+    "input": "node_modules/marauder-ui/assets",
     "output": "/"
   }
 ],
 "styles": [
-  "node_modules/@marauder/ui/styles.css",
+  "node_modules/marauder-ui/styles.css",
   "src/styles.scss"
 ]`;
 
   protected readonly appConfig = `import { ApplicationConfig } from '@angular/core';
-import { provideUi } from '@marauder/ui';
+import { provideUi } from 'marauder-ui';
 
 export const appConfig: ApplicationConfig = {
   providers: [provideUi({ lang: 'en' })], // or 'fr'
 };`;
 
   protected readonly useCode = `import { Component, signal } from '@angular/core';
-import { ButtonComponent, RatingStarsComponent } from '@marauder/ui';
+import { ButtonComponent, RatingStarsComponent } from 'marauder-ui';
 
 @Component({
   selector: 'app-review',

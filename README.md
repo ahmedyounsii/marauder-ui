@@ -3,7 +3,7 @@
   <img src="public/logo/marauder-ui.svg" alt="marauder ui" height="64">
 </picture>
 
-# @marauder/ui
+# Marauder UI
 
 Angular 22 UI components, with their Storybook 11 catalogue.
 
@@ -81,7 +81,7 @@ For a single one: `<m-panel style="--m-panel-content-padding: 0">`. Set them on 
 
 ## Use in an app
 
-`npm install @marauder/ui`, then follow [lib/README.md](lib/README.md), the page shown on npm.
+`npm install marauder-ui`, then follow [lib/README.md](lib/README.md), the page shown on npm.
 
 ## Publish on npm
 

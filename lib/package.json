@@ -1,5 +1,5 @@
 {
-  "name": "@marauder/ui",
+  "name": "marauder-ui",
   "version": "0.1.0",
   "description": "Angular UI components: buttons, fields, dialogs, overlays, table, country and currency pickers, with light / dark mode and color themes",
   "keywords": ["angular", "ui", "components", "design-system", "marauder"],
