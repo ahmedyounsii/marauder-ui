@@ -55,6 +55,11 @@
   // and the frozen columns under the page's own overlays
   z-index: 0;
   overflow-x: auto;
+
+  &:focus-visible {
+    outline: 2px solid var(--m-table-focus-color);
+    outline-offset: -2px;
+  }
 }
 
 table {
@@ -410,11 +415,6 @@ tr.moving,
 // [scrollHeight]: the rows scroll under the header
 .sticky {
   overflow-y: auto;
-
-  &:focus-visible {
-    outline: 2px solid var(--m-table-focus-color);
-    outline-offset: -2px;
-  }
 
   th {
     position: sticky;

@@ -39,6 +39,7 @@ export type TagDisplay = 'filled' | 'dot';
     }
     <ng-content />
   `,
+  styleUrl: '../../shared/base.scss',
   styles: `
     /* Defaults of the variables. :where() keeps them weak: any rule on m-tag overrides them */
     :where(:host) {
@@ -93,7 +94,8 @@ export type TagDisplay = 'filled' | 'dot';
       :host(.tag-help)
     ) {
       --m-tag-background: color-mix(in srgb, var(--m-tag-tone) 14%, transparent);
-      --m-tag-color: color-mix(in srgb, var(--m-tag-tone) 85%, var(--m-surface-700));
+      /* 4.5:1 at least on this background, with every surface color, in light and dark mode */
+      --m-tag-color: color-mix(in srgb, var(--m-tag-tone) 45%, var(--m-surface-950));
     }
     :where(:host(.tag-success)) {
       --m-tag-tone: var(--m-green-500);

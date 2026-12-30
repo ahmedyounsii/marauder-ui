@@ -99,6 +99,7 @@ let nextId = 0;
       >{{ 'table.clearFilter' | mTranslate }}</m-button
     >
   `,
+  styleUrl: '../../shared/base.scss',
   styles: `
     :host {
       display: grid;

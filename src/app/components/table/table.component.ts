@@ -259,7 +259,7 @@ const QUERY_DELAY = 300;
     TagComponent,
   ],
   templateUrl: './table.component.html',
-  styleUrl: './table.component.scss',
+  styleUrls: ['../../shared/base.scss', './table.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TableComponent {
@@ -359,6 +359,10 @@ export class TableComponent {
   // Columns are hidden on this side: the frozen ones cast a shadow over them
   protected readonly hiddenLeft = signal(false);
   protected readonly hiddenRight = signal(false);
+  // Reached with Tab when there is something to scroll, to do it with the arrows
+  protected readonly scrollable = computed(
+    () => !!this.maxHeight() || this.hiddenLeft() || this.hiddenRight(),
+  );
   // Height of the visible part and of the header, and first row under the top edge
   private readonly visibleHeight = signal(0);
   protected readonly headHeight = signal(0);
@@ -370,12 +374,6 @@ export class TableComponent {
   constructor() {
     afterRenderEffect((onCleanup) => {
       const elements = this.heads().map((head) => head.nativeElement);
-      if (
-        !this.resizableColumns() &&
-        !this.maxHeight() &&
-        !this.columns().some((column) => column.frozen)
-      )
-        return;
       const scroller = this.scroller().nativeElement;
       const observer = new ResizeObserver(() => {
         this.widths.set(elements.map((element) => element.getBoundingClientRect().width));
