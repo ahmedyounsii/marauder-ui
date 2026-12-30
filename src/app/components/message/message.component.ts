@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
 export type MessageSeverity = 'success' | 'info' | 'warn' | 'error';
 
@@ -14,21 +14,19 @@ const ICONS: Record<MessageSeverity, string> = {
 @Component({
     selector: 'm-message',
     template: `
-    <i [class]="icon" aria-hidden="true"></i>
-    <span class="text">{{ text }}<ng-content /></span>
+    <i [class]="icon()" aria-hidden="true"></i>
+    <span class="text">{{ text() }}<ng-content /></span>
   `,
     styleUrl: './message.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-      '[attr.data-severity]': 'severity',
-      '[attr.role]': "severity === 'error' ? 'alert' : 'status'",
+      '[attr.data-severity]': 'severity()',
+      '[attr.role]': "severity() === 'error' ? 'alert' : 'status'",
     }
 })
 export class MessageComponent {
-  @Input() severity: MessageSeverity = 'info';
-  @Input() text = '';
+  readonly severity = input<MessageSeverity>('info');
+  readonly text = input('');
 
-  get icon(): string {
-    return ICONS[this.severity] ?? ICONS.info;
-  }
+  protected readonly icon = computed(() => ICONS[this.severity()] ?? ICONS.info);
 }

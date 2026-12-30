@@ -2,10 +2,14 @@ import { FormsModule } from '@angular/forms';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
 import { PasswordComponent } from './password.component';
 
-type PasswordArgs = Pick<
-  PasswordComponent,
-  'placeholder' | 'feedback' | 'toggleMask' | 'disabled' | 'fluid'
-> & { model: string };
+type PasswordArgs = {
+  model: string;
+  placeholder: string;
+  feedback: boolean;
+  toggleMask: boolean;
+  disabled: boolean;
+  fluid: boolean;
+};
 
 const meta: Meta<PasswordArgs> = {
   title: 'Forms/Password',

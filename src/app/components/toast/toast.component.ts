@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
 import { ButtonComponent } from '../button/button.component';
 import { IconComponent, type IconSeverity } from '../icon/icon.component';
 import { AppToast, ToastService } from '../../services/toast/toast.service';
@@ -16,7 +16,7 @@ const ICONS: Record<AppToast['type'], { severity: IconSeverity; icon: string }> 
 // root. "View" (shown when the toast has a link) hides it and emits (viewLink): the app navigates
 @Component({
   selector: 'm-toast',
-  imports: [TranslatePipe, ButtonComponent, IconComponent],
+  imports: [UiTranslatePipe, ButtonComponent, IconComponent],
   template: `
     @if (toasts.current(); as toast) {
       <div class="toast" [class]="toast.type" role="status" aria-live="polite">
@@ -32,9 +32,9 @@ const ICONS: Record<AppToast['type'], { severity: IconSeverity; icon: string }> 
           <span class="toast-message">{{ toast.message }}</span>
         </div>
         @if (toast.link) {
-          <m-button size="xs" (click)="open()">{{ 'chat.view' | translate }}</m-button>
+          <m-button size="xs" (click)="open()">{{ 'chat.view' | mTranslate }}</m-button>
         }
-        <m-button severity="secondary" variant="text" size="xs" iconOnly icon="mi mi-close" [ariaLabel]="'common.close' | translate" (click)="toasts.hide()" />
+        <m-button severity="secondary" variant="text" size="xs" iconOnly icon="mi mi-close" [ariaLabel]="'common.close' | mTranslate" (click)="toasts.hide()" />
       </div>
     }
   `,

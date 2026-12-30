@@ -16,12 +16,30 @@
   --m-table-cell-color: var(--m-surface-700);
   --m-table-row-border-color: var(--m-surface-100);
   --m-table-striped-background: var(--m-surface-100);
+  --m-table-row-hover-background: var(--m-surface-100);
+  --m-table-row-selected-background: color-mix(
+    in srgb,
+    var(--m-primary-500) 10%,
+    var(--m-table-background)
+  );
+  --m-table-focus-color: var(--m-primary-500);
+  --m-table-details-padding: 16px;
+  --m-table-details-background: var(--m-table-background);
+  --m-table-sort-color: var(--m-surface-400);
+  --m-table-sort-active-color: var(--m-primary-500);
+  --m-table-expand-color: var(--m-surface-500);
+  --m-table-handle-color: var(--m-surface-500);
+  --m-table-drop-color: var(--m-primary-500);
+  --m-table-resizer-color: var(--m-surface-300);
+  --m-table-resizer-active-color: var(--m-primary-500);
+  --m-table-moving-opacity: 0.6;
   --m-table-frozen-border-color: var(--m-surface-200);
   --m-table-tag-gap: 4px;
   --m-table-image-size: 40px;
   --m-table-image-background: var(--m-surface-100);
   --m-table-yes-color: var(--m-green-500);
   --m-table-no-color: var(--m-surface-400);
+  --m-table-skeleton-background: var(--m-surface-200);
 }
 
 :host {
@@ -74,8 +92,89 @@ th {
   }
 }
 
+// Sort and filter
+.sort,
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--m-table-header-gap);
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--m-table-focus-color);
+    outline-offset: 2px;
+  }
+}
+
+.sort > i:not(:first-child),
+.sort > .text + i,
+.filter {
+  flex-shrink: 0;
+  color: var(--m-table-sort-color);
+}
+
+.sort:hover > .text + i,
+.filter:hover {
+  color: inherit;
+}
+
+.filter {
+  // Large enough for a finger, without a higher header
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: -6px -4px;
+}
+
+.sort.on > .text + i,
+.rank,
+.filter.on {
+  color: var(--m-table-sort-active-color);
+}
+
 td {
+  position: relative;
   color: var(--m-table-cell-color);
+}
+
+// While loading, the content keeps the size of the cell
+.hidden {
+  visibility: hidden;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: var(--m-table-cell-padding);
+
+  .align-center & {
+    justify-content: center;
+  }
+
+  .align-right & {
+    justify-content: flex-end;
+  }
+}
+
+m-skeleton {
+  --m-skeleton-bg: var(--m-table-skeleton-background);
+
+  flex-shrink: 0;
+}
+
+.spacer {
+  display: inline-block;
+  vertical-align: middle;
 }
 
 tbody tr {
@@ -86,8 +185,281 @@ tbody tr + tr td {
   border-top: 1px solid var(--m-table-row-border-color);
 }
 
-.striped tbody tr:nth-child(even) {
+.striped tbody .even {
   background: var(--m-table-striped-background);
+}
+
+// Rows to click or to select
+tbody .pressable {
+  cursor: pointer;
+
+  &:hover:not(.selected, .moving) {
+    background: var(--m-table-row-hover-background);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-table-focus-color);
+    outline-offset: -2px;
+  }
+}
+
+tbody tr.selected {
+  background: var(--m-table-row-selected-background);
+}
+
+// Handle, arrow, and checkbox or radio before the columns
+.tool {
+  width: 1px;
+  padding-inline-end: 0;
+  line-height: 1;
+}
+
+.expand,
+.handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  // Doesn't make the row taller
+  margin: -4px 0;
+  padding: 0;
+  border: none;
+  background: none;
+
+  i {
+    font-size: 14px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-table-focus-color);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+}
+
+.expand {
+  color: var(--m-table-expand-color);
+  cursor: pointer;
+
+  i {
+    transition: transform 0.2s;
+  }
+
+  &[aria-expanded='true'] i {
+    transform: rotate(90deg);
+  }
+}
+
+.handle {
+  color: var(--m-table-handle-color);
+  cursor: grab;
+  // The finger drags instead of scrolling the page
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+
+  .moving & {
+    cursor: grabbing;
+  }
+}
+
+// Headers of the reorderable columns
+.movable {
+  cursor: grab;
+  // Up and down, the finger still scrolls the page
+  touch-action: pan-y pinch-zoom;
+  -webkit-touch-callout: none;
+  user-select: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--m-table-focus-color);
+    outline-offset: -2px;
+  }
+
+  &.moving {
+    cursor: grabbing;
+  }
+}
+
+// Edge of a header, to resize its column
+.resizable {
+  position: relative;
+}
+
+.resizer {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 10px;
+  cursor: col-resize;
+  // The finger resizes instead of scrolling
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  outline: none;
+
+  // The column frozen on the right
+  &.start {
+    right: auto;
+    left: 0;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-block: 25%;
+    right: 0;
+    width: 1px;
+    background: var(--m-table-resizer-color);
+  }
+
+  &.start::after {
+    right: auto;
+    left: 0;
+  }
+
+  // Nothing to separate at the end of the table
+  :where(th:last-child) &:where(:not(.start))::after {
+    background: none;
+  }
+
+  &:hover::after,
+  &:focus-visible::after,
+  &.active::after {
+    inset-block: 0;
+    width: 2px;
+    background: var(--m-table-resizer-active-color);
+  }
+}
+
+// Once a column is resized, they all keep their width: what doesn't fit is cut
+.fixed {
+  table-layout: fixed;
+
+  th,
+  td {
+    box-sizing: border-box;
+  }
+
+  .title {
+    max-width: 100%;
+    vertical-align: middle;
+  }
+
+  .text,
+  .content {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .content {
+    // Leaves the focus rings around the buttons
+    overflow: clip;
+    overflow-clip-margin: 4px;
+  }
+}
+
+// Row or column being dragged
+tr.moving,
+.moving > .title,
+.moving > .content {
+  opacity: var(--m-table-moving-opacity);
+}
+
+// Where it would drop. Under the frozen columns between two columns, over them between two rows
+.drop-line {
+  position: absolute;
+  z-index: 1;
+  width: 2px;
+  height: 2px;
+  background: var(--m-table-drop-color);
+  pointer-events: none;
+
+  &.row {
+    z-index: 2;
+  }
+}
+
+.details td {
+  padding: var(--m-table-details-padding);
+  background: var(--m-table-details-background);
+  animation: details-in 0.2s ease-out;
+}
+
+@keyframes details-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expand i {
+    transition: none;
+  }
+
+  .details td {
+    animation: none;
+  }
+}
+
+// [scrollHeight]: the rows scroll under the header
+.sticky {
+  overflow-y: auto;
+
+  &:focus-visible {
+    outline: 2px solid var(--m-table-focus-color);
+    outline-offset: -2px;
+  }
+
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  th.frozen {
+    z-index: 3;
+  }
+
+  // The line of a dragged row stays over the header too
+  .drop-line.row {
+    z-index: 3;
+  }
+}
+
+// [virtualScroll]: every row has the same height, whatever its content
+.virtual {
+  tbody td {
+    box-sizing: border-box;
+    height: var(--row-height);
+    padding-block: 0;
+    white-space: nowrap;
+  }
+
+  .content {
+    max-height: calc(var(--row-height) - 1px);
+    overflow: clip;
+  }
+
+  .tags {
+    flex-wrap: nowrap;
+  }
+
+  .empty {
+    height: auto;
+  }
+}
+
+// Room of the rows that are not drawn
+tbody .gap td {
+  height: 0;
+  padding: 0;
+  border: none;
 }
 
 // Frozen columns: opaque (the row's color) over the ones scrolling under them
@@ -159,4 +531,8 @@ img {
 
 .empty {
   padding: 0;
+}
+
+m-paginator {
+  border-top: var(--m-table-border);
 }

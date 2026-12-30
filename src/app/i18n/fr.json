@@ -12,7 +12,9 @@
     "yes": "Oui",
     "expand": "Déplier",
     "collapse": "Replier",
-    "no": "Non"
+    "no": "Non",
+    "results": "{{count}} résultats",
+    "oneResult": "1 résultat"
   },
   "confirm": {
     "delete": "Supprimer"
@@ -49,6 +51,55 @@
     "label": "Devise",
     "placeholder": "Choisir une devise"
   },
+  "phone": {
+    "label": "Téléphone",
+    "placeholder": "Numéro de téléphone",
+    "dialCode": "Indicatif du pays"
+  },
+  "paginator": {
+    "report": "{currentPage} sur {totalPages}",
+    "first": "Première page",
+    "previous": "Page précédente",
+    "page": "Page {{page}}",
+    "next": "Page suivante",
+    "last": "Dernière page",
+    "jump": "Aller à la page",
+    "rowsPerPage": "Lignes par page"
+  },
+  "table": {
+    "selection": "Sélection",
+    "selectAll": "Tout sélectionner",
+    "selectRow": "Sélectionner la ligne {{row}}",
+    "details": "Détails",
+    "order": "Ordre",
+    "moveRow": "Déplacer la ligne {{row}}",
+    "moveRowHint": "Flèche haut ou bas pour déplacer la ligne",
+    "moveColumnHint": "Ctrl et flèche gauche ou droite pour déplacer la colonne",
+    "resizeColumn": "Largeur de la colonne {{column}}",
+    "rowMoved": "Ligne déplacée en position {{position}} sur {{total}}",
+    "columnMoved": "Colonne {{column}} déplacée en position {{position}} sur {{total}}",
+    "filterBy": "Filtrer {{column}}",
+    "filteredBy": "Filtrer {{column}}, actif",
+    "contains": "Contient",
+    "from": "Du",
+    "to": "Au",
+    "min": "Minimum",
+    "max": "Maximum",
+    "all": "Tous",
+    "clearFilter": "Effacer le filtre"
+  },
+  "datepicker": {
+    "label": "Date",
+    "open": "Ouvrir le calendrier",
+    "today": "Aujourd'hui",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pickMonth": "choisir le mois",
+    "pickYear": "choisir l'année",
+    "day": "jj",
+    "month": "mm",
+    "year": "aaaa"
+  },
   "theme": {
     "menu": "Apparence",
     "mode": "Mode",
@@ -63,6 +114,7 @@
       "blue": "Bleu",
       "violet": "Violet",
       "orange": "Orange",
+      "yellow": "Jaune",
       "rose": "Rose"
     },
     "surface": "Couleur de surface",
@@ -81,5 +133,66 @@
       "plum": "Prune",
       "blush": "Poudré"
     }
+  },
+  "breadcrumb": {
+    "label": "Fil d'Ariane",
+    "more": "Afficher les pages masquées"
+  },
+  "stepper": {
+    "label": "Étapes",
+    "step": "Étape {{step}} sur {{total}}",
+    "completed": "terminée",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "fileUpload": {
+    "choose": "Choisir des fichiers",
+    "chooseOne": "Choisir un fichier",
+    "drop": "ou les déposer ici",
+    "dropOne": "ou le déposer ici",
+    "remove": "Retirer {{name}}",
+    "tooLarge": "{{name}} dépasse {{size}}",
+    "wrongType": "{{name}} : ce type de fichier n'est pas accepté",
+    "tooMany": "{{max}} fichiers au maximum",
+    "added": "{{count}} fichiers ajoutés"
+  },
+  "form": {
+    "required": "Ce champ est obligatoire",
+    "email": "Saisissez une adresse e-mail valide",
+    "url": "Saisissez un lien qui commence par http:// ou https://",
+    "min": "{{min}} au minimum",
+    "max": "{{max}} au maximum",
+    "minLength": "{{min}} caractères au minimum",
+    "maxLength": "{{max}} caractères au maximum",
+    "pattern": "Ce format n'est pas valide",
+    "mask": "Ce champ est incomplet",
+    "phone": "Saisissez un numéro de téléphone complet",
+    "date": "Saisissez une date valide",
+    "dateRange": "Cette date n'est pas disponible"
+  },
+  "timepicker": {
+    "label": "Heure",
+    "open": "Choisir une heure",
+    "hours": "Heures",
+    "minutes": "Minutes",
+    "period": "Matin ou après-midi",
+    "hour": "hh",
+    "minute": "mm",
+    "now": "Maintenant"
+  },
+  "progress": {
+    "label": "Progression"
+  },
+  "carousel": {
+    "label": "Carrousel",
+    "previous": "Diapositive précédente",
+    "next": "Diapositive suivante",
+    "slide": "{{index}} sur {{total}}",
+    "goTo": "Diapositive {{index}}",
+    "pause": "Mettre en pause",
+    "play": "Lancer le défilement"
+  },
+  "splitter": {
+    "resize": "Redimensionner les panneaux"
   }
 }

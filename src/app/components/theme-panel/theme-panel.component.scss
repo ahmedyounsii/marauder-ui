@@ -39,7 +39,6 @@
 }
 
 .title {
-  margin-bottom: 0.25rem;
   font-size: var(--m-theme-panel-title-font-size);
   font-weight: var(--m-theme-panel-title-font-weight);
   letter-spacing: 0.05em;
@@ -51,8 +50,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--m-theme-panel-swatch-gap);
-  max-width: 15rem;
-  padding: 0.25rem;
 }
 
 .swatch {
@@ -74,6 +71,11 @@
   i {
     font-size: 0.7rem;
     font-weight: 700;
+  }
+
+  // White can't be read on yellow
+  &.light {
+    color: #422006;
   }
 
   &:hover {

@@ -24,6 +24,8 @@
   }
 
   .bottom-drawer {
+    // Focused when it opens (keyboard users start inside it), no ring around the whole sheet
+    outline: none;
     position: fixed;
     left: 0;
     right: 0;

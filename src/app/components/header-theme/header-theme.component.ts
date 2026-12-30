@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal, viewChild } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
 import {
   BottomDrawerComponent,
   injectIsMobile,
@@ -13,7 +13,7 @@ import { ThemePanelComponent } from '../theme-panel/theme-panel.component';
 @Component({
   selector: 'm-header-theme',
   imports: [
-    TranslatePipe,
+    UiTranslatePipe,
     BottomDrawerComponent,
     ButtonComponent,
     PopoverComponent,
@@ -21,10 +21,10 @@ import { ThemePanelComponent } from '../theme-panel/theme-panel.component';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <m-button severity="secondary" variant="text" size="xs" iconOnly icon="mi mi-color-palette" (click)="toggle($event)" [ariaLabel]="'theme.menu' | translate" />
+    <m-button severity="secondary" variant="text" size="xs" iconOnly icon="mi mi-color-palette" (click)="toggle($event)" [ariaLabel]="'theme.menu' | mTranslate" />
     @if (isMobile()) {
       @if (sheetOpen()) {
-        <m-bottom-drawer [ariaLabel]="'theme.menu' | translate" (doClose)="sheetOpen.set(false)">
+        <m-bottom-drawer [ariaLabel]="'theme.menu' | mTranslate" (doClose)="sheetOpen.set(false)">
           <m-theme-panel class="in-sheet" />
         </m-bottom-drawer>
       }

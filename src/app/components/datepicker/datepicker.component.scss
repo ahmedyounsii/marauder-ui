@@ -1,0 +1,299 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-datepicker overrides them
+:where(:host) {
+  --m-datepicker-width: 200px;
+  --m-datepicker-height: var(--m-input-height, 38px);
+  --m-datepicker-padding: 0.5rem 0.75rem;
+  --m-datepicker-font-size: 14px;
+  --m-datepicker-radius: var(--m-input-radius);
+  --m-datepicker-background: var(--m-surface-0);
+  --m-datepicker-color: var(--m-surface-700);
+  --m-datepicker-border-color: var(--m-surface-200);
+  --m-datepicker-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  --m-datepicker-placeholder-color: var(--m-surface-500);
+  --m-datepicker-icon-color: var(--m-surface-600);
+  --m-datepicker-icon-hover-color: var(--m-surface-800);
+  --m-datepicker-hover-border-color: var(--m-surface-400);
+  --m-datepicker-focus-border-color: var(--m-primary-500);
+  --m-datepicker-invalid-color: var(--m-red-400);
+  --m-datepicker-disabled-background: var(--m-surface-200);
+  --m-datepicker-disabled-color: var(--m-surface-500);
+
+  /* Calendar */
+  --m-datepicker-calendar-padding: 12px;
+  --m-datepicker-calendar-font-size: 13px;
+  --m-datepicker-day-size: 34px;
+  --m-datepicker-day-radius: var(--m-button-radius);
+  --m-datepicker-day-hover-background: var(--m-surface-100);
+  --m-datepicker-day-selected-background: var(--m-primary-500);
+  --m-datepicker-day-selected-color: var(--m-primary-contrast-color);
+  --m-datepicker-day-outside-color: var(--m-surface-400);
+  --m-datepicker-today-color: var(--m-primary-500);
+  --m-datepicker-week-color: var(--m-surface-500);
+  /* Days between the first and the last of a range */
+  --m-datepicker-between-background: color-mix(in srgb, var(--m-primary-500) 14%, transparent);
+}
+
+// Room for the two dates
+:where(:host(.range)) {
+  --m-datepicker-width: 280px;
+}
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: var(--m-datepicker-width);
+  max-width: 100%;
+  height: var(--m-datepicker-height);
+  border: 1px solid var(--m-datepicker-border-color);
+  border-radius: var(--m-datepicker-radius);
+  background: var(--m-datepicker-background);
+  color: var(--m-datepicker-color);
+  font-size: var(--m-datepicker-font-size);
+  box-shadow: var(--m-datepicker-shadow);
+  vertical-align: middle;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+:host(.fluid) {
+  display: flex;
+  width: 100%;
+}
+
+:host(:hover:not(.disabled)) {
+  border-color: var(--m-datepicker-hover-border-color);
+}
+
+// .open: the calendar, which is not in :focus-within
+:host(:focus-within:not(.disabled)),
+:host(.open:not(.disabled)) {
+  border-color: var(--m-datepicker-focus-border-color);
+}
+
+:host(.invalid:not(.disabled)) {
+  border-color: var(--m-datepicker-invalid-color);
+}
+
+:host(.disabled) {
+  background: var(--m-datepicker-disabled-background);
+  color: var(--m-datepicker-disabled-color);
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: var(--m-datepicker-padding);
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+
+  &::placeholder {
+    color: var(--m-datepicker-placeholder-color);
+  }
+}
+
+button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--m-datepicker-focus-border-color);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 100%;
+  color: var(--m-datepicker-icon-color);
+
+  &:hover:not(:disabled) {
+    color: var(--m-datepicker-icon-hover-color);
+  }
+
+  i {
+    font-size: 0.75rem;
+  }
+}
+
+.toggle {
+  width: 36px;
+  background: var(--m-surface-100);
+
+  i {
+    font-size: 0.75rem;
+  }
+}
+
+m-popover {
+  --m-popover-padding: var(--m-datepicker-calendar-padding);
+}
+
+.calendar {
+  // 7 days
+  width: calc(var(--m-datepicker-day-size) * 7);
+  font-size: var(--m-datepicker-calendar-font-size);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.titles {
+  display: flex;
+  gap: 2px;
+}
+
+.arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--m-datepicker-day-size);
+  height: var(--m-datepicker-day-size);
+  border-radius: var(--m-datepicker-day-radius);
+
+  i {
+    font-size: 16px;
+  }
+}
+
+.title {
+  padding: 6px 8px;
+  border-radius: var(--m-datepicker-day-radius);
+  font-size: 14px;
+  font-weight: 600;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.body {
+  // The same height for the days, months and years: the header of the week and 6 weeks
+  height: calc(var(--m-datepicker-day-size) * 6 + 28px);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+th {
+  height: 28px;
+  padding: 0;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-align: center;
+  color: var(--m-datepicker-week-color);
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+td {
+  padding: 0;
+}
+
+.between {
+  background: var(--m-datepicker-between-background);
+
+  .day:hover:not(.selected) {
+    background: var(--m-datepicker-between-background);
+  }
+}
+
+.arrow,
+.day,
+.choice,
+button.title {
+  transition: background 0.15s;
+
+  &:hover:not(:disabled, .selected, [aria-disabled='true']) {
+    background: var(--m-datepicker-day-hover-background);
+  }
+}
+
+.day {
+  display: block;
+  width: var(--m-datepicker-day-size);
+  height: var(--m-datepicker-day-size);
+  border-radius: var(--m-datepicker-day-radius);
+  font-variant-numeric: tabular-nums;
+
+  &.outside {
+    color: var(--m-datepicker-day-outside-color);
+  }
+
+  &.today {
+    font-weight: 700;
+    color: var(--m-datepicker-today-color);
+  }
+
+  &[aria-disabled='true'] {
+    cursor: default;
+    opacity: 0.35;
+    text-decoration: line-through;
+  }
+}
+
+.day,
+.choice {
+  &.selected {
+    background: var(--m-datepicker-day-selected-background);
+    color: var(--m-datepicker-day-selected-color);
+    font-weight: 700;
+  }
+
+  // Seen on the selected one too
+  &:focus-visible {
+    outline-offset: 1px;
+  }
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 4px;
+}
+
+.choice {
+  border-radius: var(--m-datepicker-day-radius);
+  height: 32px;
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--m-datepicker-border-color);
+}

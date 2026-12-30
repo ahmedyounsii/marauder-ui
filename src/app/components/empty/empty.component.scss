@@ -3,10 +3,11 @@
   --m-empty-padding: 2rem;
   --m-empty-gap: 8px;
   --m-empty-color: var(--m-surface-500);
-  --m-empty-title-font-size: 1em;
+  --m-empty-text-gap: 0px;
+  --m-empty-title-font-size: 0.9em;
   --m-empty-title-font-weight: 600;
   --m-empty-title-color: var(--m-surface-700);
-  --m-empty-description-font-size: 1em;
+  --m-empty-description-font-size: 0.8em;
   --m-empty-description-max-width: 400px;
 }
 
@@ -21,8 +22,11 @@
   color: var(--m-empty-color);
 }
 
-.empty-icon {
-  margin-bottom: 4px;
+.empty-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--m-empty-text-gap);
 }
 
 .empty-title {

@@ -822,6 +822,24 @@
   --m-primary-palette-950: var(--m-orange-950);
 }
 
+:root[data-primary='yellow'] {
+  --m-primary-palette-50: var(--m-yellow-50);
+  --m-primary-palette-100: var(--m-yellow-100);
+  --m-primary-palette-200: var(--m-yellow-200);
+  --m-primary-palette-300: var(--m-yellow-300);
+  --m-primary-palette-400: var(--m-yellow-400);
+  --m-primary-palette-500: var(--m-yellow-500);
+  --m-primary-palette-600: var(--m-yellow-600);
+  --m-primary-palette-700: var(--m-yellow-700);
+  --m-primary-palette-800: var(--m-yellow-800);
+  --m-primary-palette-900: var(--m-yellow-900);
+  --m-primary-palette-950: var(--m-yellow-950);
+
+  /* White can't be read on yellow: dark texts and icons, in both modes, and no dark shade under them */
+  --m-primary-active-color: var(--m-primary-600);
+  --m-primary-contrast-color: #422006;
+}
+
 :root[data-primary='rose'] {
   --m-primary-palette-50: var(--m-rose-50);
   --m-primary-palette-100: var(--m-rose-100);

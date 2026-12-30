@@ -1,0 +1,68 @@
+<div
+  class="zone"
+  [class.dragging]="dragging()"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+>
+  <input
+    #fileInput
+    type="file"
+    class="visually-hidden"
+    tabindex="-1"
+    aria-hidden="true"
+    [attr.accept]="accept() || null"
+    [multiple]="multiple()"
+    [disabled]="isDisabled()"
+    (change)="onPicked($event)"
+  />
+  <i class="mi mi-cloud-upload zone-icon" aria-hidden="true"></i>
+  <button
+    type="button"
+    class="choose"
+    [attr.id]="inputId() || null"
+    [attr.aria-describedby]="hint() ? hintId : null"
+    [disabled]="isDisabled()"
+    (click)="open()"
+  >
+    {{ chooseLabel() || ((multiple() ? 'fileUpload.choose' : 'fileUpload.chooseOne') | mTranslate) }}
+  </button>
+  <span class="drop" aria-hidden="true">{{ (multiple() ? 'fileUpload.drop' : 'fileUpload.dropOne') | mTranslate }}</span>
+  @if (hint()) {
+    <span class="hint" [id]="hintId">{{ hint() }}</span>
+  }
+</div>
+
+<div class="visually-hidden" aria-live="polite">{{ announcement() }}</div>
+@if (errors().length) {
+  <ul class="errors" role="alert">
+    @for (error of errors(); track error) {
+      <li><i class="mi mi-warning-triangle" aria-hidden="true"></i> {{ error }}</li>
+    }
+  </ul>
+}
+
+@if (files().length) {
+  <ul class="files">
+    @for (file of files(); track file; let i = $index) {
+      <li class="file">
+        @if (preview() && isImage(file)) {
+          <img class="thumb" [src]="urlOf(file)" alt="" />
+        } @else {
+          <span class="thumb icon" aria-hidden="true"><i class="mi mi-file-1"></i></span>
+        }
+        <span class="name">{{ file.name }}</span>
+        <span class="size">{{ formatSize(file.size) }}</span>
+        <button
+          type="button"
+          class="remove"
+          [disabled]="isDisabled()"
+          [attr.aria-label]="'fileUpload.remove' | mTranslate: { name: file.name }"
+          (click)="remove(i, $event)"
+        >
+          <i class="mi mi-close" aria-hidden="true"></i>
+        </button>
+      </li>
+    }
+  </ul>
+}

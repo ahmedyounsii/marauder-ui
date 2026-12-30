@@ -1,8 +1,8 @@
 <m-input
   fluid
   icon="mi mi-search-1"
-  [value]="value"
-  [placeholder]="placeholder"
-  [ariaLabel]="placeholder"
+  [value]="value()"
+  [placeholder]="placeholder() || ('common.search' | mTranslate)"
+  [ariaLabel]="placeholder() || ('common.search' | mTranslate)"
   (valueChange)="onInput($event)"
 />

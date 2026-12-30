@@ -87,13 +87,14 @@
 
 /* Sizes */
 :where(:host(.sm)) {
-  --m-btn-size: 34px;
+  --m-btn-size: 32px;
   --m-btn-padding: 0.25rem 0.625rem;
   --m-btn-font-size: 0.8125rem;
+  --m-btn-icon-size: 1rem;
 }
 
 :where(:host(.xs)) {
-  --m-btn-size: 32px;
+  --m-btn-size: 30px;
   --m-btn-padding: 0.25rem 0.5rem;
   --m-btn-font-size: 0.75rem;
   --m-btn-icon-size: 0.9rem;
@@ -198,6 +199,11 @@ i {
   :host(.text) & {
     background: var(--m-btn-accent);
     color: var(--m-surface-0);
+  }
+
+  :host(.primary.outlined) &,
+  :host(.primary.text) & {
+    color: var(--m-primary-contrast-color);
   }
 }
 

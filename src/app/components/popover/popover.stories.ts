@@ -3,7 +3,7 @@ import { ButtonComponent } from '../button/button.component';
 import { HeaderThemeComponent } from '../header-theme/header-theme.component';
 import { PopoverComponent } from './popover.component';
 
-type PopoverArgs = Pick<PopoverComponent, 'offset' | 'matchWidth' | 'autoFocus'>;
+type PopoverArgs = { offset: number; matchWidth: boolean; autoFocus: boolean };
 
 const meta: Meta<PopoverArgs> = {
   title: 'Overlays/Popover',

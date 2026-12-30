@@ -11,7 +11,7 @@ import {
   DOCUMENT
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { TranslatePipe } from '@ngx-translate/core';
+import { UiTranslatePipe } from '../../i18n/translate.pipe';
 import { ButtonComponent } from '../../../components/button/button.component';
 
 let nextId = 0;
@@ -23,7 +23,7 @@ let nextId = 0;
 // Selects and popovers inside open in the top layer above it, nothing to wire.
 @Component({
     selector: 'm-dialog',
-    imports: [TranslatePipe, ButtonComponent],
+    imports: [UiTranslatePipe, ButtonComponent],
     templateUrl: './dialog.component.html',
     styleUrl: './dialog.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush

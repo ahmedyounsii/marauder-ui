@@ -3,12 +3,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   forwardRef,
   inject,
   input,
   linkedSignal,
   output,
 } from '@angular/core';
+import { focusByArrow } from '../../shared/a11y/keyboard';
 import { IconComponent, type IconSeverity } from '../icon/icon.component';
 
 let nextId = 0;
@@ -84,9 +86,12 @@ export class AccordionItemComponent {
 }
 
 // List of sections to open and close. Opening one closes the others, unless [multiple]
+// Holds m-accordion-item. Keyboard: Tab reaches each header, Enter or Space opens it, the up and
+// down arrows go to the previous / next header, Home and End to the first and last one.
 @Component({
   selector: 'm-accordion',
   template: '<ng-content />',
+  host: { '(keydown)': 'onKeydown($event)' },
   styles: `
     /* Defaults of the variables. :where() keeps them weak: any rule on m-accordion overrides them */
     :where(:host) {
@@ -130,6 +135,19 @@ export class AccordionComponent {
   readonly headingLevel = input(3);
 
   readonly items = new Set<AccordionItemComponent>();
+  private host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  // Headers of this accordion only, not of one nested in a panel
+  protected onKeydown(event: KeyboardEvent) {
+    const target = event.target as HTMLElement;
+    if (!target.classList.contains('header')) return;
+    const headers = [
+      ...this.host.nativeElement.querySelectorAll<HTMLElement>(
+        ':scope > m-accordion-item > [role="heading"] > button.header:not(:disabled)',
+      ),
+    ];
+    focusByArrow(event, headers, 'vertical');
+  }
 
   closeOthers(opened: AccordionItemComponent) {
     if (this.multiple()) return;

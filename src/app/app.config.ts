@@ -2,5 +2,5 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideUi } from './services/language.service';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideBrowserGlobalErrorListeners(), provideUi('fr')],
+  providers: [provideBrowserGlobalErrorListeners(), provideUi({ lang: 'fr' })],
 };

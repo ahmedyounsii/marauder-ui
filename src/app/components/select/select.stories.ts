@@ -10,10 +10,16 @@ const PRODUCTS = [
   { id: 'mug', name: 'Mug', icon: 'mi mi-bag-5' },
 ];
 
-type SelectArgs = Pick<
-  SelectComponent,
-  'placeholder' | 'multiple' | 'filter' | 'showClear' | 'disabled' | 'fluid' | 'ariaLabel'
-> & { model: unknown };
+type SelectArgs = {
+  model: unknown;
+  placeholder: string;
+  multiple: boolean;
+  filter: boolean;
+  showClear: boolean;
+  disabled: boolean;
+  fluid: boolean;
+  ariaLabel: string;
+};
 
 const meta: Meta<SelectArgs> = {
   title: 'Forms/Select',

@@ -22,20 +22,22 @@ The Storybook toolbar switches light / dark mode, the primary and surface palett
 
 ## What's inside
 
-| Section     | Components                                                                                                                           |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Foundations | Colors, icons (searchable), typography, ThemePanel                                                                                   |
-| Actions     | Button                                                                                                                               |
-| Forms       | Input / textarea, InputNumber, Password, SearchInput, Select, CountrySelect, CurrencySelect, Checkbox, ToggleSwitch, SelectButton, Slider, Knob, RatingStars |
-| Overlays    | Dialog, ConfirmDialog, Drawer, BottomDrawer, Popover, Toast, LoaderMask                                                              |
-| Feedback    | Message, Empty, Skeleton                                                                                                             |
-| Display     | Table, Accordion, Panel, Tag, Icon, Country, Currency                                                                                                     |
+| Section     | Components |
+| ----------- | ---------- |
+| Icons       | All icons, searchable |
+| Theme       | Logo, colors, ThemePanel |
+| Actions     | Button |
+| Forms       | Input / textarea, InputNumber, InputMask, Password, SearchInput, Autocomplete, Select (and MultiSelect with `multiple`), CountrySelect, CurrencySelect, PhoneInput, Datepicker (and date ranges with `range`), TimePicker, FileUpload, Checkbox, Radio, ToggleSwitch, SelectButton, Slider, Knob, RatingStars, DynamicForm (all of them, from a list of fields) |
+| Overlays    | Dialog, ConfirmDialog, Drawer, BottomDrawer, Popover, Menu (submenus and right click), Tooltip, Toast, LoaderMask |
+| Feedback    | Message, Empty, Skeleton, ProgressBar |
+| Navigation  | Breadcrumb, Stepper |
+| Display     | Table, Paginator, NavTabs, Accordion, Panel, Card, Carousel, Tree, Splitter, Tag, Badge, Avatar, Icon, Country, Currency |
 
 Files keep the same paths as in the original app (`src/app/components`, `src/app/shared/ui`, `src/app/themes`), so a component can be compared or copied between the two projects. Each story sits next to its component (`*.stories.ts`).
 
 ## Icons
 
-The icon font uses the `mi` prefix: `<i class="mi mi-cart-1" aria-hidden="true"></i>`. Add `mi-spin` to rotate one. All of them are in the Foundations / Icons story.
+The icon font uses the `mi` prefix: `<i class="mi mi-cart-1" aria-hidden="true"></i>`. Add `mi-spin` to rotate one. All of them are in the Icons story.
 
 ## Flags and currencies
 
@@ -64,7 +66,13 @@ For a single one: `<m-panel style="--m-panel-content-padding: 0">`. Set them on 
 
 ## Use in an app
 
-Add `provideUi()` (translations of the built-in texts) to the providers of `app.config.ts`, and the global styles listed in `angular.json`. `src/app/app.ts` shows the wiring, including the components mounted once and driven by a service: `<m-confirm-dialog />`, `<m-toast />` and `<m-loader-mask />`.
+`npm install @marauder/ui`, then follow [lib/README.md](lib/README.md), the page shown on npm.
+
+## Publish on npm
+
+1. Raise the version: `cd lib`, `npm version patch` (or `minor`, `major`), `cd ..`.
+2. `npm run build:lib` makes the package in `dist/ui`. It also lists every component in `src/public-api.ts`, new ones included.
+3. `npm publish ./dist/ui`.
 
 ## Differences from the original
 
@@ -74,4 +82,4 @@ Add `provideUi()` (translations of the built-in texts) to the providers of `app.
 - Prefixes: tags are `<m-*>`, the dark mode class `m-dark`, and CSS variables `--m-*`.
 - LoaderMask: a spinner instead of the logo.
 - Checkbox: the tick stays visible when a checked box is disabled.
-- Translations: only the keys the components use, with `@ngx-translate/core` 18.
+- Translations: only the keys the components use, with a built-in translator (`LanguageService`, `mTranslate` pipe) instead of `@ngx-translate/core`. An app plugs its own library in with `provideUi({ translator })`.

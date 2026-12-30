@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { TranslatePipe } from '@ngx-translate/core';
+import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
 import { LanguageService } from '../../services/language.service';
 import { countryOptions } from '../country/countries';
 import { CountryComponent } from '../country/country.component';
@@ -21,7 +21,7 @@ import { SelectComponent } from '../select/select.component';
 // while scrolling
 @Component({
   selector: 'm-country-select',
-  imports: [FormsModule, TranslatePipe, CountryComponent, SelectComponent],
+  imports: [FormsModule, UiTranslatePipe, CountryComponent, SelectComponent],
   template: `
     <m-select
       lazy
@@ -30,8 +30,8 @@ import { SelectComponent } from '../select/select.component';
       [filter]="true"
       [fluid]="true"
       [options]="countries()"
-      [placeholder]="placeholder() || ('country.placeholder' | translate)"
-      [ariaLabel]="ariaLabel() || (inputId() ? '' : ('country.label' | translate))"
+      [placeholder]="placeholder() || ('country.placeholder' | mTranslate)"
+      [ariaLabel]="ariaLabel() || (inputId() ? '' : ('country.label' | mTranslate))"
       [inputId]="inputId()"
       [showClear]="true"
       [disabled]="isDisabled()"

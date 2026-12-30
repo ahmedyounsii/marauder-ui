@@ -15,7 +15,7 @@
       }
       <ng-content select="[dialogHeader]" />
       @if (closable()) {
-        <m-button severity="secondary" variant="text" size="xs" iconOnly icon="mi mi-close" [ariaLabel]="'common.close' | translate" [title]="'common.close' | translate" (click)="close()" />
+        <m-button severity="secondary" variant="text" size="xs" iconOnly icon="mi mi-close" [ariaLabel]="'common.close' | mTranslate" [title]="'common.close' | mTranslate" (click)="close()" />
       }
     </header>
     <div class="dialog-body">

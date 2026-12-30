@@ -1,14 +1,94 @@
 <div
   #scroller
   class="scroll"
+  [class.sticky]="maxHeight()"
+  [style.max-height]="maxHeight()"
+  [style.scroll-padding-top.px]="maxHeight() ? headHeight() : null"
+  [attr.tabindex]="maxHeight() ? 0 : null"
+  [attr.role]="maxHeight() && ariaLabel() ? 'region' : null"
+  [attr.aria-label]="maxHeight() && ariaLabel() ? ariaLabel() : null"
   [class.hidden-left]="hiddenLeft()"
   [class.hidden-right]="hiddenRight()"
+  [style.scroll-padding-left.px]="reorderableColumns() ? frozenWidths().left : null"
+  [style.scroll-padding-right.px]="reorderableColumns() ? frozenWidths().right : null"
   (scroll)="onScroll()"
 >
-  <table [class.striped]="striped()" [attr.aria-label]="ariaLabel() || null">
+  @if (loading()) {
+    <span class="visually-hidden" role="status">{{ 'common.loading' | mTranslate }}</span>
+  }
+  <span class="visually-hidden" role="status">
+    @if (filtering() && !loading()) {
+      {{ (total() === 1 ? 'common.oneResult' : 'common.results') | mTranslate: { count: total() } }}
+    }
+  </span>
+  @if (reorderableRows() || reorderableColumns()) {
+    <span class="visually-hidden" aria-live="polite">
+      @if (lastMoved(); as moved) {
+        {{
+          (moved.type === 'row' ? 'table.rowMoved' : 'table.columnMoved')
+            | mTranslate
+              : {
+                  column: moved.column && (moved.column | mTranslate),
+                  position: moved.position,
+                  total: moved.total,
+                }
+        }}
+      }
+    </span>
+    <span hidden [id]="rowHintId">{{ 'table.moveRowHint' | mTranslate }}</span>
+    <span hidden [id]="columnHintId">{{ 'table.moveColumnHint' | mTranslate }}</span>
+    @if (drag(); as drag) {
+      @if (drag.line !== null) {
+        <div
+          class="drop-line"
+          [class.row]="drag.type === 'row'"
+          [style.top.px]="drag.type === 'row' ? drag.line : 0"
+          [style.left.px]="drag.type === 'row' ? 0 : drag.line"
+          [style.width.px]="drag.type === 'row' ? table.offsetWidth : null"
+          [style.height.px]="drag.type === 'row' ? null : table.offsetHeight"
+        ></div>
+      }
+    }
+  }
+  <table
+    #table
+    [class.striped]="striped()"
+    [class.fixed]="fixed()"
+    [class.virtual]="virtualScroll()"
+    [style.--row-height.px]="virtualScroll() ? rowHeight() : null"
+    [attr.aria-rowcount]="virtualScroll() ? total() + 1 : null"
+    [style.min-width.px]="tableWidth()"
+    [attr.aria-label]="ariaLabel() || null"
+    [attr.aria-busy]="loading() || null"
+  >
     <thead>
-      <tr>
-        @for (column of config(); track column.field; let i = $index) {
+      <tr [attr.aria-rowindex]="virtualScroll() ? 1 : null">
+        @if (handles()) {
+          <th class="tool" data-tool="order" [style.width.px]="toolWidth('order')">
+            <span class="visually-hidden">{{ 'table.order' | mTranslate }}</span>
+          </th>
+        }
+        @if (details()) {
+          <th class="tool" data-tool="details" [style.width.px]="toolWidth('details')">
+            <span class="visually-hidden">{{ 'table.details' | mTranslate }}</span>
+          </th>
+        }
+        @if (selectionMode() === 'multiple') {
+          <th class="tool" data-tool="selection" [style.width.px]="toolWidth('selection')">
+            <m-checkbox
+              [checked]="!!selectedCount() && selectedCount() === foundCount()"
+              [indeterminate]="!!selectedCount()"
+              [disabled]="loading() || !foundCount()"
+              [ariaLabel]="'table.selectAll' | mTranslate"
+              (checkedChange)="toggleAll($event)"
+            />
+          </th>
+        } @else if (selectionMode() === 'single') {
+          <th class="tool" data-tool="selection" [style.width.px]="toolWidth('selection')">
+            <span class="visually-hidden">{{ 'table.selection' | mTranslate }}</span>
+          </th>
+        }
+        @for (column of columns(); track column.field; let i = $index) {
           <th
             #head
             scope="col"
@@ -18,83 +98,297 @@
             [class.edge-right]="frozen()[i]?.edge && frozen()[i]?.side === 'right'"
             [style.left.px]="frozen()[i]?.side === 'left' ? frozen()[i]?.offset : null"
             [style.right.px]="frozen()[i]?.side === 'right' ? frozen()[i]?.offset : null"
-            [style.width]="column.width"
+            [style.width]="widthOf(column, i)"
+            [class.resizable]="resizableColumns()"
+            [class.movable]="columnRanges()[i]"
+            [class.moving]="isMoving('column', i)"
+            [attr.tabindex]="columnRanges()[i] ? 0 : null"
+            [attr.aria-describedby]="columnRanges()[i] ? columnHintId : null"
+            [attr.aria-labelledby]="resizableColumns() || canFilter(column) ? titleId + i : null"
+            [attr.aria-sort]="
+              !column.sortable
+                ? null
+                : sortOf(column) === 'asc'
+                  ? 'ascending'
+                  : sortOf(column) === 'desc'
+                    ? 'descending'
+                    : 'none'
+            "
+            (pointerdown)="startDrag($event, 'column', i)"
+            (keydown)="moveByKey($event, 'column', i)"
           >
             <span class="title">
-              @if (column.icon) {
-                <i [class]="column.icon" aria-hidden="true"></i>
+              @if (column.sortable) {
+                <button
+                  type="button"
+                  class="sort"
+                  [class.on]="sortOf(column)"
+                  (click)="toggleSort(column, $event)"
+                >
+                  <ng-container [ngTemplateOutlet]="title" />
+                  <i
+                    [class]="
+                      sortOf(column) === 'asc'
+                        ? 'mi mi-arrow-up'
+                        : sortOf(column) === 'desc'
+                          ? 'mi mi-arrow-down'
+                          : 'mi mi-sort-vertical'
+                    "
+                    aria-hidden="true"
+                  ></i>
+                  @if (sortRank(column); as rank) {
+                    <span class="rank" aria-hidden="true">{{ rank }}</span>
+                  }
+                </button>
+              } @else {
+                <ng-container [ngTemplateOutlet]="title" />
               }
-              @if (column.title) {
-                {{ column.title | translate }}
+              @if (canFilter(column)) {
+                <button
+                  type="button"
+                  class="filter"
+                  [class.on]="isFiltered(column)"
+                  aria-haspopup="dialog"
+                  [attr.aria-expanded]="isFilterOpen(column)"
+                  [attr.aria-label]="
+                    (isFiltered(column) ? 'table.filteredBy' : 'table.filterBy')
+                      | mTranslate
+                        : { column: (column.title && (column.title | mTranslate)) || column.field }
+                  "
+                  (click)="openFilter(column, $event)"
+                >
+                  <i class="mi mi-filter" aria-hidden="true"></i>
+                </button>
               }
+              <ng-template #title>
+                @if (column.icon) {
+                  <i [class]="column.icon" aria-hidden="true"></i>
+                }
+                @if (column.title) {
+                  <span class="text" [id]="titleId + i">{{ column.title | mTranslate }}</span>
+                }
+              </ng-template>
             </span>
+            @if (resizableColumns()) {
+              <span
+                class="resizer"
+                [class.start]="frozen()[i]?.side === 'right'"
+                [class.active]="resizing() === i"
+                role="separator"
+                tabindex="0"
+                aria-orientation="vertical"
+                [attr.aria-label]="
+                  'table.resizeColumn'
+                    | mTranslate: { column: (column.title && (column.title | mTranslate)) || column.field }
+                "
+                [attr.aria-valuemin]="minWidth"
+                [attr.aria-valuenow]="currentWidth(i)"
+                [attr.aria-valuetext]="currentWidth(i) + ' px'"
+                (pointerdown)="startResize($event, i)"
+                (keydown)="resizeByKey($event, i)"
+                (dblclick)="fitContent(i)"
+              ></span>
+            }
           </th>
         }
       </tr>
     </thead>
     <tbody>
-      @for (item of rows(); track item.key) {
-        <tr>
-          @for (column of config(); track column.field; let i = $index) {
+      @if (gaps().top) {
+        <tr class="gap" aria-hidden="true">
+          <td [attr.colspan]="columnCount()" [style.height.px]="gaps().top"></td>
+        </tr>
+      }
+      @for (item of shown(); track item.key; let r = $index) {
+        <tr
+          #rowElement
+          [class.even]="item.position % 2"
+          [attr.aria-rowindex]="virtualScroll() ? item.position + 2 : null"
+          [class.moving]="isMoving('row', r)"
+          [class.pressable]="pressable() && !loading()"
+          [class.selected]="isSelected(item.row)"
+          [attr.tabindex]="clickable() && !loading() ? 0 : null"
+          [attr.aria-selected]="selectionMode() ? isSelected(item.row) : null"
+          (click)="press(item, $event)"
+          (keydown.enter)="press(item, $event)"
+          (keydown.space)="press(item, $event)"
+        >
+          @if (handles()) {
+            <td class="tool">
+              <button
+                type="button"
+                class="handle"
+                [disabled]="!canMoveRows()"
+                [attr.aria-label]="'table.moveRow' | mTranslate: { row: item.key }"
+                [attr.aria-describedby]="rowHintId"
+                (pointerdown)="startDrag($event, 'row', r)"
+                (keydown)="moveByKey($event, 'row', r)"
+              >
+                <i class="mi mi-menu-lines-1" aria-hidden="true"></i>
+              </button>
+            </td>
+          }
+          @if (details()) {
+            <td class="tool">
+              <button
+                type="button"
+                class="expand"
+                [disabled]="loading()"
+                [attr.aria-expanded]="isExpanded(item)"
+                [attr.aria-label]="(isExpanded(item) ? 'common.collapse' : 'common.expand') | mTranslate"
+                (click)="toggleExpanded(item)"
+              >
+                <i class="mi mi-chevron-right" aria-hidden="true"></i>
+              </button>
+            </td>
+          }
+          @if (selectionMode(); as mode) {
+            <td class="tool">
+              @if (mode === 'multiple') {
+                <m-checkbox
+                  [class.hidden]="loading()"
+                  [checked]="isSelected(item.row)"
+                  [ariaLabel]="'table.selectRow' | mTranslate: { row: item.key }"
+                  (checkedChange)="toggleSelected(item.row)"
+                />
+              } @else {
+                <!-- (click): a click on the selected one selects none -->
+                <m-radio
+                  [class.hidden]="loading()"
+                  [name]="radioName"
+                  [checked]="isSelected(item.row)"
+                  [ariaLabel]="'table.selectRow' | mTranslate: { row: item.key }"
+                  (click)="toggleSelected(item.row)"
+                />
+              }
+              @if (loading()) {
+                <div class="loading">
+                  <m-skeleton size="1.125rem" [shape]="mode === 'single' ? 'circle' : 'rectangle'" />
+                </div>
+              }
+            </td>
+          }
+          @for (column of columns(); track column.field; let i = $index) {
             @let cell = item.cells[i];
             <td
               [class]="'align-' + alignOf(column)"
               [class.nowrap]="column.type === 'date'"
+              [class.moving]="isMoving('column', i)"
               [class.frozen]="frozen()[i]"
               [class.edge-left]="frozen()[i]?.edge && frozen()[i]?.side === 'left'"
               [class.edge-right]="frozen()[i]?.edge && frozen()[i]?.side === 'right'"
               [style.left.px]="frozen()[i]?.side === 'left' ? frozen()[i]?.offset : null"
               [style.right.px]="frozen()[i]?.side === 'right' ? frozen()[i]?.offset : null"
             >
-              @if (templates().get(column.field); as template) {
-                <ng-container
-                  [ngTemplateOutlet]="template"
-                  [ngTemplateOutletContext]="{ $implicit: cell.value, row: item.row }"
-                />
-              } @else if (cell.empty) {
-                <span class="none">—</span>
-              } @else {
-                @switch (column.type) {
-                  @case ('tag') {
-                    <span class="tags">
-                      @for (tag of cell.tags; track $index) {
-                        <m-tag
-                          [variant]="tag.variant"
-                          [icon]="tag.icon"
-                          [display]="column.display ?? 'filled'"
-                          [size]="column.size ?? 'sm'"
-                          >{{ tag.label | translate }}</m-tag
-                        >
-                      }
-                    </span>
-                  }
-                  @case ('boolean') {
-                    <i
-                      [class]="cell.value ? 'mi mi-tick yes' : 'mi mi-close no'"
-                      aria-hidden="true"
-                    ></i>
-                    <span class="visually-hidden">{{
-                      (cell.value ? 'common.yes' : 'common.no') | translate
-                    }}</span>
-                  }
-                  @case ('image') {
-                    <img [src]="cell.text" [alt]="altOf(item.row, column)" loading="lazy" />
-                  }
-                  @default {
-                    {{ cell.text }}
+              <div class="content" [class.hidden]="loading()">
+                @if (item.placeholder) {
+                  <span class="spacer" [style]="spacerOf(column, $any(item.key), i)">&nbsp;</span>
+                } @else if (templates().get(column.field); as template) {
+                  <ng-container
+                    [ngTemplateOutlet]="template"
+                    [ngTemplateOutletContext]="{ $implicit: cell.value, row: item.row }"
+                  />
+                } @else if (cell.empty) {
+                  <span class="none">—</span>
+                } @else {
+                  @switch (column.type) {
+                    @case ('tag') {
+                      <span class="tags">
+                        @for (tag of cell.tags; track $index) {
+                          <m-tag
+                            [variant]="tag.variant"
+                            [icon]="tag.icon"
+                            [display]="column.display ?? 'filled'"
+                            [size]="column.size ?? 'sm'"
+                            >{{ tag.label | mTranslate }}</m-tag
+                          >
+                        }
+                      </span>
+                    }
+                    @case ('boolean') {
+                      <i
+                        [class]="cell.value ? 'mi mi-tick yes' : 'mi mi-close no'"
+                        aria-hidden="true"
+                      ></i>
+                      <span class="visually-hidden">{{
+                        (cell.value ? 'common.yes' : 'common.no') | mTranslate
+                      }}</span>
+                    }
+                    @case ('image') {
+                      <img [src]="cell.text" [alt]="altOf(item.row, column)" loading="lazy" />
+                    }
+                    @default {
+                      {{ cell.text }}
+                    }
                   }
                 }
+              </div>
+              @if (loading()) {
+                @let skeleton = skeletonOf(column, r, i);
+                <div class="loading">
+                  <m-skeleton [width]="skeleton.width" [height]="skeleton.height" />
+                </div>
               }
             </td>
           }
         </tr>
+        @if (details(); as details) {
+          @if (isExpanded(item)) {
+            <tr class="details" [class.moving]="isMoving('row', r)">
+              <td [attr.colspan]="columnCount()">
+                <ng-container
+                  [ngTemplateOutlet]="details.template"
+                  [ngTemplateOutletContext]="{ $implicit: item.row }"
+                />
+              </td>
+            </tr>
+          }
+        }
       } @empty {
         <tr>
-          <td class="empty" [attr.colspan]="config().length">
-            <m-empty [icon]="emptyIcon()" [title]="emptyTitle() | translate" />
+          <td class="empty" [attr.colspan]="columnCount()">
+            <m-empty [icon]="emptyIcon()" [title]="emptyTitle() | mTranslate" />
           </td>
+        </tr>
+      }
+      @if (gaps().bottom) {
+        <tr class="gap" aria-hidden="true">
+          <td [attr.colspan]="columnCount()" [style.height.px]="gaps().bottom"></td>
         </tr>
       }
     </tbody>
   </table>
 </div>
+
+<m-popover [offset]="6">
+  @if (filterColumn(); as column) {
+    <m-table-filter
+      role="dialog"
+      [attr.aria-label]="'table.filterBy' | mTranslate: { column: (column.title | mTranslate) || column.field }"
+      [type]="column.type ?? 'text'"
+      [label]="(column.title | mTranslate) || column.field"
+      [options]="filterOptions()"
+      [locale]="locale()"
+      [value]="filters()[column.field] ?? null"
+      (valueChange)="setFilter(column, $event)"
+    />
+  }
+</m-popover>
+
+@if (paginator(); as options) {
+  <m-paginator
+    [(first)]="first"
+    [(rows)]="rows"
+    [totalRecords]="total()"
+    [rowsPerPageOptions]="options.rowsPerPageOptions ?? null"
+    [pageLinkSize]="options.pageLinkSize ?? 5"
+    [showPageLinks]="options.showPageLinks ?? true"
+    [showFirstLastIcon]="options.showFirstLastIcon ?? true"
+    [showCurrentPageReport]="options.showCurrentPageReport ?? false"
+    [currentPageReportTemplate]="options.currentPageReportTemplate ?? ''"
+    [showJumpToPageDropdown]="options.showJumpToPageDropdown ?? false"
+    [showJumpToPageInput]="options.showJumpToPageInput ?? false"
+    [alwaysShow]="options.alwaysShow ?? true"
+    (pageChange)="changePage($event)"
+  />
+}

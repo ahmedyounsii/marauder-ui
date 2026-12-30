@@ -1,6 +1,6 @@
 // Defaults of the variables. :where() keeps them weak: any rule on m-select overrides them
 :where(:host) {
-  --m-select-height: 38px;
+  --m-select-height: var(--m-input-height, 38px);
   --m-select-padding: 0.375rem 0 0.375rem 0.75rem;
   --m-select-font-size: 14px;
   --m-select-radius: var(--m-card-radius);
@@ -26,6 +26,7 @@
 
   /* List */
   --m-select-list-padding: 4px;
+  --m-select-list-width: auto;
   --m-select-list-max-height: 15rem;
   --m-select-search-height: 2.25rem;
   --m-select-search-font-size: 14px;
@@ -34,6 +35,7 @@
   --m-select-option-font-size: var(--m-select-font-size);
   --m-select-option-radius: calc(var(--m-input-radius) - 4px);
   --m-select-option-active-background: var(--m-surface-100);
+  --m-select-option-selected-background: var(--m-surface-100);
   --m-select-option-selected-color: var(--m-primary-500);
   --m-select-empty-color: var(--m-surface-500);
 }
@@ -170,7 +172,7 @@
 }
 
 .chevron {
-  padding: 0 0.75rem 0 0.5rem;
+  padding: 0 0.5rem 0 0.5rem;
   font-size: var(--m-select-icon-size);
   color: var(--m-select-icon-color);
   cursor: pointer;
@@ -223,10 +225,12 @@
 }
 
 .list {
+  width: var(--m-select-list-width);
+  max-width: calc(100vw - 2rem);
   max-height: var(--m-select-list-max-height);
   margin: 0;
   padding: 0;
-  overflow-y: auto;
+  overflow: hidden auto;
   list-style: none;
 
   // Keeps its width when longer options are drawn
@@ -249,6 +253,7 @@
   }
 
   &.selected {
+    background: var(--m-select-option-selected-background);
     color: var(--m-select-option-selected-color);
     font-weight: 600;
   }
@@ -282,7 +287,7 @@
   .selected & {
     border-color: var(--m-select-option-selected-color);
     background: var(--m-select-option-selected-color);
-    color: var(--m-surface-0);
+    color: var(--m-primary-contrast-color);
   }
 }
 

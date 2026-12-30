@@ -10,7 +10,7 @@ import {
   output,
   TemplateRef,
 } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
 import { ButtonComponent } from '../button/button.component';
 import { IconComponent, type IconSeverity } from '../icon/icon.component';
 
@@ -25,7 +25,7 @@ let nextId = 0;
 // description. It can hold buttons; when collapsible, a chevron button is added after it.
 @Component({
   selector: 'm-panel',
-  imports: [NgTemplateOutlet, TranslatePipe, ButtonComponent, IconComponent],
+  imports: [NgTemplateOutlet, UiTranslatePipe, ButtonComponent, IconComponent],
   template: `
     @if (headerTpl(); as template) {
       <div class="header">
@@ -43,7 +43,7 @@ let nextId = 0;
             size="xs"
             iconOnly
             icon="mi mi-chevron-down"
-            [ariaLabel]="(isCollapsed() ? 'common.expand' : 'common.collapse') | translate"
+            [ariaLabel]="(isCollapsed() ? 'common.expand' : 'common.collapse') | mTranslate"
             (click)="toggle()"
           />
         }

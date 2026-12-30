@@ -7,14 +7,14 @@
 >
   <p class="confirm-text">{{ request?.message }}</p>
   <div dialogFooter class="dialog-actions">
-    <m-button severity="secondary" variant="text" size="xs" (click)="confirm.close(false)">{{ request?.rejectLabel ?? ('common.cancel' | translate) }}</m-button>
+    <m-button severity="secondary" variant="text" size="xs" (click)="confirm.close(false)">{{ request?.rejectLabel ?? ('common.cancel' | mTranslate) }}</m-button>
     <m-button
       size="xs"
       [severity]="request?.severity === 'danger' ? 'danger' : 'success'"
       [variant]="request?.severity === 'danger' ? 'filled' : 'outlined'"
       [icon]="request?.acceptIcon ?? 'mi mi-tick'"
       (click)="confirm.close(true)"
-      >{{ request?.acceptLabel ?? ('common.confirm' | translate) }}</m-button
+      >{{ request?.acceptLabel ?? ('common.confirm' | mTranslate) }}</m-button
     >
   </div>
 </m-dialog>

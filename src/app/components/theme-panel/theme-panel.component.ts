@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { focusByArrow } from '../../shared/a11y/keyboard';
+import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
 import { ThemeMode, ThemeService } from '../../services/theme.service';
 import { PRIMARY_COLORS, PrimaryColor, SURFACE_COLORS, SurfaceColor } from '../../themes/palettes';
 import {
@@ -9,34 +10,37 @@ import {
 
 // Appearance settings: light / dark / system mode, the primary and the surface colors.
 // The choices go to ThemeService, which applies them to the page and remembers them.
-// Placed anywhere, e.g. in a settings page. m-header-theme opens the same panel from a button
+// Placed anywhere, e.g. in a settings page. m-header-theme opens the same panel from a button.
+// Each row of colors is one Tab stop: the arrows, Home and End move between its colors.
 @Component({
   selector: 'm-theme-panel',
-  imports: [SelectButtonComponent, TranslatePipe],
+  imports: [SelectButtonComponent, UiTranslatePipe],
   template: `
     <div class="section">
-      <span class="title">{{ 'theme.mode' | translate }}</span>
+      <span class="title">{{ 'theme.mode' | mTranslate }}</span>
       <m-selectbutton
         layout="vertical"
         [fluid]="true"
         [options]="modes"
         [value]="theme.mode()"
-        [ariaLabel]="'theme.mode' | translate"
-        (valueChange)="theme.setMode($event)"
+        [ariaLabel]="'theme.mode' | mTranslate"
+        (valueChange)="$event && theme.setMode($event)"
       />
     </div>
 
-    <div class="section" role="group" [attr.aria-label]="'theme.color' | translate">
-      <span class="title">{{ 'theme.color' | translate }}</span>
-      <div class="swatches">
+    <div class="section" role="group" [attr.aria-label]="'theme.color' | mTranslate">
+      <span class="title">{{ 'theme.color' | mTranslate }}</span>
+      <div class="swatches" (keydown)="onSwatchKeydown($event)">
         @for (color of primaryColors; track color) {
           <button
             type="button"
             class="swatch"
+            [tabIndex]="theme.primary() === color ? 0 : -1"
             [style.--m-_swatch]="colorOf(color)"
-            [attr.aria-label]="'theme.colors.' + color | translate"
-            [title]="'theme.colors.' + color | translate"
+            [attr.aria-label]="'theme.colors.' + color | mTranslate"
+            [title]="'theme.colors.' + color | mTranslate"
             [attr.aria-pressed]="theme.primary() === color"
+            [class.light]="color === 'yellow'"
             (click)="theme.setPrimary(color)"
           >
             @if (theme.primary() === color) {
@@ -47,16 +51,17 @@ import {
       </div>
     </div>
 
-    <div class="section" role="group" [attr.aria-label]="'theme.surface' | translate">
-      <span class="title">{{ 'theme.surface' | translate }}</span>
-      <div class="swatches">
+    <div class="section" role="group" [attr.aria-label]="'theme.surface' | mTranslate">
+      <span class="title">{{ 'theme.surface' | mTranslate }}</span>
+      <div class="swatches" (keydown)="onSwatchKeydown($event)">
         @for (color of surfaceColors; track color) {
           <button
             type="button"
             class="swatch"
+            [tabIndex]="theme.surface() === color ? 0 : -1"
             [style.--m-_swatch]="colorOf(color)"
-            [attr.aria-label]="'theme.surfaces.' + color | translate"
-            [title]="'theme.surfaces.' + color | translate"
+            [attr.aria-label]="'theme.surfaces.' + color | mTranslate"
+            [title]="'theme.surfaces.' + color | mTranslate"
             [attr.aria-pressed]="theme.surface() === color"
             (click)="theme.setSurface(color)"
           >
@@ -80,6 +85,11 @@ export class ThemePanelComponent {
     { value: 'dark', label: 'theme.modes.dark', icon: 'mi mi-moon' },
     { value: 'system', label: 'theme.modes.system', icon: 'mi mi-monitor-1' },
   ];
+
+  protected onSwatchKeydown(event: KeyboardEvent) {
+    const row = event.currentTarget as HTMLElement;
+    focusByArrow(event, [...row.querySelectorAll<HTMLElement>('button.swatch')]);
+  }
 
   protected colorOf(color: PrimaryColor | SurfaceColor) {
     return `var(--m-${color}-500)`;

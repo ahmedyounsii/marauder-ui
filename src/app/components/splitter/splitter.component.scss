@@ -1,0 +1,24 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-splitter overrides them
+:where(:host) {
+  --m-splitter-border: var(--m-global-border);
+  --m-splitter-background: var(--m-surface-0);
+  --m-splitter-gutter-size: 8px;
+  --m-splitter-gutter-background: var(--m-surface-100);
+  --m-splitter-gutter-hover-background: var(--m-surface-200);
+  --m-splitter-handle-color: var(--m-surface-400);
+  --m-splitter-handle-length: 24px;
+  --m-splitter-focus-color: var(--m-primary-500);
+  --m-splitter-panel-padding: 0;
+}
+
+:host {
+  display: flex;
+  overflow: hidden;
+  border: var(--m-splitter-border);
+  border-radius: var(--m-card-radius);
+  background: var(--m-splitter-background);
+}
+
+:host(.vertical) {
+  flex-direction: column;
+}

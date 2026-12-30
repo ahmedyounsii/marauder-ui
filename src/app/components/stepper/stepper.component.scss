@@ -1,0 +1,204 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-stepper overrides them
+:where(:host) {
+  --m-stepper-gap: 12px;
+  --m-stepper-marker-size: 28px;
+  --m-stepper-marker-font-size: 12px;
+  --m-stepper-marker-radius: 50%;
+  --m-stepper-marker-background: var(--m-surface-0);
+  --m-stepper-marker-color: var(--m-surface-500);
+  --m-stepper-marker-border-color: var(--m-surface-300);
+  --m-stepper-current-color: var(--m-primary-500);
+  --m-stepper-done-color: var(--m-primary-500);
+  --m-stepper-line-size: 2px;
+  --m-stepper-line-color: var(--m-surface-200);
+  --m-stepper-label-font-size: 14px;
+  --m-stepper-label-line-height: 20px;
+  --m-stepper-label-color: var(--m-surface-600);
+  --m-stepper-current-label-color: var(--m-surface-800);
+  --m-stepper-description-font-size: 12px;
+  --m-stepper-description-color: var(--m-surface-500);
+  --m-stepper-focus-color: var(--m-primary-500);
+  --m-stepper-content-padding: 20px 0 0;
+  --m-stepper-content-font-size: 14px;
+  --m-stepper-content-color: var(--m-surface-600);
+  /* Buttons of a step, [stepActions] */
+  --m-stepper-actions-gap: 8px;
+  --m-stepper-actions-margin: 16px;
+}
+
+:host {
+  display: block;
+}
+
+.headers {
+  display: flex;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: var(--m-stepper-gap);
+  min-width: 0;
+
+  &:last-child {
+    flex: 0 0 auto;
+  }
+}
+
+.header {
+  display: flex;
+  // Markers on one line whether a step has a description or not
+  align-items: flex-start;
+  gap: var(--m-stepper-gap);
+  min-width: 0;
+  padding: 4px;
+  border: none;
+  border-radius: var(--m-input-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-stepper-focus-color);
+    outline-offset: 2px;
+  }
+}
+
+.marker {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--m-stepper-marker-size);
+  height: var(--m-stepper-marker-size);
+  border: 2px solid var(--m-stepper-marker-border-color);
+  border-radius: var(--m-stepper-marker-radius);
+  background: var(--m-stepper-marker-background);
+  color: var(--m-stepper-marker-color);
+  font-size: var(--m-stepper-marker-font-size);
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+
+  i {
+    font-size: 0.9em;
+  }
+
+  .current & {
+    border-color: var(--m-stepper-current-color);
+    color: var(--m-stepper-current-color);
+  }
+
+  .done:not(.current) & {
+    border-color: var(--m-stepper-done-color);
+    background: var(--m-stepper-done-color);
+    color: var(--m-primary-contrast-color);
+  }
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  // The label is centered on the marker, the description goes under it
+  padding-top: calc((var(--m-stepper-marker-size) - var(--m-stepper-label-line-height)) / 2);
+}
+
+.label {
+  overflow: hidden;
+  color: var(--m-stepper-label-color);
+  font-size: var(--m-stepper-label-font-size);
+  font-weight: 500;
+  line-height: var(--m-stepper-label-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  .current & {
+    color: var(--m-stepper-current-label-color);
+    font-weight: 600;
+  }
+}
+
+.description {
+  color: var(--m-stepper-description-color);
+  font-size: var(--m-stepper-description-font-size);
+}
+
+.line {
+  flex: 1;
+  align-self: flex-start;
+  min-width: 16px;
+  height: var(--m-stepper-line-size);
+  // Through the center of the markers (4px: padding of the header)
+  margin-top: calc(4px + var(--m-stepper-marker-size) / 2 - var(--m-stepper-line-size) / 2);
+  margin-inline-end: var(--m-stepper-gap);
+  background: var(--m-stepper-line-color);
+
+  .done & {
+    background: var(--m-stepper-done-color);
+  }
+}
+
+/* Vertical: the headers stacked, the line between the markers */
+
+:host(.vertical) {
+  display: flex;
+  gap: 24px;
+
+  .headers {
+    flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .line {
+    flex: 0 0 auto;
+    width: var(--m-stepper-line-size);
+    height: 24px;
+    min-width: 0;
+    margin: 4px 0;
+    // Under the center of the marker
+    margin-inline-start: calc(
+      4px + var(--m-stepper-marker-size) / 2 - var(--m-stepper-line-size) / 2
+    );
+  }
+
+  .contents {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+:where(:host(.vertical)) {
+  --m-stepper-content-padding: 4px 0 0;
+}
+
+/* Narrow screens: only the current step shows its label, the others keep it for screen readers */
+@media (max-width: 600px) {
+  :host(:not(.vertical)) .item:not(.current) .texts {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

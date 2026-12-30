@@ -1,9 +1,11 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
   DestroyRef,
   effect,
+  ElementRef,
   inject,
   input,
   OnDestroy,
@@ -12,9 +14,11 @@ import {
   PLATFORM_ID,
   signal,
   Signal,
+  viewChild,
   DOCUMENT
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { trapTab } from '../../shared/a11y/keyboard';
 
 export const MOBILE_QUERY = '(max-width: 900px)';
 
@@ -41,6 +45,8 @@ let scrollLocks = 0;
 // Native-like bottom sheet: slides up, drags down to close, closes on backdrop and Escape.
 // Mount it with @if and unmount it on (doClose); call close() to dismiss it with the animation.
 // Slots: [drawerHeader] (sticks above the body, also a drag area), default body, [drawerFooter].
+// As a drawer it is modal: the focus moves into it, Tab stays inside, and the focus goes back
+// to the opener once closed.
 @Component({
   selector: 'm-bottom-drawer',
   standalone: true,
@@ -73,6 +79,9 @@ export class BottomDrawerComponent implements OnInit, OnDestroy {
   readonly closing = signal(false);
   readonly dragOffset = signal(0);
   private dragStartY: number | null = null;
+  private panel = viewChild.required<ElementRef<HTMLElement>>('panel');
+  // Focus goes back to the opener once closed
+  private opener: HTMLElement | null = null;
 
   private static readonly CLOSE_ANIMATION_MS = 250;
   private static readonly DRAG_CLOSE_THRESHOLD = 100;
@@ -85,6 +94,11 @@ export class BottomDrawerComponent implements OnInit, OnDestroy {
         if (--scrollLocks === 0) this.document.body.style.overflow = '';
       });
     });
+    afterNextRender(() => {
+      if (!this.asDrawer()) return;
+      this.opener = this.document.activeElement as HTMLElement | null;
+      this.panel().nativeElement.focus({ preventScroll: true });
+    });
   }
 
   ngOnInit() {
@@ -93,6 +107,11 @@ export class BottomDrawerComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     openDrawers.splice(openDrawers.indexOf(this), 1);
+    this.opener?.focus?.({ preventScroll: true });
+  }
+
+  onKeydown(event: KeyboardEvent) {
+    if (this.asDrawer()) trapTab(event, this.panel().nativeElement);
   }
 
   close() {

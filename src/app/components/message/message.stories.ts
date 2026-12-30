@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/angular-vite';
-import { MessageComponent } from './message.component';
+import { MessageComponent, type MessageSeverity } from './message.component';
 
-type MessageArgs = Pick<MessageComponent, 'severity' | 'text'>;
+type MessageArgs = { severity: MessageSeverity; text: string };
 
 const meta: Meta<MessageArgs> = {
   title: 'Feedback/Message',

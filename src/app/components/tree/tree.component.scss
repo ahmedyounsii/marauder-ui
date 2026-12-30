@@ -1,0 +1,123 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-tree overrides them
+:where(:host) {
+  --m-tree-indent: 20px;
+  --m-tree-row-height: 34px;
+  --m-tree-row-padding: 0 8px;
+  --m-tree-row-gap: 6px;
+  --m-tree-row-radius: var(--m-input-radius);
+  --m-tree-font-size: 14px;
+  --m-tree-color: var(--m-surface-700);
+  --m-tree-hover-background: var(--m-surface-100);
+  --m-tree-selected-background: color-mix(in srgb, var(--m-primary-500) 12%, transparent);
+  --m-tree-selected-color: var(--m-primary-600, var(--m-primary-500));
+  --m-tree-icon-color: var(--m-surface-500);
+  --m-tree-toggler-color: var(--m-surface-500);
+  --m-tree-focus-color: var(--m-primary-500);
+}
+
+:host {
+  display: block;
+  color: var(--m-tree-color);
+  font-size: var(--m-tree-font-size);
+}
+
+.tree {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--m-tree-row-gap);
+  min-height: var(--m-tree-row-height);
+  padding: var(--m-tree-row-padding);
+  padding-inline-start: calc(8px + var(--m-tree-level) * var(--m-tree-indent));
+  border-radius: var(--m-tree-row-radius);
+  cursor: pointer;
+  user-select: none;
+
+  &:hover {
+    background: var(--m-tree-hover-background);
+  }
+
+  &.selected {
+    background: var(--m-tree-selected-background);
+    color: var(--m-tree-selected-color);
+  }
+
+  &.disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-tree-focus-color);
+    outline-offset: -2px;
+  }
+}
+
+.toggler {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: var(--m-tree-toggler-color);
+
+  i {
+    font-size: 10px;
+    transition: transform 0.15s;
+  }
+
+  &.open i {
+    transform: rotate(90deg);
+  }
+
+  :host-context([dir='rtl']) &:not(.open) i {
+    transform: scaleX(-1);
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--m-tree-icon-color);
+}
+
+.label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Same box as m-checkbox, drawn only: the row itself is what the keyboard reaches
+.check {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1px solid var(--m-surface-300);
+  border-radius: var(--m-input-radius);
+  background: var(--m-surface-0);
+
+  i {
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+
+  &[data-state='checked'],
+  &[data-state='partial'] {
+    border-color: var(--m-primary-500);
+    background: var(--m-primary-500);
+    color: var(--m-primary-contrast-color);
+  }
+
+  .dash {
+    width: 8px;
+    height: 2px;
+    background: currentColor;
+  }
+}

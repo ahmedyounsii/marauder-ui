@@ -1,0 +1,66 @@
+<div class="viewport">
+  @if (showNavigators()) {
+    <button
+      type="button"
+      class="nav previous"
+      [disabled]="!canPrevious()"
+      [attr.aria-label]="'carousel.previous' | mTranslate"
+      (click)="step(-1)"
+    >
+      <i class="mi mi-chevron-left" aria-hidden="true"></i>
+    </button>
+  }
+
+  <!-- Polite while still, quiet while the slides turn by themselves -->
+  <div
+    #track
+    class="track"
+    tabindex="0"
+    [attr.aria-live]="playing() ? 'off' : 'polite'"
+    (scroll)="onScroll()"
+    (keydown)="onTrackKeydown($event)"
+  >
+    <ng-content />
+  </div>
+
+  @if (showNavigators()) {
+    <button
+      type="button"
+      class="nav next"
+      [disabled]="!canNext()"
+      [attr.aria-label]="'carousel.next' | mTranslate"
+      (click)="step(1)"
+    >
+      <i class="mi mi-chevron-right" aria-hidden="true"></i>
+    </button>
+  }
+</div>
+
+@if ((showIndicators() && positions() > 1) || autoplay() > 0) {
+  <div class="controls">
+    @if (autoplay() > 0) {
+      <button
+        type="button"
+        class="play"
+        [attr.aria-label]="(stopped() ? 'carousel.play' : 'carousel.pause') | mTranslate"
+        (click)="stopped.set(!stopped())"
+      >
+        <i [class]="stopped() ? 'mi mi-play' : 'mi mi-pause'" aria-hidden="true"></i>
+      </button>
+    }
+    @if (showIndicators() && positions() > 1) {
+      <div class="dots">
+        @for (dot of dots(); track dot) {
+          <button
+            type="button"
+            class="dot"
+            [class.active]="dot === value()"
+            [attr.aria-label]="'carousel.goTo' | mTranslate: { index: dot + 1 }"
+            [attr.aria-current]="dot === value() || null"
+            (click)="goTo(dot)"
+          ></button>
+        }
+      </div>
+    }
+  </div>
+}

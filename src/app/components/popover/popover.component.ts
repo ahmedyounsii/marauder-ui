@@ -1,14 +1,15 @@
 import {
   afterNextRender,
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
-  EventEmitter,
   inject,
   Injector,
-  Input,
-  Output,
+  input,
+  numberAttribute,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
@@ -21,7 +22,8 @@ const EDGE = 8;
 // to open it at another element), hide() from an action.
 // Rendered in the browser top layer (native popover), so no overflow / transform / z-index of an
 // ancestor clips it, while its content keeps the styles of the component that declares it.
-// Closes on outside click, Escape and resize; follows the trigger on scroll.
+// Closes on outside click, Escape, resize and when the keyboard focus leaves it; follows the
+// trigger on scroll.
 @Component({
     selector: 'm-popover',
     templateUrl: './popover.component.html',
@@ -33,12 +35,12 @@ export class PopoverComponent {
   private injector = inject(Injector);
 
   // Space between the trigger and the panel
-  @Input() offset = 10;
+  readonly offset = input(10, { transform: numberAttribute });
   // At least as wide as the trigger (dropdowns)
-  @Input() matchWidth = false;
+  readonly matchWidth = input(false, { transform: booleanAttribute });
   // Focuses the first focusable element of the content when shown
-  @Input() autoFocus = true;
-  @Output() closed = new EventEmitter<void>();
+  readonly autoFocus = input(true, { transform: booleanAttribute });
+  readonly closed = output<void>();
 
   readonly open = signal(false);
   readonly positioned = signal(false);
@@ -63,7 +65,7 @@ export class PopoverComponent {
     this.open.set(true);
     this.positioned.set(false);
     const panel = this.panel().nativeElement;
-    panel.style.minWidth = this.matchWidth ? `${this.anchor.offsetWidth}px` : '';
+    panel.style.minWidth = this.matchWidth() ? `${this.anchor.offsetWidth}px` : '';
     panel.showPopover?.();
     this.addListeners();
     // Measured once the content is rendered
@@ -72,7 +74,7 @@ export class PopoverComponent {
         if (!this.open()) return;
         this.position();
         this.positioned.set(true);
-        if (this.autoFocus) this.focusFirst();
+        if (this.autoFocus()) this.focusFirst();
       },
       { injector: this.injector },
     );
@@ -95,7 +97,7 @@ export class PopoverComponent {
     const view = this.document.documentElement;
     const vw = view.clientWidth;
     const vh = view.clientHeight;
-    const gap = this.offset;
+    const gap = this.offset();
 
     const fitsBelow = target.bottom + gap + height <= vh - EDGE;
     const fitsAbove = target.top - gap - height >= EDGE;
@@ -122,6 +124,8 @@ export class PopoverComponent {
 
   private onKeyDown = (event: KeyboardEvent) => {
     if (event.key !== 'Escape') return;
+    // One opened inside (a date field, a select...) closes first
+    if (this.panel().nativeElement.querySelector('[popover].open')) return;
     // Only the popover closes, not a dialog around it
     event.preventDefault();
     const anchor = this.anchor;
@@ -130,12 +134,20 @@ export class PopoverComponent {
     (anchor?.querySelector<HTMLElement>('button, a') ?? anchor)?.focus();
   };
 
+  // Tab or a click moved the focus out of the panel and the trigger
+  private onFocusIn = (event: FocusEvent) => {
+    const target = event.target as Node;
+    if (this.panel().nativeElement.contains(target) || this.anchor?.contains(target)) return;
+    this.hide();
+  };
+
   private onScroll = () => this.position();
   private onResize = () => this.hide();
 
   private addListeners() {
     this.document.addEventListener('pointerdown', this.onPointerDown, true);
     this.document.addEventListener('keydown', this.onKeyDown);
+    this.document.addEventListener('focusin', this.onFocusIn);
     this.document.addEventListener('scroll', this.onScroll, { capture: true, passive: true });
     this.document.defaultView?.addEventListener('resize', this.onResize);
   }
@@ -143,6 +155,7 @@ export class PopoverComponent {
   private removeListeners() {
     this.document.removeEventListener('pointerdown', this.onPointerDown, true);
     this.document.removeEventListener('keydown', this.onKeyDown);
+    this.document.removeEventListener('focusin', this.onFocusIn);
     this.document.removeEventListener('scroll', this.onScroll, true);
     this.document.defaultView?.removeEventListener('resize', this.onResize);
   }

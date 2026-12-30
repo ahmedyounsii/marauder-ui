@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { ButtonComponent } from '../button/button.component';
 import { IconComponent } from '../icon/icon.component';
 
@@ -17,10 +11,10 @@ import { IconComponent } from '../icon/icon.component';
     changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class EmptyComponent {
-  @Input() title = '';
-  @Input() description = '';
-  @Input() icon = 'mi mi-search-1';
-  @Input() buttonLabel = '';
-  @Input() buttonIcon = '';
-  @Output() doAction = new EventEmitter<void>();
+  readonly title = input('');
+  readonly description = input('');
+  readonly icon = input('mi mi-search-1');
+  readonly buttonLabel = input('');
+  readonly buttonIcon = input('');
+  readonly doAction = output<void>();
 }

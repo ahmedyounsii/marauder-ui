@@ -1,7 +1,7 @@
 // Defaults of the variables. :where() keeps them weak: any rule on m-selectbutton overrides them
 :where(:host) {
   /* The group: --m-selectbutton-padding takes a single value */
-  --m-selectbutton-height: 38px;
+  --m-selectbutton-height: var(--m-input-height, 38px);
   --m-selectbutton-padding: 4px;
   --m-selectbutton-gap: 2px;
   --m-selectbutton-radius: var(--m-button-radius);
@@ -137,6 +137,6 @@ i {
 }
 
 [aria-pressed='true'] .count {
-  color: var(--m-surface-0);
+  color: var(--m-primary-contrast-color);
   background: var(--m-selectbutton-active-color);
 }

@@ -30,7 +30,7 @@ export type IconSize = 'xs' | 'sm' | 'md' | 'lg';
     :where(:host) {
       --m-icon-size: 36px;
       --m-icon-font-size: 20px;
-      --m-icon-radius: var(--m-card-radius);
+      --m-icon-radius: 0px;
       --m-icon-color: var(--m-primary-500);
       --m-icon-background: color-mix(in srgb, var(--m-icon-color) 14%, transparent);
     }
@@ -50,6 +50,11 @@ export type IconSize = 'xs' | 'sm' | 'md' | 'lg';
     }
     :where(:host(.icon-rounded)) {
       --m-icon-radius: 50%;
+    }
+
+    /* Dark: the tint becomes the icon color, so it has to be opaque */
+    :where(:host(.icon-dark)) {
+      --m-icon-background: color-mix(in srgb, var(--m-icon-color) 14%, var(--m-surface-0));
     }
 
     /* Severities (primary: above) */
@@ -83,6 +88,12 @@ export type IconSize = 'xs' | 'sm' | 'md' | 'lg';
       background: var(--m-icon-background);
     }
 
+    /* Dark: the two colors swapped */
+    :host(.icon-dark) {
+      color: var(--m-icon-background);
+      background: var(--m-icon-color);
+    }
+
     i {
       font-size: inherit;
     }
@@ -103,9 +114,11 @@ export class IconComponent {
   readonly size = input<IconSize>('md');
   // Circle instead of a square
   readonly rounded = input(false, { transform: booleanAttribute });
+  // Swaps the icon color and the background: tinted icon on a solid square
+  readonly dark = input(false, { transform: booleanAttribute });
 
   protected readonly hostClass = computed(
     () =>
-      `icon icon-${this.severity()} icon-${this.size()}${this.rounded() ? ' icon-rounded' : ''}`,
+      `icon icon-${this.severity()} icon-${this.size()}${this.rounded() ? ' icon-rounded' : ''}${this.dark() ? ' icon-dark' : ''}`,
   );
 }

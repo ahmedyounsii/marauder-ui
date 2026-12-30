@@ -1,12 +1,12 @@
 // Defaults of the variables. :where() keeps them weak: any rule on m-checkbox overrides them
 :where(:host) {
-  --m-checkbox-size: 1.125rem;
+  --m-checkbox-size: 1.25rem;
   --m-checkbox-radius: var(--m-input-radius);
   --m-checkbox-background: var(--m-surface-0);
   --m-checkbox-border-color: var(--m-surface-300);
   --m-checkbox-checked-background: var(--m-primary-500);
   --m-checkbox-checked-hover-background: var(--m-primary-600);
-  --m-checkbox-mark-color: var(--m-surface-0);
+  --m-checkbox-mark-color: var(--m-primary-contrast-color);
   --m-checkbox-mark-size: calc(var(--m-checkbox-size) * 0.58);
 }
 

@@ -16,10 +16,16 @@
   --m-input-number-disabled-background: var(--m-surface-200);
   --m-input-number-disabled-color: var(--m-surface-500);
   --m-input-number-readonly-background: var(--m-surface-100);
-  --m-input-number-height: 38px;
+  --m-input-number-height: var(--m-input-height, 38px);
+  --m-input-number-arrows-width: 1.75rem;
+  --m-input-number-arrows-color: var(--m-surface-500);
+  --m-input-number-arrows-hover-color: var(--m-surface-800);
+  --m-input-number-arrows-hover-background: var(--m-surface-100);
+  --m-input-number-arrows-font-size: 0.625rem;
 }
 
 :host {
+  position: relative;
   display: inline-flex;
   min-width: 0;
   max-width: 100%;
@@ -40,6 +46,46 @@ input {
 
 :host(.fluid) input {
   width: 1%;
+}
+
+// Up and down buttons, inside the border of the field
+:host(.with-arrows) input {
+  padding-inline-end: calc(var(--m-input-number-arrows-width) + 0.25rem);
+}
+
+.arrows {
+  position: absolute;
+  inset-block: 1px;
+  inset-inline-end: 1px;
+  display: flex;
+  flex-direction: column;
+  width: var(--m-input-number-arrows-width);
+
+  button {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--m-input-number-arrows-color);
+    font-size: var(--m-input-number-arrows-font-size);
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+
+    &:hover:enabled {
+      background: var(--m-input-number-arrows-hover-background);
+      color: var(--m-input-number-arrows-hover-color);
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.4;
+    }
+  }
 }
 
 // Invalid on the host (ngModel or set by hand) shows on the field

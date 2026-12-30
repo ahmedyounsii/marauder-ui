@@ -1,0 +1,114 @@
+// The variables are on m-menu, see menu.component.ts
+:host {
+  display: contents;
+}
+
+// Native popover: shown in the top layer, fixed in the viewport (see reposition())
+.panel {
+  position: fixed;
+  inset: auto;
+  min-width: var(--m-menu-min-width);
+  max-width: min(var(--m-menu-max-width), calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  margin: 0;
+  padding: var(--m-menu-padding);
+  overflow: auto;
+  border: var(--m-menu-border);
+  border-radius: var(--m-menu-radius);
+  background: var(--m-menu-background);
+  color: var(--m-menu-color);
+  box-shadow: var(--m-menu-shadow);
+  font-size: var(--m-menu-font-size);
+  outline: none;
+  // Invisible until measured and placed, then fades in
+  opacity: 0;
+
+  &:not(.open) {
+    display: none;
+  }
+
+  &.positioned {
+    opacity: 1;
+    transition: opacity 0.12s;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--m-menu-item-gap);
+  width: 100%;
+  padding: var(--m-menu-item-padding);
+  border: none;
+  border-radius: var(--m-menu-item-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  // The focus is the highlight, also under the mouse
+  outline: none;
+
+  &:focus,
+  &.opened {
+    background: var(--m-menu-item-active-background);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-menu-focus-color);
+    outline-offset: -2px;
+  }
+
+  &.danger {
+    color: var(--m-menu-danger-color);
+  }
+
+  &[aria-disabled] {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  font-size: var(--m-menu-icon-size);
+}
+
+.off {
+  visibility: hidden;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+kbd {
+  padding: 0;
+  background: none;
+  color: var(--m-menu-shortcut-color);
+  font: inherit;
+  font-size: 0.85em;
+}
+
+.arrow {
+  font-size: 0.75em;
+
+  &:dir(rtl) {
+    transform: scaleX(-1);
+  }
+}
+
+.separator {
+  height: 1px;
+  margin: var(--m-menu-separator-margin);
+  background: var(--m-menu-separator-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel.positioned {
+    transition: none;
+  }
+}

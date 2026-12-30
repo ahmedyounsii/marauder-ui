@@ -1,0 +1,157 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-carousel overrides them
+:where(:host) {
+  --m-carousel-gap: 16px;
+  --m-carousel-nav-size: 36px;
+  --m-carousel-nav-radius: 50%;
+  --m-carousel-nav-background: var(--m-surface-0);
+  --m-carousel-nav-color: var(--m-surface-700);
+  --m-carousel-nav-border: var(--m-global-border);
+  --m-carousel-nav-shadow: var(--m-shadow-sm);
+  --m-carousel-dot-size: 8px;
+  --m-carousel-dot-color: var(--m-surface-300);
+  --m-carousel-dot-active-color: var(--m-primary-500);
+  --m-carousel-focus-color: var(--m-primary-500);
+}
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.viewport {
+  position: relative;
+}
+
+.track {
+  display: flex;
+  gap: var(--m-carousel-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-carousel-focus-color);
+    outline-offset: 2px;
+  }
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: var(--m-carousel-nav-size);
+  height: var(--m-carousel-nav-size);
+  padding: 0;
+  border: var(--m-carousel-nav-border);
+  border-radius: var(--m-carousel-nav-radius);
+  background: var(--m-carousel-nav-background);
+  color: var(--m-carousel-nav-color);
+  box-shadow: var(--m-carousel-nav-shadow);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.15s;
+
+  &.previous {
+    inset-inline-start: 8px;
+  }
+
+  &.next {
+    inset-inline-end: 8px;
+  }
+
+  &:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-carousel-focus-color);
+    outline-offset: 2px;
+  }
+
+  i {
+    font-size: 14px;
+  }
+
+  // The chevrons point the reading direction
+  :host-context([dir='rtl']) & i {
+    transform: scaleX(-1);
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+// The button is 24px for the touch target, the dot is drawn inside
+.dot {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    width: var(--m-carousel-dot-size);
+    height: var(--m-carousel-dot-size);
+    border-radius: 999px;
+    background: var(--m-carousel-dot-color);
+    transition:
+      width 0.2s,
+      background 0.2s;
+  }
+
+  &.active::before {
+    width: calc(var(--m-carousel-dot-size) * 2.5);
+    background: var(--m-carousel-dot-active-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-carousel-focus-color);
+  }
+}
+
+.play {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: var(--m-carousel-nav-border);
+  border-radius: 50%;
+  background: var(--m-carousel-nav-background);
+  color: var(--m-carousel-nav-color);
+  cursor: pointer;
+
+  i {
+    font-size: 12px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-carousel-focus-color);
+    outline-offset: 2px;
+  }
+}

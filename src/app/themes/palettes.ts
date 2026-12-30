@@ -6,6 +6,7 @@ export const PRIMARY_COLORS = [
   'blue',
   'violet',
   'orange',
+  'yellow',
   'rose',
 ] as const;
 export type PrimaryColor = (typeof PRIMARY_COLORS)[number];

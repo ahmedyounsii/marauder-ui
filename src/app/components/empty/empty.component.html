@@ -1,10 +1,12 @@
-<m-icon class="empty-icon" size="lg" [icon]="icon" />
-@if (title) {
-  <p class="empty-title">{{ title }}</p>
-}
-@if (description) {
-  <p class="empty-description">{{ description }}</p>
-}
-@if (buttonLabel) {
-  <m-button size="sm" [icon]="buttonIcon" (click)="doAction.emit()">{{ buttonLabel }}</m-button>
+<m-icon class="empty-icon" severity="secondary" size="md" [icon]="icon()" />
+<div class="empty-text">
+  @if (title()) {
+    <p class="empty-title">{{ title() }}</p>
+  }
+  @if (description()) {
+    <p class="empty-description">{{ description() }}</p>
+  }
+</div>
+@if (buttonLabel()) {
+  <m-button size="sm" [icon]="buttonIcon()" (click)="doAction.emit()">{{ buttonLabel() }}</m-button>
 }

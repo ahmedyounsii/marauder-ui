@@ -2,7 +2,7 @@ import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vit
 import { ThemePanelComponent } from './theme-panel.component';
 
 const meta: Meta<ThemePanelComponent> = {
-  title: 'Foundations/Theme Panel',
+  title: 'Theme/Theme Panel',
   component: ThemePanelComponent,
   decorators: [moduleMetadata({ imports: [ThemePanelComponent] })],
   parameters: {

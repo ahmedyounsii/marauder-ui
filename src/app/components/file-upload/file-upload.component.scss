@@ -1,0 +1,170 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-file-upload overrides them
+:where(:host) {
+  --m-file-upload-padding: 24px 16px;
+  --m-file-upload-gap: 6px;
+  --m-file-upload-border: 1px dashed var(--m-surface-300);
+  --m-file-upload-radius: var(--m-card-radius);
+  --m-file-upload-background: var(--m-surface-50, var(--m-surface-0));
+  --m-file-upload-dragging-background: color-mix(in srgb, var(--m-primary-500) 8%, var(--m-surface-0));
+  --m-file-upload-dragging-border-color: var(--m-primary-500);
+  --m-file-upload-icon-size: 28px;
+  --m-file-upload-icon-color: var(--m-surface-400);
+  --m-file-upload-font-size: 14px;
+  --m-file-upload-color: var(--m-surface-600);
+  --m-file-upload-hint-color: var(--m-surface-500);
+  --m-file-upload-link-color: var(--m-primary-500);
+  --m-file-upload-error-color: var(--m-red-500);
+  --m-file-upload-file-padding: 8px 10px;
+  --m-file-upload-file-border: var(--m-global-border);
+  --m-file-upload-thumb-size: 36px;
+  --m-file-upload-focus-color: var(--m-primary-500);
+}
+
+:host {
+  display: block;
+  color: var(--m-file-upload-color);
+  font-size: var(--m-file-upload-font-size);
+}
+
+:host(.disabled) .zone {
+  opacity: 0.6;
+}
+
+.zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--m-file-upload-gap);
+  padding: var(--m-file-upload-padding);
+  border: var(--m-file-upload-border);
+  border-radius: var(--m-file-upload-radius);
+  background: var(--m-file-upload-background);
+  text-align: center;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+
+  &.dragging {
+    border-color: var(--m-file-upload-dragging-border-color);
+    background: var(--m-file-upload-dragging-background);
+  }
+}
+
+.zone-icon {
+  font-size: var(--m-file-upload-icon-size);
+  color: var(--m-file-upload-icon-color);
+}
+
+.choose {
+  padding: 2px 4px;
+  border: none;
+  border-radius: var(--m-input-radius);
+  background: none;
+  color: var(--m-file-upload-link-color);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-file-upload-focus-color);
+    outline-offset: 2px;
+  }
+}
+
+.hint {
+  color: var(--m-file-upload-hint-color);
+  font-size: 12.5px;
+}
+
+.errors {
+  margin: 8px 0 0;
+  padding: 0;
+  color: var(--m-file-upload-error-color);
+  font-size: 13px;
+  list-style: none;
+
+  li + li {
+    margin-top: 2px;
+  }
+}
+
+.files {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--m-file-upload-file-padding);
+  border: var(--m-file-upload-file-border);
+  border-radius: var(--m-card-radius);
+  background: var(--m-surface-0);
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: var(--m-file-upload-thumb-size);
+  height: var(--m-file-upload-thumb-size);
+  border-radius: var(--m-input-radius);
+  object-fit: cover;
+
+  &.icon {
+    display: inline-grid;
+    place-items: center;
+    background: var(--m-surface-100);
+    color: var(--m-surface-500);
+  }
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--m-surface-700);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.size {
+  flex-shrink: 0;
+  color: var(--m-file-upload-hint-color);
+  font-size: 12.5px;
+}
+
+.remove {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--m-input-radius);
+  background: none;
+  color: var(--m-surface-500);
+  cursor: pointer;
+
+  &:hover:enabled {
+    background: var(--m-surface-100);
+    color: var(--m-surface-800);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-file-upload-focus-color);
+  }
+
+  i {
+    font-size: 0.75rem;
+  }
+}

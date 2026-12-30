@@ -1,18 +1,19 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
-  EventEmitter,
+  computed,
   forwardRef,
-  inject,
-  Input,
-  Output,
+  input,
+  model,
+  signal,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
 // Native checkbox with the app's look (the same box as the multi select's). Works with
-// [(ngModel)] / forms, or standalone with [checked] and (checkedChange). A wrapping <label>
-// toggles it. [indeterminate] shows a dash (e.g. "select all" when only some are ticked).
+// [(ngModel)] / forms, or standalone with [(checked)]. A wrapping <label> toggles it.
+// [indeterminate] shows a dash (e.g. "select all" when only some are ticked).
+// Space toggles it, as any native checkbox.
 @Component({
     selector: 'm-checkbox',
     templateUrl: './checkbox.component.html',
@@ -27,22 +28,22 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
     ],
 })
 export class CheckboxComponent implements ControlValueAccessor {
-  private cdr = inject(ChangeDetectorRef);
+  readonly checked = model(false);
+  readonly indeterminate = input(false, { transform: booleanAttribute });
+  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly ariaLabel = input('');
+  readonly inputId = input('');
 
-  @Input() checked = false;
-  @Input() indeterminate = false;
-  @Input() disabled = false;
-  @Input() ariaLabel = '';
-  @Input() inputId = '';
-  @Output() checkedChange = new EventEmitter<boolean>();
+  private readonly formDisabled = signal(false);
+  protected readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
 
   private onChange: (value: boolean) => void = () => {};
   private onTouched: () => void = () => {};
 
   toggle(event: Event) {
-    this.checked = (event.target as HTMLInputElement).checked;
-    this.onChange(this.checked);
-    this.checkedChange.emit(this.checked);
+    const checked = (event.target as HTMLInputElement).checked;
+    this.checked.set(checked);
+    this.onChange(checked);
   }
 
   blur() {
@@ -50,8 +51,7 @@ export class CheckboxComponent implements ControlValueAccessor {
   }
 
   writeValue(value: boolean | null) {
-    this.checked = !!value;
-    this.cdr.markForCheck();
+    this.checked.set(!!value);
   }
 
   registerOnChange(fn: (value: boolean) => void) {
@@ -63,7 +63,6 @@ export class CheckboxComponent implements ControlValueAccessor {
   }
 
   setDisabledState(disabled: boolean) {
-    this.disabled = disabled;
-    this.cdr.markForCheck();
+    this.formDisabled.set(disabled);
   }
 }

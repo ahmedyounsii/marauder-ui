@@ -6,12 +6,13 @@
   aria-modal="true"
   tabindex="-1"
   [attr.aria-label]="ariaLabel()"
+  (keydown)="onKeydown($event)"
 >
   <div class="drawer-header">
     <div class="drawer-header-content">
       <ng-content select="[drawerHeader]" />
     </div>
-    <m-button severity="secondary" variant="text" size="xs" iconOnly icon="mi mi-close" [ariaLabel]="'common.close' | translate" (click)="close()" />
+    <m-button severity="secondary" variant="text" size="xs" iconOnly icon="mi mi-close" [ariaLabel]="'common.close' | mTranslate" (click)="close()" />
   </div>
   <div class="drawer-body">
     <ng-content />

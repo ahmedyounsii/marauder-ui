@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { TranslatePipe } from '@ngx-translate/core';
+import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
 
 export type RatingStarsSize = 'xs' | 'sm' | 'md' | 'lg';
 
@@ -19,14 +19,14 @@ const STARS = [1, 2, 3, 4, 5];
 // pick 1 to 5 stars, bound with [(value)]
 @Component({
   selector: 'm-rating-stars',
-  imports: [DecimalPipe, TranslatePipe],
+  imports: [DecimalPipe, UiTranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (editable()) {
       <span
         class="stars stars-input"
         role="radiogroup"
-        [attr.aria-label]="label() || ('ratings.pick' | translate)"
+        [attr.aria-label]="label() || ('ratings.pick' | mTranslate)"
         (mouseleave)="hovered.set(0)"
       >
         @for (star of stars; track star) {
@@ -36,8 +36,8 @@ const STARS = [1, 2, 3, 4, 5];
             class="star"
             [class.on]="star <= shown()"
             [attr.aria-checked]="value() === star"
-            [attr.aria-label]="'ratings.starsCount' | translate: { count: star }"
-            [title]="'ratings.levels.' + star | translate"
+            [attr.aria-label]="'ratings.starsCount' | mTranslate: { count: star }"
+            [title]="'ratings.levels.' + star | mTranslate"
             [tabindex]="star === (value() || 1) ? 0 : -1"
             [disabled]="disabled()"
             (mouseenter)="hovered.set(star)"
@@ -53,7 +53,7 @@ const STARS = [1, 2, 3, 4, 5];
       <span
         class="stars"
         role="img"
-        [attr.aria-label]="'ratings.outOf' | translate: { value: (value() | number: '1.0-1') }"
+        [attr.aria-label]="'ratings.outOf' | mTranslate: { value: (value() | number: '1.0-1') }"
       >
         @for (star of stars; track star) {
           <span class="star">

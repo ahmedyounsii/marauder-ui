@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { TranslatePipe } from '@ngx-translate/core';
+import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
 import { LanguageService } from '../../services/language.service';
 import { currencyOptions } from '../currency/currencies';
 import { CurrencyComponent } from '../currency/currency.component';
@@ -21,7 +21,7 @@ import { SelectComponent } from '../select/select.component';
 // [(value)]. The currencies and their icons are only loaded while scrolling
 @Component({
   selector: 'm-currency-select',
-  imports: [FormsModule, TranslatePipe, CurrencyComponent, SelectComponent],
+  imports: [FormsModule, UiTranslatePipe, CurrencyComponent, SelectComponent],
   template: `
     <m-select
       lazy
@@ -30,8 +30,8 @@ import { SelectComponent } from '../select/select.component';
       [filter]="true"
       [fluid]="true"
       [options]="currencies()"
-      [placeholder]="placeholder() || ('currency.placeholder' | translate)"
-      [ariaLabel]="ariaLabel() || (inputId() ? '' : ('currency.label' | translate))"
+      [placeholder]="placeholder() || ('currency.placeholder' | mTranslate)"
+      [ariaLabel]="ariaLabel() || (inputId() ? '' : ('currency.label' | mTranslate))"
       [inputId]="inputId()"
       [showClear]="true"
       [disabled]="isDisabled()"

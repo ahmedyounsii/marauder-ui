@@ -1,0 +1,46 @@
+// The separators and the panels are the flex items of m-splitter (this host is display: contents)
+
+.panel {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--m-splitter-panel-padding);
+  overflow: auto;
+}
+
+.gutter {
+  display: flex;
+  flex: 0 0 var(--m-splitter-gutter-size);
+  align-items: center;
+  justify-content: center;
+  background: var(--m-splitter-gutter-background);
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+  transition: background 0.15s;
+
+  &:hover {
+    background: var(--m-splitter-gutter-hover-background);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-splitter-focus-color);
+    outline-offset: -2px;
+  }
+
+  :host(.vertical) & {
+    cursor: row-resize;
+  }
+}
+
+.handle {
+  width: 2px;
+  height: var(--m-splitter-handle-length);
+  border-radius: 2px;
+  background: var(--m-splitter-handle-color);
+
+  :host(.vertical) & {
+    width: var(--m-splitter-handle-length);
+    height: 2px;
+  }
+}

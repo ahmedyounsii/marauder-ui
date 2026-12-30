@@ -1,6 +1,6 @@
 @use '../../shared/field/field' as *;
 
-// --m-input-radius comes from themes/global.scss (every field uses it), and can be set on m-input too.
+// --m-input-radius and --m-input-height come from themes/global.scss (every field uses them), and can be set on m-input too.
 // Defaults of the variables. :where() keeps them weak: any rule on m-input overrides them
 :where(:host) {
   --m-input-padding: 0.5rem 0.75rem;
@@ -16,7 +16,6 @@
   --m-input-disabled-background: var(--m-surface-200);
   --m-input-disabled-color: var(--m-surface-500);
   --m-input-readonly-background: var(--m-surface-100);
-  --m-input-height: 38px;
   --m-input-icon-size: 1rem;
   --m-input-icon-color: var(--m-surface-400);
   --m-input-icon-offset: 0.75rem;
@@ -40,7 +39,7 @@ input {
 
   flex: 1 1 auto;
   min-width: 0;
-  height: var(--m-input-height);
+  height: var(--m-input-height, 38px);
 
   &.with-icon {
     padding-left: var(--m-input-icon-padding);

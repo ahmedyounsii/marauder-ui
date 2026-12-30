@@ -82,7 +82,7 @@ export type TagDisplay = 'filled' | 'dot';
     /* Variants */
     :where(:host(.tag-primary)) {
       --m-tag-background: var(--m-tag-tone);
-      --m-tag-color: var(--m-surface-0);
+      --m-tag-color: var(--m-primary-contrast-color);
       --m-tag-border-color: var(--m-tag-tone);
     }
     :where(

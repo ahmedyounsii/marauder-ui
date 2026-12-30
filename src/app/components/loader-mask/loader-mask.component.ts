@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
 
 // Full-screen mask with a spinner, covering the app while it loads
 @Component({
   selector: 'm-loader-mask',
-  imports: [TranslatePipe],
+  imports: [UiTranslatePipe],
   templateUrl: './loader-mask.component.html',
   styleUrl: './loader-mask.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

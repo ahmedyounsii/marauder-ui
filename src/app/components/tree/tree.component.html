@@ -1,0 +1,56 @@
+<ul
+  class="tree"
+  role="tree"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-multiselectable]="selectionMode() === 'multiple' || selectionMode() === 'checkbox' || null"
+  (keydown)="onKeydown($event)"
+>
+  @for (row of rows(); track row.node.key) {
+    <li
+      class="row"
+      role="treeitem"
+      [id]="rowId(row)"
+      [class.selected]="ariaSelected(row.node) || ariaChecked(row.node) === 'true'"
+      [class.disabled]="row.node.disabled"
+      [style.--m-tree-level]="row.level - 1"
+      [tabIndex]="row.node.key === focusedKey() ? 0 : -1"
+      [attr.aria-level]="row.level"
+      [attr.aria-setsize]="row.setSize"
+      [attr.aria-posinset]="row.position"
+      [attr.aria-expanded]="hasChildren(row.node) ? isExpanded(row.node) : null"
+      [attr.aria-selected]="ariaSelected(row.node)"
+      [attr.aria-checked]="ariaChecked(row.node)"
+      [attr.aria-disabled]="row.node.disabled || null"
+      (click)="onRowClick(row, $event)"
+      (focus)="focusedKey.set(row.node.key)"
+    >
+      <span
+        class="toggler"
+        [class.open]="isExpanded(row.node)"
+        aria-hidden="true"
+        (click)="$event.stopPropagation(); toggleExpanded(row.node)"
+      >
+        @if (hasChildren(row.node)) {
+          <i class="mi mi-chevron-right"></i>
+        }
+      </span>
+      @if (selectionMode() === 'checkbox') {
+        <span class="check" [attr.data-state]="checkState(row.node)" aria-hidden="true">
+          @if (checkState(row.node) === 'checked') {
+            <i class="mi mi-tick"></i>
+          } @else if (checkState(row.node) === 'partial') {
+            <span class="dash"></span>
+          }
+        </span>
+      }
+      @if (nodeTpl(); as tpl) {
+        <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: row.node }" />
+      } @else {
+        @if (iconOf(row.node)) {
+          <i class="icon" [class]="iconOf(row.node)" aria-hidden="true"></i>
+        }
+        <span class="label">{{ row.node.label | mTranslate }}</span>
+      }
+    </li>
+  }
+</ul>

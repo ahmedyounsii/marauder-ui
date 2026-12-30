@@ -1,0 +1,56 @@
+@if (icon()) {
+  <i class="field-icon" [class]="icon()" aria-hidden="true"></i>
+}
+<input
+  #field
+  type="text"
+  role="combobox"
+  autocomplete="off"
+  aria-autocomplete="list"
+  [class.with-icon]="icon()"
+  [attr.id]="inputId() || null"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-expanded]="popover().open()"
+  [attr.aria-controls]="listId"
+  [attr.aria-activedescendant]="popover().open() && active() >= 0 ? optionId(active()) : null"
+  [attr.aria-invalid]="invalid() || null"
+  [attr.aria-busy]="loading() || null"
+  [placeholder]="placeholder()"
+  [value]="query()"
+  [disabled]="isDisabled()"
+  (input)="onInput($event)"
+  (keydown)="onKeydown($event)"
+  (blur)="onBlur()"
+/>
+@if (loading()) {
+  <i class="mi mi-loading mi-spin spinner" aria-hidden="true"></i>
+}
+
+<span class="visually-hidden" role="status">{{ status() }}</span>
+
+<m-popover class="select-popover" [matchWidth]="true" [autoFocus]="false" [offset]="4" (closed)="onClosed()">
+  <ul class="list" role="listbox" [id]="listId" [attr.aria-label]="ariaLabel() || placeholder() || null">
+    @for (option of suggestions(); track $index; let i = $index) {
+      <li
+        role="option"
+        class="option"
+        [id]="optionId(i)"
+        [class.active]="i === active()"
+        [attr.aria-selected]="i === active()"
+        (mousedown)="$event.preventDefault()"
+        (mousemove)="active.set(i)"
+        (click)="pick(option)"
+      >
+        @if (itemTpl(); as tpl) {
+          <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: option }" />
+        } @else {
+          <span class="option-label">{{ labelOf(option) }}</span>
+        }
+      </li>
+    } @empty {
+      <li class="empty" role="presentation">
+        {{ (loading() ? 'common.loading' : 'common.noResults') | mTranslate }}
+      </li>
+    }
+  </ul>
+</m-popover>

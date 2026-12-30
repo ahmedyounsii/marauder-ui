@@ -1,0 +1,166 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-dynamic-form overrides them
+:where(:host) {
+  --m-dynamic-form-gap: 1rem;
+  --m-dynamic-form-label-gap: 0.2rem;
+  /* Horizontal layout */
+  --m-dynamic-form-label-width: 50%;
+  --m-dynamic-form-row-gap: 1rem;
+  --m-dynamic-form-label-color: var(--m-surface-700);
+  --m-dynamic-form-label-font-size: 14px;
+  --m-dynamic-form-label-font-weight: 500;
+  --m-dynamic-form-hint-color: var(--m-surface-500);
+  --m-dynamic-form-hint-font-size: 12px;
+  --m-dynamic-form-error-color: var(--m-red-600);
+  --m-dynamic-form-invalid-color: var(--m-red-400);
+}
+
+:host {
+  display: block;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  align-items: start;
+  gap: var(--m-dynamic-form-gap);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--m-dynamic-form-label-gap);
+  min-width: 0;
+  grid-column: span min(var(--span), var(--columns));
+}
+
+.label,
+.choice {
+  color: var(--m-dynamic-form-label-color);
+  font-size: var(--m-dynamic-form-label-font-size);
+}
+
+.label {
+  font-weight: var(--m-dynamic-form-label-font-weight);
+}
+
+.value {
+  margin-inline-start: 0.375rem;
+  color: var(--m-dynamic-form-hint-color);
+}
+
+.star {
+  margin-inline-start: 0.125rem;
+  color: var(--m-dynamic-form-error-color);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+m-file-upload,
+m-slider {
+  width: 100%;
+}
+
+// The select has no [invalid]
+.invalid m-select {
+  --m-select-border-color: var(--m-dynamic-form-invalid-color);
+  --m-select-hover-border-color: var(--m-dynamic-form-invalid-color);
+}
+
+.hint,
+.error {
+  margin: 0;
+  font-size: var(--m-dynamic-form-hint-font-size);
+}
+
+.hint {
+  color: var(--m-dynamic-form-hint-color);
+}
+
+.error {
+  color: var(--m-dynamic-form-error-color);
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+// Label on the left, field on the right, error or hint under the field
+@media (min-width: 641px) {
+  .horizontal {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    .field {
+      display: grid;
+      grid-template-columns: var(--m-dynamic-form-label-width) minmax(0, 1fr);
+      justify-items: start;
+      column-gap: var(--m-dynamic-form-row-gap);
+
+      > * {
+        grid-column: 2;
+      }
+
+      > .label {
+        grid-column: 1;
+      }
+    }
+
+    // As tall as a field, so that the label is level with its first line
+    .label,
+    .single > span {
+      padding-block: calc((var(--m-input-height, 38px) - 1lh) / 2);
+    }
+
+    // The box goes on the right, its text on the left; a click on either still works
+    .single {
+      display: contents;
+
+      > * {
+        grid-row: 1;
+        grid-column: 2;
+      }
+
+      > span {
+        grid-column: 1;
+        color: var(--m-dynamic-form-label-color);
+        font-size: var(--m-dynamic-form-label-font-size);
+        font-weight: var(--m-dynamic-form-label-font-weight);
+        cursor: pointer;
+      }
+    }
+
+    .choices,
+    m-checkbox,
+    m-toggleswitch,
+    m-slider,
+    m-rating-stars {
+      align-self: center;
+    }
+  }
+}
+
+@media (max-width: 640px) {
+  form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .field {
+    grid-column: auto;
+  }
+}

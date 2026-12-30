@@ -1,0 +1,69 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-radio overrides them
+:where(:host) {
+  --m-radio-size: 1.125rem;
+  --m-radio-background: var(--m-surface-0);
+  --m-radio-border-color: var(--m-surface-300);
+  --m-radio-checked-color: var(--m-primary-500);
+  --m-radio-checked-hover-color: var(--m-primary-600);
+  --m-radio-dot-size: calc(var(--m-radio-size) * 4 / 9);
+}
+
+:host {
+  display: inline-grid;
+  flex-shrink: 0;
+  width: var(--m-radio-size);
+  height: var(--m-radio-size);
+  vertical-align: middle;
+}
+
+// The dot is the background, seen through a ring drawn over it (the shadow). A second element for
+// the dot would be off center by a pixel on some screens
+input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 1px solid var(--m-radio-border-color);
+  border-radius: 50%;
+  background: var(--m-radio-background);
+  box-shadow: inset 0 0 0 calc(var(--m-radio-size) / 2) var(--m-radio-background);
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s ease-out;
+
+  &:hover:not(:disabled) {
+    border-color: var(--m-radio-checked-color);
+  }
+
+  &:checked {
+    border-color: var(--m-radio-checked-color);
+    background: var(--m-radio-checked-color);
+    // Without the 1px border
+    box-shadow: inset 0 0 0 calc((var(--m-radio-size) - var(--m-radio-dot-size)) / 2 - 1px)
+      var(--m-radio-background);
+
+    &:hover:not(:disabled) {
+      border-color: var(--m-radio-checked-hover-color);
+      background: var(--m-radio-checked-hover-color);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-radio-checked-color);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  input {
+    transition: none;
+  }
+}

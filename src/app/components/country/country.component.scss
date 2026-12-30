@@ -34,6 +34,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--m-country-gap);
+  // A long name is cut, not what is next to it
+  min-width: 0;
   max-width: 100%;
   font-size: var(--m-country-font-size);
   line-height: 1.4;

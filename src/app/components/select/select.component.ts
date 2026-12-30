@@ -1,7 +1,6 @@
 import {
   booleanAttribute,
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
   computed,
   contentChild,
@@ -9,14 +8,15 @@ import {
   forwardRef,
   inject,
   input,
-  Input,
   signal,
   TemplateRef,
   viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { LanguageService } from '../../services/language.service';
+import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
+import { searchable } from '../../shared/text/searchable';
 import { PopoverComponent } from '../popover/popover.component';
 
 // Options drawn at a time with [lazy]
@@ -27,12 +27,15 @@ let nextId = 0;
 // Dropdown select working with [(ngModel)] / forms. [multiple] turns it into a multi select
 // (array value, chips in the field, the list stays open).
 // Options: objects read through optionLabel / optionValue, or plain values (label = value).
-// Labels go through the translate pipe, so translation keys work as labels.
+// Labels go through LanguageService.t, so translation keys work as labels.
 // Custom rendering: <ng-template #item let-option> (list) and <ng-template #selectedItem let-option> (field).
 // The list opens in the top layer (m-popover), above dialogs too.
+// Keyboard: arrows / Home / End move in the list, Enter or Space picks, Escape closes, typing
+// letters on the field jumps to the first option that starts with them, and Backspace removes
+// the last chip (multiple) or the value ([showClear]).
 @Component({
     selector: 'm-select',
-    imports: [NgTemplateOutlet, TranslatePipe, PopoverComponent],
+    imports: [NgTemplateOutlet, UiTranslatePipe, PopoverComponent],
     templateUrl: './select.component.html',
     styleUrl: './select.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -44,35 +47,34 @@ let nextId = 0;
       },
     ],
     host: {
-      '[class.fluid]': 'fluid',
-      '[class.disabled]': 'disabled',
+      '[class.fluid]': 'fluid()',
+      '[class.disabled]': 'isDisabled()',
       '[class.open]': 'popover().open()',
     }
 })
 export class SelectComponent<T = any> implements ControlValueAccessor {
-  private cdr = inject(ChangeDetectorRef);
-  private translate = inject(TranslateService);
+  private language = inject(LanguageService);
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  @Input() set options(options: T[] | null | undefined) {
-    this.optionList.set(options ?? []);
-  }
-  @Input() optionLabel?: string;
-  @Input() optionValue?: string;
-  @Input() placeholder = '';
-  @Input() multiple = false;
+  readonly options = input<T[] | null | undefined>([]);
+  readonly optionLabel = input<string>();
+  readonly optionValue = input<string>();
+  readonly placeholder = input('');
+  readonly multiple = input(false, { transform: booleanAttribute });
   // Search field on top of the list
-  @Input() filter = false;
+  readonly filter = input(false, { transform: booleanAttribute });
   // × button emptying the value (single select)
-  @Input() showClear = false;
-  @Input() disabled = false;
-  @Input() ariaLabel = '';
+  readonly showClear = input(false, { transform: booleanAttribute });
+  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly ariaLabel = input('');
   // Id of the field, for a <label for>
-  @Input() inputId?: string;
+  readonly inputId = input<string>();
   // Stretches the field to the available width
-  @Input() fluid = false;
+  readonly fluid = input(false, { transform: booleanAttribute });
   // Long lists: draws the first options only, then the next ones while scrolling
   readonly lazy = input(false, { transform: booleanAttribute });
+  // Tick at the end of the selected option (single select)
+  readonly showTick = input(true, { transform: booleanAttribute });
 
   readonly itemTpl = contentChild<TemplateRef<{ $implicit: T }>>('item');
   readonly selectedItemTpl = contentChild<TemplateRef<{ $implicit: T }>>('selectedItem');
@@ -80,8 +82,13 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   private trigger = viewChild.required<ElementRef<HTMLButtonElement>>('trigger');
 
   readonly listId = `m-select-list-${nextId++}`;
-  private optionList = signal<T[]>([]);
+  private readonly optionList = computed(() => this.options() ?? []);
   private value = signal<unknown>(null);
+  private readonly formDisabled = signal(false);
+  readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
+  // Letters typed on the closed field, for the type-to-jump
+  private typed = '';
+  private typedAt = 0;
   readonly query = signal('');
   readonly active = signal(-1);
 
@@ -112,7 +119,7 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   readonly selectedOptions = computed(() => {
     const value = this.value();
     const options = this.optionList();
-    if (this.multiple) {
+    if (this.multiple()) {
       const values = Array.isArray(value) ? value : [];
       return options.filter((o) => values.includes(this.valueOf(o)));
     }
@@ -123,15 +130,17 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   readonly hasValue = computed(() => this.selectedOptions().length > 0);
 
   labelOf(option: T): string {
-    if (this.optionLabel && option && typeof option === 'object') {
-      return String((option as Record<string, unknown>)[this.optionLabel] ?? '');
+    const key = this.optionLabel();
+    if (key && option && typeof option === 'object') {
+      return String((option as Record<string, unknown>)[key] ?? '');
     }
     return String(option ?? '');
   }
 
   valueOf(option: T): unknown {
-    if (this.optionValue && option && typeof option === 'object') {
-      return (option as Record<string, unknown>)[this.optionValue];
+    const key = this.optionValue();
+    if (key && option && typeof option === 'object') {
+      return (option as Record<string, unknown>)[key];
     }
     return option;
   }
@@ -139,7 +148,7 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   isSelected(option: T): boolean {
     const value = this.value();
     const optionValue = this.valueOf(option);
-    return this.multiple
+    return this.multiple()
       ? Array.isArray(value) && value.includes(optionValue)
       : value === optionValue;
   }
@@ -151,17 +160,17 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   // Translated label, what the filter searches
   private text(option: T): string {
     const label = this.labelOf(option);
-    return label ? this.translate.instant(label) : '';
+    return label ? this.language.t(label) : '';
   }
 
   toggle() {
-    if (this.disabled) return;
+    if (this.isDisabled()) return;
     if (this.popover().open()) this.close();
     else this.openList();
   }
 
   openList() {
-    if (this.disabled || this.popover().open()) return;
+    if (this.isDisabled() || this.popover().open()) return;
     this.query.set('');
     const selected = this.optionList().findIndex((o) => this.isSelected(o));
     this.active.set(selected >= 0 ? selected : 0);
@@ -187,7 +196,7 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
 
   select(option: T) {
     const optionValue = this.valueOf(option);
-    if (this.multiple) {
+    if (this.multiple()) {
       const current = Array.isArray(this.value()) ? (this.value() as unknown[]) : [];
       this.emit(
         current.includes(optionValue)
@@ -203,14 +212,14 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   // × of a chip: removes it without opening the list
   remove(option: T, event: Event) {
     event.stopPropagation();
-    if (this.disabled) return;
+    if (this.isDisabled()) return;
     const current = Array.isArray(this.value()) ? (this.value() as unknown[]) : [];
     this.emit(current.filter((v) => v !== this.valueOf(option)));
   }
 
   clear(event: Event) {
     event.stopPropagation();
-    this.emit(this.multiple ? [] : null);
+    this.emit(this.multiple() ? [] : null);
     this.trigger().nativeElement.focus();
   }
 
@@ -269,6 +278,42 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
       case 'Tab':
         if (open) this.close();
         return;
+      // On the field: the last chip goes (multiple), or the value with [showClear]
+      case 'Backspace':
+      case 'Delete': {
+        if (inSearch || this.isDisabled() || !this.hasValue()) return;
+        if (this.multiple()) {
+          event.preventDefault();
+          const current = Array.isArray(this.value()) ? (this.value() as unknown[]) : [];
+          this.emit(current.slice(0, -1));
+        } else if (this.showClear()) {
+          event.preventDefault();
+          this.emit(null);
+        }
+        return;
+      }
+      default:
+        if (!inSearch && event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+          this.typeahead(event.key);
+        }
+    }
+  }
+
+  // "fr" typed quickly on the field: the first option starting with "fr", picked when the
+  // list is closed (as a native <select>), made active when it is open
+  private typeahead(key: string) {
+    const now = Date.now();
+    this.typed = (now - this.typedAt > 500 ? '' : this.typed) + key;
+    this.typedAt = now;
+    const typed = searchable(this.typed);
+    const options = this.visibleOptions();
+    const index = options.findIndex((option) => searchable(this.text(option)).startsWith(typed));
+    if (index === -1) return;
+    if (this.popover().open()) {
+      this.active.set(index);
+      this.scrollActiveIntoView();
+    } else if (!this.multiple()) {
+      this.emit(this.valueOf(options[index]));
     }
   }
 
@@ -288,8 +333,7 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   }
 
   writeValue(value: unknown) {
-    this.value.set(value ?? (this.multiple ? [] : null));
-    this.cdr.markForCheck();
+    this.value.set(value ?? (this.multiple() ? [] : null));
   }
 
   registerOnChange(fn: (value: unknown) => void) {
@@ -301,13 +345,7 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   }
 
   setDisabledState(disabled: boolean) {
-    this.disabled = disabled;
+    this.formDisabled.set(disabled);
     if (disabled && this.popover().open()) this.close();
-    this.cdr.markForCheck();
   }
-}
-
-// Without capitals and accents: "algerie" finds "Algérie"
-function searchable(text: string): string {
-  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }
