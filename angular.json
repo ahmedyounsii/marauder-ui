@@ -46,6 +46,12 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
             "styles": [
               "src/app/themes/marauder-icons/marauder-icons.css",
               "src/app/themes/montserrat/montserrat.css",
@@ -87,6 +93,16 @@
             }
           },
           "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "buildTarget": "marauder-ui:build:development",
+            "tsConfig": "tsconfig.spec.json",
+            "runner": "vitest",
+            "browsers": ["ChromiumHeadless"],
+            "browserViewport": "1200x800"
+          }
         },
         "storybook": {
           "builder": "@storybook/angular-vite:start-storybook",

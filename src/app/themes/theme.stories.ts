@@ -1,0 +1,79 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { SURFACE_COLORS } from './palettes';
+
+const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+const ROWS = ['primary', 'green', 'red', 'amber', 'orange', 'yellow', 'blue', 'indigo'];
+
+@Component({
+  selector: 'story-colors',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    @for (row of rows(); track row) {
+      <h2>{{ row }}</h2>
+      <div class="row" [style.grid-template-columns]="'repeat(' + shades().length + ', minmax(0, 1fr))'">
+        @for (shade of shades(); track shade) {
+          <div class="swatch">
+            <span [style.background]="'var(--m-' + row + '-' + shade + ')'"></span>
+            <small>{{ shade }}</small>
+          </div>
+        }
+      </div>
+    }
+  `,
+  styles: `
+    h2 {
+      margin: 16px 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+    .row {
+      display: grid;
+      gap: 4px;
+    }
+    .swatch span {
+      display: block;
+      height: 44px;
+      border: var(--m-global-border);
+    }
+    small {
+      font-size: 11px;
+    }
+  `,
+})
+class ColorsStory {
+  readonly rows = input<readonly string[]>(ROWS);
+  readonly shades = input(SHADES);
+}
+
+const meta: Meta = { title: 'Theme', parameters: { controls: { disable: true } }, tags: ['!autodocs'] };
+export default meta;
+
+/** Files in `public/logo`. The `-dark` ones go on dark backgrounds. */
+export const Logo: StoryObj = {
+  render: () => ({
+    template: `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px">
+        <div style="display:grid;gap:32px;justify-items:center;padding:40px 24px;background:#fafafa;border:var(--m-global-border)">
+          <img src="logo/marauder-ui.svg" alt="marauder ui" style="max-width:100%" />
+          <img src="logo/icon.svg" alt="" />
+        </div>
+        <div style="display:grid;gap:32px;justify-items:center;padding:40px 24px;background:#09090b;border:var(--m-global-border)">
+          <img src="logo/marauder-ui-dark.svg" alt="marauder ui" style="max-width:100%" />
+          <img src="logo/icon-dark.svg" alt="" />
+        </div>
+      </div>`,
+  }),
+};
+
+export const Colors: StoryObj = { render: () => ({ template: '<story-colors />', moduleMetadata: { imports: [ColorsStory] } }) };
+
+/** Every surface palette (`--m-<name>-*`). Shade 0 is the lightest in light mode and the darkest in dark mode. */
+export const Surface: StoryObj = {
+  render: () => ({
+    props: { rows: SURFACE_COLORS, shades: [0, ...SHADES] },
+    template: `<story-colors [rows]="rows" [shades]="shades" />`,
+    moduleMetadata: { imports: [ColorsStory] },
+  }),
+};

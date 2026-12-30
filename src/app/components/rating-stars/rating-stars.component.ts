@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { TranslatePipe } from '@ngx-translate/core';
+import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
 
 export type RatingStarsSize = 'xs' | 'sm' | 'md' | 'lg';
 
@@ -19,14 +19,14 @@ const STARS = [1, 2, 3, 4, 5];
 // pick 1 to 5 stars, bound with [(value)]
 @Component({
   selector: 'm-rating-stars',
-  imports: [DecimalPipe, TranslatePipe],
+  imports: [DecimalPipe, UiTranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (editable()) {
       <span
         class="stars stars-input"
         role="radiogroup"
-        [attr.aria-label]="label() || ('ratings.pick' | translate)"
+        [attr.aria-label]="label() || ('ratings.pick' | mTranslate)"
         (mouseleave)="hovered.set(0)"
       >
         @for (star of stars; track star) {
@@ -36,8 +36,8 @@ const STARS = [1, 2, 3, 4, 5];
             class="star"
             [class.on]="star <= shown()"
             [attr.aria-checked]="value() === star"
-            [attr.aria-label]="'ratings.starsCount' | translate: { count: star }"
-            [title]="'ratings.levels.' + star | translate"
+            [attr.aria-label]="'ratings.starsCount' | mTranslate: { count: star }"
+            [title]="'ratings.levels.' + star | mTranslate"
             [tabindex]="star === (value() || 1) ? 0 : -1"
             [disabled]="disabled()"
             (mouseenter)="hovered.set(star)"
@@ -53,7 +53,7 @@ const STARS = [1, 2, 3, 4, 5];
       <span
         class="stars"
         role="img"
-        [attr.aria-label]="'ratings.outOf' | translate: { value: (value() | number: '1.0-1') }"
+        [attr.aria-label]="'ratings.outOf' | mTranslate: { value: (value() | number: '1.0-1') }"
       >
         @for (star of stars; track star) {
           <span class="star">
@@ -72,31 +72,40 @@ const STARS = [1, 2, 3, 4, 5];
       }
     }
   `,
+  styleUrl: '../../shared/base.scss',
   styles: `
-    :host {
+    /* Defaults of the variables. :where() keeps them weak: any rule on m-rating-stars overrides them */
+    :where(:host) {
       --m-stars-size: 14px;
+      --m-stars-gap: 6px;
       --m-stars-color: var(--m-amber-400);
       --m-stars-empty-color: var(--m-surface-300);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      line-height: 1;
-      font-size: calc(var(--m-stars-size) * 0.85);
-      color: var(--m-surface-600);
-      vertical-align: middle;
+      --m-stars-font-size: calc(var(--m-stars-size) * 0.85);
+      --m-stars-text-color: var(--m-surface-600);
     }
 
-    :host(.size-xs) {
+    /* Sizes (sm: above) */
+    :where(:host(.size-xs)) {
       --m-stars-size: 11px;
-      gap: 4px;
+      --m-stars-gap: 4px;
     }
 
-    :host(.size-md) {
+    :where(:host(.size-md)) {
       --m-stars-size: 18px;
     }
 
-    :host(.size-lg) {
+    :where(:host(.size-lg)) {
       --m-stars-size: 28px;
+    }
+
+    :host {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--m-stars-gap);
+      line-height: 1;
+      font-size: var(--m-stars-font-size);
+      color: var(--m-stars-text-color);
+      vertical-align: middle;
     }
 
     .stars {
@@ -128,7 +137,7 @@ const STARS = [1, 2, 3, 4, 5];
 
     .stars-value {
       font-weight: 700;
-      color: var(--m-surface-600);
+      color: var(--m-stars-text-color);
     }
 
     // Picking: the empty star shows until it is reached, the full one replaces it

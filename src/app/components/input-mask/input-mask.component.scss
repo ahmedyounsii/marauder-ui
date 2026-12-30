@@ -1,0 +1,71 @@
+@use '../../shared/field/field' as *;
+
+// Defaults of the variables. :where() keeps them weak: any rule on m-input-mask overrides them
+:where(:host) {
+  --m-input-mask-padding: 0.5rem 0.75rem;
+  --m-input-mask-font-size: 14px;
+  --m-input-mask-radius: var(--m-input-radius);
+  --m-input-mask-background: var(--m-surface-0);
+  --m-input-mask-color: var(--m-surface-700);
+  --m-input-mask-border-color: var(--m-surface-200);
+  --m-input-mask-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  --m-input-mask-placeholder-color: var(--m-surface-500);
+  --m-input-mask-hover-border-color: var(--m-surface-400);
+  --m-input-mask-focus-border-color: var(--m-primary-500);
+  --m-input-mask-invalid-color: var(--m-red-400);
+  --m-input-mask-disabled-background: var(--m-surface-200);
+  --m-input-mask-disabled-color: var(--m-surface-500);
+  --m-input-mask-readonly-background: var(--m-surface-100);
+  --m-input-mask-height: var(--m-input-height, 38px);
+  --m-input-mask-icon-size: 1rem;
+  --m-input-mask-icon-color: var(--m-surface-400);
+  --m-input-mask-icon-offset: 0.75rem;
+  --m-input-mask-icon-padding: 2.5rem;
+}
+
+:host {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+:host(.fluid) {
+  display: flex;
+  width: 100%;
+}
+
+input {
+  @include field('input-mask');
+
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--m-input-mask-height);
+  // The digits keep their place while the slots fill up
+  font-variant-numeric: tabular-nums;
+
+  &.with-icon {
+    padding-left: var(--m-input-mask-icon-padding);
+  }
+}
+
+:host(.fluid) input {
+  width: 1%;
+}
+
+// Once left, so that it is not red during the whole typing
+:host(.ng-invalid.ng-dirty.ng-touched) input,
+:host(.invalid) input:enabled {
+  @include field-invalid('input-mask');
+}
+
+i {
+  position: absolute;
+  top: 50%;
+  left: var(--m-input-mask-icon-offset);
+  font-size: var(--m-input-mask-icon-size);
+  line-height: 1;
+  color: var(--m-input-mask-icon-color);
+  pointer-events: none;
+  transform: translateY(-50%);
+}

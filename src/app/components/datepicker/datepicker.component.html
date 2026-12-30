@@ -1,0 +1,177 @@
+<input
+  #field
+  type="text"
+  inputmode="numeric"
+  autocomplete="off"
+  dir="ltr"
+  [placeholder]="placeholder() || defaultPlaceholder()"
+  [disabled]="isDisabled()"
+  [attr.id]="inputId() || null"
+  [attr.name]="name() || null"
+  [attr.aria-label]="ariaLabel() || (inputId() ? null : ('datepicker.label' | mTranslate))"
+  [attr.aria-invalid]="invalid() || null"
+  (input)="onInput($event)"
+  (click)="openCalendar()"
+  (keydown)="onFieldKeydown($event)"
+  (blur)="onBlur()"
+/>
+@if (text() && !isDisabled()) {
+  <button
+    type="button"
+    class="icon"
+    [attr.aria-label]="'common.clear' | mTranslate"
+    (click)="clear()"
+  >
+    <i class="mi mi-close" aria-hidden="true"></i>
+  </button>
+}
+<button
+  type="button"
+  class="icon toggle"
+  [disabled]="isDisabled()"
+  [attr.aria-label]="'datepicker.open' | mTranslate"
+  [attr.aria-expanded]="popover().open()"
+  aria-haspopup="dialog"
+  (click)="toggleCalendar()"
+>
+  <i class="mi mi-calendar-1" aria-hidden="true"></i>
+</button>
+
+<m-popover [autoFocus]="false" [offset]="4" (closed)="onClosed()">
+  <div class="calendar" role="dialog" [attr.aria-label]="'datepicker.label' | mTranslate">
+    <div class="header">
+      <button
+        type="button"
+        class="arrow"
+        [disabled]="!canMove(-1)"
+        [attr.aria-label]="'datepicker.previous' | mTranslate"
+        (click)="move(-1)"
+      >
+        <i class="mi mi-chevron-left" aria-hidden="true"></i>
+      </button>
+      <span class="titles" aria-live="polite">
+        @if (view() === 'days') {
+          <button
+            type="button"
+            class="title"
+            [attr.aria-label]="monthName() + ', ' + ('datepicker.pickMonth' | mTranslate)"
+            (click)="setView('months')"
+          >
+            {{ monthName() }}
+          </button>
+        }
+        @if (view() !== 'years') {
+          <button
+            type="button"
+            class="title"
+            [attr.aria-label]="cursor().getFullYear() + ', ' + ('datepicker.pickYear' | mTranslate)"
+            (click)="setView('years')"
+          >
+            {{ cursor().getFullYear() }}
+          </button>
+        } @else {
+          <span class="title">{{ years()[1].value }} – {{ years()[10].value }}</span>
+        }
+      </span>
+      <button
+        type="button"
+        class="arrow"
+        [disabled]="!canMove(1)"
+        [attr.aria-label]="'datepicker.next' | mTranslate"
+        (click)="move(1)"
+      >
+        <i class="mi mi-chevron-right" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="body">
+      @switch (view()) {
+        @case ('days') {
+          <table
+            role="grid"
+            [attr.aria-multiselectable]="range() || null"
+            (keydown)="onGridKeydown($event)"
+            (mouseleave)="hovered.set(null)"
+          >
+            <thead>
+              <tr>
+                @for (day of weekDays(); track $index) {
+                  <th scope="col" [attr.abbr]="day.long">{{ day.short }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (week of weeks(); track $index) {
+                <tr>
+                  @for (day of week; track $index) {
+                    <td
+                      role="gridcell"
+                      [class.between]="day.between"
+                      [attr.aria-selected]="day.selected || day.between"
+                    >
+                      <button
+                        type="button"
+                        class="day"
+                        [class.outside]="day.outside"
+                        [class.selected]="day.selected"
+                        [class.today]="day.today"
+                        [attr.data-cursor]="day.focusable ? '' : null"
+                        [tabindex]="day.focusable ? 0 : -1"
+                        [attr.aria-disabled]="day.disabled || null"
+                        [attr.aria-label]="day.label"
+                        [attr.aria-current]="day.today ? 'date' : null"
+                        (mouseenter)="hovered.set(day.date)"
+                        (focus)="hovered.set(day.date)"
+                        (click)="!day.disabled && pick(day.date)"
+                      >
+                        {{ day.date.getDate() }}
+                      </button>
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+        @case ('months') {
+          <div class="choices">
+            @for (month of months(); track month.value) {
+              <button
+                type="button"
+                class="choice"
+                [class.selected]="month.current"
+                [disabled]="month.disabled"
+                [attr.data-cursor]="month.current ? '' : null"
+                (click)="pickMonth(month.value)"
+              >
+                {{ month.label }}
+              </button>
+            }
+          </div>
+        }
+        @case ('years') {
+          <div class="choices">
+            @for (year of years(); track year.value) {
+              <button
+                type="button"
+                class="choice"
+                [class.selected]="year.current"
+                [disabled]="year.disabled"
+                [attr.data-cursor]="year.current ? '' : null"
+                (click)="pickYear(year.value)"
+              >
+                {{ year.label }}
+              </button>
+            }
+          </div>
+        }
+      }
+    </div>
+
+    <div class="footer">
+      <m-button size="xs" variant="text" [disabled]="!canPickToday()" (click)="pick(today())">{{
+        'datepicker.today' | mTranslate
+      }}</m-button>
+    </div>
+  </div>
+</m-popover>

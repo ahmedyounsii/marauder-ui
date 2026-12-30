@@ -1,0 +1,154 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-panel overrides them
+:where(:host) {
+  --m-panel-border: var(--m-global-border);
+  --m-panel-radius: var(--m-card-radius);
+  --m-panel-background: var(--m-surface-0);
+
+  --m-panel-header-height: 48px;
+  --m-panel-header-padding: 12px 16px;
+  --m-panel-header-gap: 12px;
+  --m-panel-header-background: transparent;
+  --m-panel-header-hover-background: var(--m-surface-100);
+  --m-panel-header-open-background: var(--m-surface-100);
+  --m-panel-header-border-color: var(--m-surface-200);
+  --m-panel-focus-color: var(--m-primary-500);
+  --m-panel-label-font-size: 14px;
+  --m-panel-label-font-weight: 600;
+  --m-panel-label-color: var(--m-surface-700);
+  --m-panel-desc-font-size: 12.5px;
+  --m-panel-desc-color: var(--m-surface-600);
+  --m-panel-chevron-size: 14px;
+  --m-panel-chevron-color: var(--m-surface-500);
+
+  --m-panel-content-padding: 16px;
+  --m-panel-content-font-size: 14px;
+  --m-panel-content-color: var(--m-surface-600);
+}
+
+:host {
+  display: block;
+  border: var(--m-panel-border);
+  border-radius: var(--m-panel-radius);
+  background: var(--m-panel-background);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--m-panel-header-gap);
+  width: 100%;
+  min-height: var(--m-panel-header-height);
+  padding: var(--m-panel-header-padding);
+  border: none;
+  border-bottom: 1px solid var(--m-panel-header-border-color);
+  // The background stays inside the rounded corners of the panel
+  border-radius: var(--m-panel-radius) var(--m-panel-radius) 0 0;
+  background: var(--m-panel-header-background);
+  color: var(--m-panel-label-color);
+  font: inherit;
+  text-align: start;
+  transition:
+    background 0.15s,
+    border-color 0.2s;
+}
+
+:host(.collapsible:not(.collapsed)) .header {
+  background: var(--m-panel-header-open-background);
+}
+
+:host(.collapsed) .header {
+  border-bottom-color: transparent;
+  border-radius: var(--m-panel-radius);
+}
+
+.toggle {
+  cursor: pointer;
+
+  &:hover {
+    background: var(--m-panel-header-hover-background);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-panel-focus-color);
+    outline-offset: -2px;
+  }
+}
+
+// Same corners as the panel
+m-icon {
+  --m-icon-radius: var(--m-panel-radius);
+}
+
+.texts,
+.custom {
+  flex: 1;
+  min-width: 0;
+}
+
+.texts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.label {
+  font-size: var(--m-panel-label-font-size);
+  font-weight: var(--m-panel-label-font-weight);
+  line-height: 1.4;
+}
+
+.desc {
+  font-size: var(--m-panel-desc-font-size);
+  line-height: 1.4;
+  color: var(--m-panel-desc-color);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--m-panel-chevron-color);
+  transform: rotate(180deg);
+  transition: transform 0.2s;
+}
+
+i.chevron {
+  font-size: var(--m-panel-chevron-size);
+}
+
+:host(.collapsed) .chevron {
+  transform: none;
+}
+
+.content {
+  padding: var(--m-panel-content-padding);
+  font-size: var(--m-panel-content-font-size);
+  color: var(--m-panel-content-color);
+}
+
+// Slides from no height to the one of the content. Hidden once collapsed, so that the keyboard
+// and the screen readers skip it
+:host(.collapsible) {
+  .body {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 0.2s ease-out,
+      visibility 0.2s;
+  }
+
+  .clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+:host(.collapsed) .body {
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body,
+  .chevron {
+    transition: none !important;
+  }
+}

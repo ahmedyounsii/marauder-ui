@@ -1,34 +1,47 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-empty overrides them
+:where(:host) {
+  --m-empty-padding: 2rem;
+  --m-empty-gap: 8px;
+  --m-empty-color: var(--m-surface-500);
+  --m-empty-text-gap: 0px;
+  --m-empty-title-font-size: 0.9em;
+  --m-empty-title-font-weight: 600;
+  --m-empty-title-color: var(--m-surface-700);
+  --m-empty-description-font-size: 0.8em;
+  --m-empty-description-max-width: 400px;
+}
+
 :host {
   grid-column: 1 / -1;
   display: flex !important;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 2rem;
+  gap: var(--m-empty-gap);
+  padding: var(--m-empty-padding);
   text-align: center;
-  color: var(--m-surface-500);
+  color: var(--m-empty-color);
 }
 
-.empty-icon {
-  --m-icon-border-color: color-mix(
-    in srgb,
-    var(--m-primary-500) 25%,
-    transparent
-  );
-  margin-bottom: 4px;
+.empty-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--m-empty-text-gap);
 }
 
 .empty-title {
   margin: 0;
-  font-weight: 600;
-  color: var(--m-surface-700);
+  font-size: var(--m-empty-title-font-size);
+  font-weight: var(--m-empty-title-font-weight);
+  color: var(--m-empty-title-color);
 }
 
 .empty-description {
   margin: 0;
-  max-width: 400px;
+  max-width: var(--m-empty-description-max-width);
+  font-size: var(--m-empty-description-font-size);
 }
 
-button {
+m-button {
   margin-top: 4px;
 }

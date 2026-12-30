@@ -1,0 +1,68 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-country overrides them
+:where(:host) {
+  --m-country-gap: 8px;
+  --m-country-font-size: 14px;
+  --m-country-font-weight: 500;
+  --m-country-color: currentColor;
+  /* The width follows: the flags are 4x3 */
+  --m-country-flag-height: 18px;
+  --m-country-flag-radius: 0px;
+  --m-country-flag-border-color: color-mix(in srgb, var(--m-surface-950) 12%, transparent);
+  --m-country-flag-missing-background: var(--m-surface-200);
+}
+
+// Sizes (md: above)
+:where(:host(.size-xs)) {
+  --m-country-gap: 6px;
+  --m-country-font-size: 12px;
+  --m-country-flag-height: 12px;
+}
+
+:where(:host(.size-sm)) {
+  --m-country-gap: 6px;
+  --m-country-font-size: 13px;
+  --m-country-flag-height: 15px;
+}
+
+:where(:host(.size-lg)) {
+  --m-country-gap: 10px;
+  --m-country-font-size: 16px;
+  --m-country-flag-height: 24px;
+}
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--m-country-gap);
+  // A long name is cut, not what is next to it
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--m-country-font-size);
+  line-height: 1.4;
+  color: var(--m-country-color);
+  vertical-align: middle;
+}
+
+.flag {
+  flex-shrink: 0;
+  width: auto;
+  height: var(--m-country-flag-height);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  // Keeps the white flags visible on a white page
+  outline: 1px solid var(--m-country-flag-border-color);
+  outline-offset: -1px;
+  border-radius: var(--m-country-flag-radius);
+}
+
+span.flag {
+  background: var(--m-country-flag-missing-background);
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--m-country-font-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

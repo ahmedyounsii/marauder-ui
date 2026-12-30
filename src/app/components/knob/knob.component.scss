@@ -1,3 +1,13 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-knob overrides them
+:where(:host) {
+  --m-knob-color: var(--m-primary-500);
+  --m-knob-track-bg: var(--m-surface-200);
+  --m-knob-text-color: var(--m-surface-700);
+  --m-knob-focus-color: var(--m-primary-500);
+  --m-knob-font-size: 20px;
+  --m-knob-font-weight: 700;
+}
+
 :host {
   display: inline-block;
   line-height: 0;
@@ -19,7 +29,7 @@
 }
 
 :host(:focus-visible) {
-  outline: 2px solid var(--m-primary-500);
+  outline: 2px solid var(--m-knob-focus-color);
   outline-offset: 2px;
 }
 
@@ -28,16 +38,16 @@ path {
 }
 
 .track {
-  stroke: var(--m-knob-track-bg, var(--m-surface-200));
+  stroke: var(--m-knob-track-bg);
 }
 
 .range {
-  stroke: var(--m-knob-color, var(--m-primary-500));
+  stroke: var(--m-knob-color);
 }
 
 text {
-  fill: var(--m-knob-text-color, var(--m-surface-700));
-  font-size: 20px;
-  font-weight: 700;
+  fill: var(--m-knob-text-color);
+  font-size: var(--m-knob-font-size);
+  font-weight: var(--m-knob-font-weight);
   font-variant-numeric: tabular-nums;
 }

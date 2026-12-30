@@ -1,0 +1,114 @@
+/* Flex and grid classes. The space between the items is gap-<step> (themes/spacing.scss).
+   Start / end follow right-to-left pages. */
+
+// !important: a utility class wins over the component's own styles.
+// Not on [hidden] elements, which must stay hidden.
+@each $display in flex, inline-flex, grid, inline-grid {
+  .#{$display}:not([hidden]) {
+    display: $display !important;
+  }
+}
+
+/* Flex container */
+$directions: (
+  'row': row,
+  'row-reverse': row-reverse,
+  'col': column,
+  'col-reverse': column-reverse,
+);
+@each $name, $value in $directions {
+  .flex-#{$name} {
+    flex-direction: $value !important;
+  }
+}
+@each $wrap in wrap, wrap-reverse, nowrap {
+  .flex-#{$wrap} {
+    flex-wrap: $wrap !important;
+  }
+}
+
+/* Flex items */
+$flex: (
+  '1': 1 1 0%,
+  'auto': 1 1 auto,
+  'none': none,
+);
+@each $name, $value in $flex {
+  .flex-#{$name} {
+    flex: $value !important;
+  }
+}
+@each $value in 0, 1 {
+  .grow-#{$value} {
+    flex-grow: $value !important;
+  }
+  .shrink-#{$value} {
+    flex-shrink: $value !important;
+  }
+}
+
+/* Alignment, for flex and grid: justify-* on the main axis, items-* on the cross axis,
+   content-* for the wrapped lines, self-* for one item */
+$align: (
+  'start': flex-start,
+  'center': center,
+  'end': flex-end,
+  'stretch': stretch,
+);
+$distribute: (
+  'between': space-between,
+  'around': space-around,
+  'evenly': space-evenly,
+);
+@each $name, $value in $align {
+  .items-#{$name} {
+    align-items: $value !important;
+  }
+  .self-#{$name} {
+    align-self: $value !important;
+  }
+}
+.items-baseline {
+  align-items: baseline !important;
+}
+.self-baseline {
+  align-self: baseline !important;
+}
+.self-auto {
+  align-self: auto !important;
+}
+@each $map in $align, $distribute {
+  @each $name, $value in $map {
+    .justify-#{$name} {
+      justify-content: $value !important;
+    }
+    .content-#{$name} {
+      align-content: $value !important;
+    }
+  }
+}
+
+/* Grid: equal columns / rows, and the number of them an item takes.
+   minmax(0, 1fr): a long content does not widen its column */
+@for $count from 1 through 12 {
+  .grid-cols-#{$count} {
+    grid-template-columns: repeat($count, minmax(0, 1fr)) !important;
+  }
+  .col-span-#{$count} {
+    grid-column: span $count / span $count !important;
+  }
+}
+@for $count from 1 through 6 {
+  .grid-rows-#{$count} {
+    grid-template-rows: repeat($count, minmax(0, 1fr)) !important;
+  }
+  .row-span-#{$count} {
+    grid-row: span $count / span $count !important;
+  }
+}
+.col-span-full {
+  grid-column: 1 / -1 !important;
+}
+.row-span-full {
+  grid-row: 1 / -1 !important;
+}

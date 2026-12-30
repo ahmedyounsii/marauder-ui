@@ -1,18 +1,4 @@
+// Styled by the m-input inside: its variables are set with "m-search-input m-input { --m-input-... }"
 :host {
   display: flex;
-  position: relative;
-}
-
-i {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--m-surface-400);
-}
-
-// !important needed to beat the global `input` rules in themes/inputs.scss
-input {
-  flex: 1;
-  padding-left: 38px !important;
 }

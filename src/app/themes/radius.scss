@@ -1,0 +1,62 @@
+/* Border radius tokens (--m-radius-*) and their classes: radius-<name> for the 4 corners,
+   radius-t / b / s / e-<name> for the 2 corners of the top, bottom, start or end side
+   (start / end follow right-to-left pages), radius-tl / tr / bl / br-<name> for one corner:
+   top left, top right, bottom left, bottom right (the same corner in right-to-left pages).
+   card, button and input are the radius of these components (themes/global.scss). */
+$radii: (
+  '0': 0,
+  'xs': var(--m-radius-xs),
+  'sm': var(--m-radius-sm),
+  'md': var(--m-radius-md),
+  'lg': var(--m-radius-lg),
+  'xl': var(--m-radius-xl),
+  'xxl': var(--m-radius-xxl),
+  'full': var(--m-radius-full),
+  'card': var(--m-card-radius),
+  'button': var(--m-button-radius),
+  'input': var(--m-input-radius),
+);
+
+$sides: (
+  't': (start-start, start-end),
+  'b': (end-start, end-end),
+  's': (start-start, end-start),
+  'e': (start-end, end-end),
+);
+
+$corners: (
+  'tl': top-left,
+  'tr': top-right,
+  'bl': bottom-left,
+  'br': bottom-right,
+);
+
+// !important: a utility class wins over the component's own styles
+@each $name, $value in $radii {
+  .radius-#{$name} {
+    border-radius: $value !important;
+  }
+}
+.radius-circle {
+  border-radius: 50% !important;
+}
+
+// After the 4 corners, so that they win over them (radius-md radius-b-0)
+@each $side, $corners in $sides {
+  @each $name, $value in $radii {
+    .radius-#{$side}-#{$name} {
+      @each $corner in $corners {
+        border-#{$corner}-radius: $value !important;
+      }
+    }
+  }
+}
+
+// After the sides, so that one corner wins over them (radius-t-md radius-tl-0)
+@each $name, $corner in $corners {
+  @each $size, $value in $radii {
+    .radius-#{$name}-#{$size} {
+      border-#{$corner}-radius: $value !important;
+    }
+  }
+}

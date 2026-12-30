@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo/marauder-ui-dark.svg">
+  <img src="public/logo/marauder-ui.svg" alt="marauder ui" height="64">
+</picture>
+
 # @marauder/ui
 
 Angular 22 UI components, with their Storybook 11 catalogue.
@@ -13,34 +18,87 @@ npm start                # small demo page, http://localhost:4200
 npm run build-storybook  # static site in storybook-static/
 ```
 
+## Test
+
+```bash
+npx playwright install chromium  # once
+npm test                         # components in a real browser (*.spec.ts)
+npm run build-storybook
+npm run test:a11y                # every story with axe, in light and dark mode
+```
+
+`npm run test:a11y` fails on new problems only. The known ones are in `scripts/a11y-known.json`: take a line out once it is fixed. GitHub Actions runs all of it on each push.
+
+## Styles
+
+`src/styles/` has the files of the package: `core.scss` (needed), `reset.scss` and `utilities.scss` (optional). The components must look right without the reset, so each one starts with `shared/base.scss` in its `styleUrls`: add it to the new ones.
+
 The Storybook toolbar switches light / dark mode, the primary and surface palettes, and French / English.
 
 ## What's inside
 
-| Section     | Components                                                                                                                           |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Foundations | Colors, icons (searchable), typography                                                                                               |
-| Actions     | Button                                                                                                                               |
-| Forms       | Input / textarea, InputNumber, Password, SearchInput, Select, Checkbox, ToggleSwitch, SelectButton, Slider, Knob, RatingStars |
-| Overlays    | Dialog, ConfirmDialog, Drawer, BottomDrawer, Popover, Toast, LoaderMask                                                              |
-| Feedback    | Message, Empty, Skeleton                                                                                                             |
-| Display     | Table, Tag, Icon                                                                                                                     |
+| Section     | Components |
+| ----------- | ---------- |
+| Icons       | All icons, searchable |
+| Theme       | Logo, colors, ThemePanel |
+| Actions     | Button |
+| Forms       | Input / textarea, InputNumber, InputMask, Password, SearchInput, Autocomplete, Select (and MultiSelect with `multiple`), CountrySelect, CurrencySelect, PhoneInput, Datepicker (and date ranges with `range`), TimePicker, FileUpload, Checkbox, Radio, ToggleSwitch, SelectButton, Slider, Knob, RatingStars, DynamicForm (all of them, from a list of fields) |
+| Overlays    | Dialog, ConfirmDialog, Drawer, BottomDrawer, Popover, Menu (submenus and right click), Tooltip, Toast, LoaderMask |
+| Feedback    | Message, Empty, Skeleton, ProgressBar |
+| Navigation  | Breadcrumb, Stepper |
+| Display     | Table, Paginator, NavTabs, Accordion, Panel, Card, Carousel, Tree, Splitter, Tag, Badge, Avatar, Icon, Country, Currency |
 
 Files keep the same paths as in the original app (`src/app/components`, `src/app/shared/ui`, `src/app/themes`), so a component can be compared or copied between the two projects. Each story sits next to its component (`*.stories.ts`).
 
 ## Icons
 
-The icon font uses the `mi` prefix: `<i class="mi mi-cart-1" aria-hidden="true"></i>`. Add `mi-spin` to rotate one. All of them are in the Foundations / Icons story.
+The icon font uses the `mi` prefix: `<i class="mi mi-cart-1" aria-hidden="true"></i>`. Add `mi-spin` to rotate one. All of them are in the Icons story.
+
+## Flags and currencies
+
+`<m-country code="tn" />` shows the flag and the name of a country. The flags are in `public/flags` ([flag-icons](https://github.com/lipis/flag-icons), MIT): copy this folder to the `public` folder of an app that uses the component.
+
+`<m-currency code="TND" />` does the same for the currencies, with the icons of `public/currencies`.
+
+## Customize a component
+
+Each component lists its variables (paddings, font sizes, colors, radius...) at the top of its styles, in `:where(:host)`. Any rule on its tag overrides them, for example in the global styles:
+
+```scss
+// Everywhere
+m-panel {
+  --m-panel-header-padding: 20px;
+  --m-panel-label-font-size: 16px;
+}
+
+// One size or severity
+m-button.sm {
+  --m-btn-padding: 0.25rem 1rem;
+}
+```
+
+For a single one: `<m-panel style="--m-panel-content-padding: 0">`. Set them on the component itself, not on a parent or `:root`: the component's own value would win.
 
 ## Use in an app
 
-Add `provideUi()` (translations of the built-in texts) to the providers of `app.config.ts`, and the global styles listed in `angular.json`. `src/app/app.ts` shows the wiring, including the components mounted once and driven by a service: `<m-confirm-dialog />`, `<m-toast />` and `<m-loader-mask />`.
+`npm install @marauder/ui`, then follow [lib/README.md](lib/README.md), the page shown on npm.
+
+## Publish on npm
+
+1. Raise the version: `cd lib`, `npm version patch` (or `minor`, `major`), `cd ..`.
+2. `npm run build:lib` makes the package in `dist/ui`. It also lists every component in `src/public-api.ts`, new ones included.
+3. `npm publish ./dist/ui`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 ## Differences from the original
 
 - Toast: no longer tied to the router, chat and notifications. It emits `(viewLink)` when "View" is clicked.
 - Icons: `sp-icon sp-*` is now `mi mi-*`.
-- Prefixes: tags are `<m-*>`, classes `m-*` (`m-btn`, `m-input`, `m-dark`...) and CSS variables `--m-*`.
+- Buttons and text fields: the `<m-button>`, `<m-input>` and `<m-textarea>` components instead of native elements with classes.
+- Prefixes: tags are `<m-*>`, the dark mode class `m-dark`, and CSS variables `--m-*`.
 - LoaderMask: a spinner instead of the logo.
 - Checkbox: the tick stays visible when a checked box is disabled.
-- Translations: only the keys the components use, with `@ngx-translate/core` 18.
+- Translations: only the keys the components use, with a built-in translator (`LanguageService`, `mTranslate` pipe) instead of `@ngx-translate/core`. An app plugs its own library in with `provideUi({ translator })`.

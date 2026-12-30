@@ -1,25 +1,24 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
+import { ButtonComponent } from '../button/button.component';
 import { HeaderThemeComponent } from '../header-theme/header-theme.component';
 import { PopoverComponent } from './popover.component';
 
-type PopoverArgs = Pick<PopoverComponent, 'offset' | 'matchWidth' | 'autoFocus'>;
+type PopoverArgs = { offset: number; matchWidth: boolean; autoFocus: boolean };
 
 const meta: Meta<PopoverArgs> = {
   title: 'Overlays/Popover',
   component: PopoverComponent,
-  decorators: [moduleMetadata({ imports: [PopoverComponent, HeaderThemeComponent] })],
+  decorators: [moduleMetadata({ imports: [ButtonComponent, PopoverComponent, HeaderThemeComponent] })],
   parameters: { docs: { story: { inline: false, height: '260px' } } },
   args: { offset: 10, matchWidth: false, autoFocus: true },
   render: (args) => ({
     props: args,
     template: `
-      <button type="button" class="m-btn m-btn-secondary m-btn-outlined" (click)="menu.toggle($event)">
-        <span>Mon compte</span><i class="mi mi-chevron-down" aria-hidden="true"></i>
-      </button>
+      <m-button severity="secondary" variant="outlined" icon="mi mi-chevron-down" iconPos="right" (click)="menu.toggle($event)">Mon compte</m-button>
       <m-popover #menu [offset]="offset" [matchWidth]="matchWidth" [autoFocus]="autoFocus">
         <div style="display:grid;gap:4px;justify-items:start">
-          <button type="button" class="m-btn m-btn-secondary m-btn-text m-btn-sm" (click)="menu.hide()"><i class="mi mi-user-1" aria-hidden="true"></i><span>Mon profil</span></button>
-          <button type="button" class="m-btn m-btn-secondary m-btn-text m-btn-sm" (click)="menu.hide()"><i class="mi mi-bag-1" aria-hidden="true"></i><span>Mes commandes</span></button>
+          <m-button severity="secondary" variant="text" size="sm" icon="mi mi-user-1" (click)="menu.hide()">Mon profil</m-button>
+          <m-button severity="secondary" variant="text" size="sm" icon="mi mi-bag-1" (click)="menu.hide()">Mes commandes</m-button>
         </div>
       </m-popover>`,
   }),

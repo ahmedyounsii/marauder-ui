@@ -1,30 +1,29 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 // Loading placeholder with a shimmer: the host itself is the box.
 // Sized by width / height (or size for both), round with shape="circle".
-// Colors can be overridden by the parent: --m-skeleton-bg, --m-skeleton-shine, --m-skeleton-radius
 @Component({
     selector: 'm-skeleton',
     template: '',
-    styleUrl: './skeleton.component.scss',
+    styleUrls: ['../../shared/base.scss', './skeleton.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-      '[class.circle]': "shape === 'circle'",
-      '[style.width]': 'size || width',
-      '[style.height]': 'size || height',
-      '[style.border-radius]': 'borderRadius',
-      '[attr.role]': "ariaLabel ? 'status' : null",
-      '[attr.aria-label]': 'ariaLabel || null',
-      '[attr.aria-hidden]': 'ariaLabel ? null : true',
+      '[class.circle]': "shape() === 'circle'",
+      '[style.width]': 'size() || width()',
+      '[style.height]': 'size() || height()',
+      '[style.border-radius]': 'borderRadius()',
+      '[attr.role]': "ariaLabel() ? 'status' : null",
+      '[attr.aria-label]': 'ariaLabel() || null',
+      '[attr.aria-hidden]': 'ariaLabel() ? null : true',
     }
 })
 export class SkeletonComponent {
-  @Input() width = '100%';
-  @Input() height = '1rem';
+  readonly width = input('100%');
+  readonly height = input('1rem');
   // Width and height at once (squares, circles)
-  @Input() size?: string;
-  @Input() shape: 'rectangle' | 'circle' = 'rectangle';
-  @Input() borderRadius?: string;
+  readonly size = input<string>();
+  readonly shape = input<'rectangle' | 'circle'>('rectangle');
+  readonly borderRadius = input<string>();
   // Announced to screen readers; without it the placeholder is hidden from them
-  @Input() ariaLabel = '';
+  readonly ariaLabel = input('');
 }

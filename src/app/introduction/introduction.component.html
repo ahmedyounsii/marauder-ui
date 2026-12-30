@@ -1,0 +1,206 @@
+<header class="hero wrap">
+  <div class="pitch">
+    <h1>Angular components that take on your colors</h1>
+    <p class="lead">
+      {{ count }} building blocks for forms, overlays, tables and navigation. They support light and
+      dark mode, French and English, and full keyboard use.
+    </p>
+    <story-code file="Terminal" code="npm install @marauder/ui" />
+    <nav class="actions" aria-label="On this page">
+      <m-button icon="mi mi-arrow-down" (click)="scrollTo(setup)">Set it up</m-button>
+      <m-button severity="secondary" variant="outlined" (click)="scrollTo(all)">
+        Browse components
+      </m-button>
+    </nav>
+  </div>
+
+  <div class="stage">
+    <section class="order" aria-labelledby="order-title">
+      <div class="order-head">
+        <h2 id="order-title">Vintage T-shirt</h2>
+        <m-tag [variant]="saved() ? 'success' : 'warning'" size="sm">
+          {{ saved() ? 'Confirmed' : 'Draft' }}
+        </m-tag>
+      </div>
+      <div class="field-row">
+        <span>Size</span>
+        <m-selectbutton
+          fluid
+          ariaLabel="Size"
+          [options]="sizes"
+          [value]="size()"
+          (valueChange)="size.set($event ?? 'M'); saved.set(false)"
+        />
+      </div>
+      <div class="field-row">
+        <span
+          >Quantity <strong>{{ quantity() }}</strong></span
+        >
+        <m-slider
+          ariaLabel="Quantity"
+          [min]="1"
+          [max]="20"
+          [value]="quantity()"
+          (valueChange)="quantity.set($event); saved.set(false)"
+        />
+      </div>
+      <div class="field-row">
+        <span>Delivery date</span>
+        <m-datepicker
+          fluid
+          ariaLabel="Delivery date"
+          [value]="date()"
+          (valueChange)="date.set($event); saved.set(false)"
+        />
+      </div>
+      <label class="gift">
+        <span>Gift wrap, 5 TND</span>
+        <m-toggleswitch [checked]="gift()" (checkedChange)="gift.set($event); saved.set(false)" />
+      </label>
+      <div class="order-foot">
+        <strong class="total">{{ total() }} TND</strong>
+        <m-button icon="mi mi-tick" [disabled]="saved()" (click)="saved.set(true)">
+          Confirm order
+        </m-button>
+      </div>
+    </section>
+  </div>
+</header>
+
+<main>
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>Pick a theme, watch the page change</h2>
+        <p>
+          Every color here comes from two palettes. The code follows your choice, and
+          <code>ThemeService</code> remembers it in the browser.
+        </p>
+        <story-code file="Any component or service" [code]="themeCode()" />
+        <p class="more">
+          See every shade in
+          <a [href]="href('theme--colors')" target="_top" (click)="open($event, 'theme--colors')"
+            >Colors</a
+          >
+          and
+          <a [href]="href('theme--surface')" target="_top" (click)="open($event, 'theme--surface')"
+            >Surface</a
+          >.
+        </p>
+      </div>
+      <m-theme-panel />
+    </div>
+  </section>
+
+  <section class="wrap" #setup tabindex="-1">
+    <h2>Set it up in three steps</h2>
+    <p>You need Angular 22.3 or later, and RxJS 7.8 or later.</p>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Install the package</h3>
+          <p>No translation library or other UI dependency comes with it.</p>
+        </div>
+        <story-code file="Terminal" code="npm install @marauder/ui" />
+      </li>
+      <li>
+        <div>
+          <h3>Add the styles</h3>
+          <p>
+            <code>styles.css</code> holds the colors, the icons, the Montserrat font and a CSS reset
+            for the whole page. The second <code>assets</code> entry is for flags and currency
+            icons.
+          </p>
+        </div>
+        <story-code file="angular.json" [code]="angularJson" />
+      </li>
+      <li>
+        <div>
+          <h3>Choose the language</h3>
+          <p>
+            It sets the texts built into the components, such as “Close” or “Search”. You can add
+            your own language or plug in your translation library.
+          </p>
+        </div>
+        <story-code file="app.config.ts" [code]="appConfig" />
+      </li>
+    </ol>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Use your first component</h2>
+      <p>Components are standalone. Import the ones you need, then place their tags.</p>
+      <div class="split example">
+        <story-code file="review.component.ts" [code]="useCode" />
+        <div class="box result">
+          <m-rating-stars editable size="lg" label="Your rating" [(value)]="rating" />
+          <m-button icon="mi mi-star" [disabled]="!rating()">Send review</m-button>
+          <p>{{ rating() ? 'The button is ready.' : 'Pick a rating to enable the button.' }}</p>
+        </div>
+      </div>
+      <p class="more">
+        <code>ConfirmService</code>, <code>ToastService</code> and <code>LoaderService</code> also
+        need their tag once in your root component: <code>&lt;m-confirm-dialog /&gt;</code>,
+        <code>&lt;m-toast /&gt;</code> and <code>&lt;m-loader-mask /&gt;</code>.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Adjust any detail in CSS</h2>
+    <p>Each component exposes variables for its spacing, text and corners. Set them on its tag.</p>
+    <div class="split example">
+      <story-code file="styles.scss" [code]="cssCode()" />
+      <div class="box result">
+        <m-button
+          icon="mi mi-cart-1"
+          [style.--m-btn-radius]="radius() + 'px'"
+          [style.--m-btn-padding]="'8px ' + padding() + 'px'"
+          >Add to cart</m-button
+        >
+        <div class="field-row">
+          <span
+            >Corners <strong>{{ radius() }}px</strong></span
+          >
+          <m-slider ariaLabel="Corners" [max]="24" [(value)]="radius" />
+        </div>
+        <div class="field-row">
+          <span
+            >Side padding <strong>{{ padding() }}px</strong></span
+          >
+          <m-slider ariaLabel="Side padding" [min]="8" [max]="48" [(value)]="padding" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" #all tabindex="-1">
+    <div class="wrap">
+      <h2>All {{ count }} components</h2>
+      <p>Open one to try its options and copy its code.</p>
+      @for (group of groups; track group.name) {
+        <div class="group">
+          <h3>{{ group.name }}</h3>
+          <ul>
+            @for (item of group.items; track item.id) {
+              <li>
+                <a [href]="href(item.id)" target="_top" (click)="open($event, item.id)">
+                  {{ item.name }}
+                  <i class="mi mi-arrow-right" aria-hidden="true"></i>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+      <p class="more">
+        Looking for an icon?
+        <a [href]="href('icons--icons')" target="_top" (click)="open($event, 'icons--icons')"
+          >Search the icon font</a
+        >
+        and click one to copy its class.
+      </p>
+    </div>
+  </section>
+</main>

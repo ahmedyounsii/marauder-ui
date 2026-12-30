@@ -3,6 +3,7 @@
    1. Palettes: --m-<color>-50 ... --m-<color>-950 (red, green, amber... for statuses, and every
       palette the primary / surface pickers offer), reversed in dark mode (html.m-dark) so a shade
       keeps the same contrast role: --m-red-100 is a pale tint in light mode and a deep one in dark.
+      Surface palettes (slate to blush) also have a -0 shade, one step past 50 (near white / near black).
    2. Selected palettes: <html data-primary="blue" data-surface="slate"> (set by ThemeService and the
       inline script of index.html) picks which palette feeds the semantic tokens.
       No attribute = the defaults: emerald primary, zinc surface.
@@ -221,6 +222,8 @@
   --m-rose-900: #881337;
   --m-rose-950: #4c0519;
 
+  --m-slate-0: #fcfcfe;
+
   --m-slate-50: #f8fafc;
   --m-slate-100: #f1f5f9;
   --m-slate-200: #e2e8f0;
@@ -232,6 +235,8 @@
   --m-slate-800: #1e293b;
   --m-slate-900: #0f172a;
   --m-slate-950: #020617;
+
+  --m-gray-0: #fcfcfd;
 
   --m-gray-50: #f9fafb;
   --m-gray-100: #f3f4f6;
@@ -245,6 +250,8 @@
   --m-gray-900: #111827;
   --m-gray-950: #030712;
 
+  --m-zinc-0: #fcfcfc;
+
   --m-zinc-50: #fafafa;
   --m-zinc-100: #f4f4f5;
   --m-zinc-200: #e4e4e7;
@@ -256,6 +263,8 @@
   --m-zinc-800: #27272a;
   --m-zinc-900: #18181b;
   --m-zinc-950: #09090b;
+
+  --m-neutral-0: #fcfcfc;
 
   --m-neutral-50: #fafafa;
   --m-neutral-100: #f5f5f5;
@@ -269,6 +278,8 @@
   --m-neutral-900: #171717;
   --m-neutral-950: #0a0a0a;
 
+  --m-stone-0: #fcfcfc;
+
   --m-stone-50: #fafaf9;
   --m-stone-100: #f5f5f4;
   --m-stone-200: #e7e5e4;
@@ -280,6 +291,8 @@
   --m-stone-800: #292524;
   --m-stone-900: #1c1917;
   --m-stone-950: #0c0a09;
+
+  --m-soho-0: #f6f6f6;
 
   --m-soho-50: #ececec;
   --m-soho-100: #dedfdf;
@@ -293,6 +306,8 @@
   --m-soho-900: #2c2c34;
   --m-soho-950: #16161d;
 
+  --m-viva-0: #f9f9f9;
+
   --m-viva-50: #f3f3f3;
   --m-viva-100: #e7e7e8;
   --m-viva-200: #cfd0d0;
@@ -304,6 +319,8 @@
   --m-viva-800: #3e4244;
   --m-viva-900: #262b2c;
   --m-viva-950: #0e1315;
+
+  --m-ocean-0: #fdfefe;
 
   --m-ocean-50: #fbfcfc;
   --m-ocean-100: #f7f9f8;
@@ -317,6 +334,8 @@
   --m-ocean-900: #183240;
   --m-ocean-950: #0c1920;
 
+  --m-sand-0: #fcfaf7;
+
   --m-sand-50: #faf6ef;
   --m-sand-100: #f3ecdf;
   --m-sand-200: #e6d8c0;
@@ -328,6 +347,8 @@
   --m-sand-800: #4a3c2c;
   --m-sand-900: #30271e;
   --m-sand-950: #1a1510;
+
+  --m-navy-0: #f8fafc;
 
   --m-navy-50: #f0f4fa;
   --m-navy-100: #e1e9f5;
@@ -341,6 +362,8 @@
   --m-navy-900: #1a2540;
   --m-navy-950: #0d1526;
 
+  --m-forest-0: #f8fbf8;
+
   --m-forest-50: #f1f7f2;
   --m-forest-100: #e2eee4;
   --m-forest-200: #c6dcca;
@@ -353,6 +376,8 @@
   --m-forest-900: #1c2b21;
   --m-forest-950: #0e1711;
 
+  --m-plum-0: #fbf8fc;
+
   --m-plum-50: #f7f2f9;
   --m-plum-100: #eee4f3;
   --m-plum-200: #dcc8e6;
@@ -364,6 +389,8 @@
   --m-plum-800: #3f2c4a;
   --m-plum-900: #2a1d32;
   --m-plum-950: #170f1c;
+
+  --m-blush-0: #fdf8f9;
 
   --m-blush-50: #fbf2f3;
   --m-blush-100: #f6e4e6;
@@ -567,6 +594,8 @@
   --m-rose-900: #ffe4e6;
   --m-rose-950: #fff1f2;
 
+  --m-slate-0: #01030c;
+
   --m-slate-50: #020617;
   --m-slate-100: #0f172a;
   --m-slate-200: #1e293b;
@@ -577,6 +606,8 @@
   --m-slate-800: #e2e8f0;
   --m-slate-900: #f1f5f9;
   --m-slate-950: #f8fafc;
+
+  --m-gray-0: #020409;
 
   --m-gray-50: #030712;
   --m-gray-100: #111827;
@@ -589,6 +620,8 @@
   --m-gray-900: #f3f4f6;
   --m-gray-950: #f9fafb;
 
+  --m-zinc-0: #040406;
+
   --m-zinc-50: #09090b;
   --m-zinc-100: #18181b;
   --m-zinc-200: #27272a;
@@ -599,6 +632,8 @@
   --m-zinc-800: #e4e4e7;
   --m-zinc-900: #f4f4f5;
   --m-zinc-950: #fafafa;
+
+  --m-neutral-0: #050505;
 
   --m-neutral-50: #0a0a0a;
   --m-neutral-100: #171717;
@@ -611,6 +646,8 @@
   --m-neutral-900: #f5f5f5;
   --m-neutral-950: #fafafa;
 
+  --m-stone-0: #060504;
+
   --m-stone-50: #0c0a09;
   --m-stone-100: #1c1917;
   --m-stone-200: #292524;
@@ -621,6 +658,8 @@
   --m-stone-800: #e7e5e4;
   --m-stone-900: #f5f5f4;
   --m-stone-950: #fafaf9;
+
+  --m-soho-0: #0b0b0e;
 
   --m-soho-50: #16161d;
   --m-soho-100: #2c2c34;
@@ -633,6 +672,8 @@
   --m-soho-900: #dedfdf;
   --m-soho-950: #ececec;
 
+  --m-viva-0: #070a0a;
+
   --m-viva-50: #0e1315;
   --m-viva-100: #262b2c;
   --m-viva-200: #3e4244;
@@ -643,6 +684,8 @@
   --m-viva-800: #cfd0d0;
   --m-viva-900: #e7e7e8;
   --m-viva-950: #f3f3f3;
+
+  --m-ocean-0: #060c10;
 
   --m-ocean-50: #0c1920;
   --m-ocean-100: #183240;
@@ -655,6 +698,8 @@
   --m-ocean-900: #f7f9f8;
   --m-ocean-950: #fbfcfc;
 
+  --m-sand-0: #0d0a08;
+
   --m-sand-50: #1a1510;
   --m-sand-100: #30271e;
   --m-sand-200: #4a3c2c;
@@ -665,6 +710,8 @@
   --m-sand-800: #e6d8c0;
   --m-sand-900: #f3ecdf;
   --m-sand-950: #faf6ef;
+
+  --m-navy-0: #060a13;
 
   --m-navy-50: #0d1526;
   --m-navy-100: #1a2540;
@@ -677,6 +724,8 @@
   --m-navy-900: #e1e9f5;
   --m-navy-950: #f0f4fa;
 
+  --m-forest-0: #070c08;
+
   --m-forest-50: #0e1711;
   --m-forest-100: #1c2b21;
   --m-forest-200: #2a3f30;
@@ -688,6 +737,8 @@
   --m-forest-900: #e2eee4;
   --m-forest-950: #f1f7f2;
 
+  --m-plum-0: #0c080e;
+
   --m-plum-50: #170f1c;
   --m-plum-100: #2a1d32;
   --m-plum-200: #3f2c4a;
@@ -698,6 +749,8 @@
   --m-plum-800: #dcc8e6;
   --m-plum-900: #eee4f3;
   --m-plum-950: #f7f2f9;
+
+  --m-blush-0: #0e0809;
 
   --m-blush-50: #1c1012;
   --m-blush-100: #341e22;
@@ -713,7 +766,7 @@
 
 /* 2. Selected palettes */
 :root,
-:root[data-primary="emerald"] {
+:root[data-primary='emerald'] {
   --m-primary-palette-50: var(--m-emerald-50);
   --m-primary-palette-100: var(--m-emerald-100);
   --m-primary-palette-200: var(--m-emerald-200);
@@ -727,7 +780,7 @@
   --m-primary-palette-950: var(--m-emerald-950);
 }
 
-:root[data-primary="blue"] {
+:root[data-primary='blue'] {
   --m-primary-palette-50: var(--m-blue-50);
   --m-primary-palette-100: var(--m-blue-100);
   --m-primary-palette-200: var(--m-blue-200);
@@ -741,7 +794,7 @@
   --m-primary-palette-950: var(--m-blue-950);
 }
 
-:root[data-primary="violet"] {
+:root[data-primary='violet'] {
   --m-primary-palette-50: var(--m-violet-50);
   --m-primary-palette-100: var(--m-violet-100);
   --m-primary-palette-200: var(--m-violet-200);
@@ -755,7 +808,7 @@
   --m-primary-palette-950: var(--m-violet-950);
 }
 
-:root[data-primary="orange"] {
+:root[data-primary='orange'] {
   --m-primary-palette-50: var(--m-orange-50);
   --m-primary-palette-100: var(--m-orange-100);
   --m-primary-palette-200: var(--m-orange-200);
@@ -769,7 +822,25 @@
   --m-primary-palette-950: var(--m-orange-950);
 }
 
-:root[data-primary="rose"] {
+:root[data-primary='yellow'] {
+  --m-primary-palette-50: var(--m-yellow-50);
+  --m-primary-palette-100: var(--m-yellow-100);
+  --m-primary-palette-200: var(--m-yellow-200);
+  --m-primary-palette-300: var(--m-yellow-300);
+  --m-primary-palette-400: var(--m-yellow-400);
+  --m-primary-palette-500: var(--m-yellow-500);
+  --m-primary-palette-600: var(--m-yellow-600);
+  --m-primary-palette-700: var(--m-yellow-700);
+  --m-primary-palette-800: var(--m-yellow-800);
+  --m-primary-palette-900: var(--m-yellow-900);
+  --m-primary-palette-950: var(--m-yellow-950);
+
+  /* White can't be read on yellow: dark texts and icons, in both modes, and no dark shade under them */
+  --m-primary-active-color: var(--m-primary-600);
+  --m-primary-contrast-color: #422006;
+}
+
+:root[data-primary='rose'] {
   --m-primary-palette-50: var(--m-rose-50);
   --m-primary-palette-100: var(--m-rose-100);
   --m-primary-palette-200: var(--m-rose-200);
@@ -783,7 +854,8 @@
   --m-primary-palette-950: var(--m-rose-950);
 }
 
-:root[data-surface="slate"] {
+:root[data-surface='slate'] {
+  --m-surface-palette-0: var(--m-slate-0);
   --m-surface-palette-50: var(--m-slate-50);
   --m-surface-palette-100: var(--m-slate-100);
   --m-surface-palette-200: var(--m-slate-200);
@@ -797,7 +869,8 @@
   --m-surface-palette-950: var(--m-slate-950);
 }
 
-:root[data-surface="gray"] {
+:root[data-surface='gray'] {
+  --m-surface-palette-0: var(--m-gray-0);
   --m-surface-palette-50: var(--m-gray-50);
   --m-surface-palette-100: var(--m-gray-100);
   --m-surface-palette-200: var(--m-gray-200);
@@ -812,7 +885,8 @@
 }
 
 :root,
-:root[data-surface="zinc"] {
+:root[data-surface='zinc'] {
+  --m-surface-palette-0: var(--m-zinc-0);
   --m-surface-palette-50: var(--m-zinc-50);
   --m-surface-palette-100: var(--m-zinc-100);
   --m-surface-palette-200: var(--m-zinc-200);
@@ -826,7 +900,8 @@
   --m-surface-palette-950: var(--m-zinc-950);
 }
 
-:root[data-surface="neutral"] {
+:root[data-surface='neutral'] {
+  --m-surface-palette-0: var(--m-neutral-0);
   --m-surface-palette-50: var(--m-neutral-50);
   --m-surface-palette-100: var(--m-neutral-100);
   --m-surface-palette-200: var(--m-neutral-200);
@@ -840,7 +915,8 @@
   --m-surface-palette-950: var(--m-neutral-950);
 }
 
-:root[data-surface="stone"] {
+:root[data-surface='stone'] {
+  --m-surface-palette-0: var(--m-stone-0);
   --m-surface-palette-50: var(--m-stone-50);
   --m-surface-palette-100: var(--m-stone-100);
   --m-surface-palette-200: var(--m-stone-200);
@@ -854,7 +930,8 @@
   --m-surface-palette-950: var(--m-stone-950);
 }
 
-:root[data-surface="soho"] {
+:root[data-surface='soho'] {
+  --m-surface-palette-0: var(--m-soho-0);
   --m-surface-palette-50: var(--m-soho-50);
   --m-surface-palette-100: var(--m-soho-100);
   --m-surface-palette-200: var(--m-soho-200);
@@ -868,7 +945,8 @@
   --m-surface-palette-950: var(--m-soho-950);
 }
 
-:root[data-surface="viva"] {
+:root[data-surface='viva'] {
+  --m-surface-palette-0: var(--m-viva-0);
   --m-surface-palette-50: var(--m-viva-50);
   --m-surface-palette-100: var(--m-viva-100);
   --m-surface-palette-200: var(--m-viva-200);
@@ -882,7 +960,8 @@
   --m-surface-palette-950: var(--m-viva-950);
 }
 
-:root[data-surface="ocean"] {
+:root[data-surface='ocean'] {
+  --m-surface-palette-0: var(--m-ocean-0);
   --m-surface-palette-50: var(--m-ocean-50);
   --m-surface-palette-100: var(--m-ocean-100);
   --m-surface-palette-200: var(--m-ocean-200);
@@ -896,7 +975,8 @@
   --m-surface-palette-950: var(--m-ocean-950);
 }
 
-:root[data-surface="sand"] {
+:root[data-surface='sand'] {
+  --m-surface-palette-0: var(--m-sand-0);
   --m-surface-palette-50: var(--m-sand-50);
   --m-surface-palette-100: var(--m-sand-100);
   --m-surface-palette-200: var(--m-sand-200);
@@ -910,7 +990,8 @@
   --m-surface-palette-950: var(--m-sand-950);
 }
 
-:root[data-surface="navy"] {
+:root[data-surface='navy'] {
+  --m-surface-palette-0: var(--m-navy-0);
   --m-surface-palette-50: var(--m-navy-50);
   --m-surface-palette-100: var(--m-navy-100);
   --m-surface-palette-200: var(--m-navy-200);
@@ -924,7 +1005,8 @@
   --m-surface-palette-950: var(--m-navy-950);
 }
 
-:root[data-surface="forest"] {
+:root[data-surface='forest'] {
+  --m-surface-palette-0: var(--m-forest-0);
   --m-surface-palette-50: var(--m-forest-50);
   --m-surface-palette-100: var(--m-forest-100);
   --m-surface-palette-200: var(--m-forest-200);
@@ -938,7 +1020,8 @@
   --m-surface-palette-950: var(--m-forest-950);
 }
 
-:root[data-surface="plum"] {
+:root[data-surface='plum'] {
+  --m-surface-palette-0: var(--m-plum-0);
   --m-surface-palette-50: var(--m-plum-50);
   --m-surface-palette-100: var(--m-plum-100);
   --m-surface-palette-200: var(--m-plum-200);
@@ -952,7 +1035,8 @@
   --m-surface-palette-950: var(--m-plum-950);
 }
 
-:root[data-surface="blush"] {
+:root[data-surface='blush'] {
+  --m-surface-palette-0: var(--m-blush-0);
   --m-surface-palette-50: var(--m-blush-50);
   --m-surface-palette-100: var(--m-blush-100);
   --m-surface-palette-200: var(--m-blush-200);
@@ -980,8 +1064,8 @@
   --m-primary-900: var(--m-primary-palette-900);
   --m-primary-950: var(--m-primary-palette-950);
 
-  /* 0 is the palette's 50 (lightest in light mode, darkest in dark mode), not a fixed white */
-  --m-surface-0: var(--m-surface-palette-50);
+  /* 0 is the palette's own 0 shade (lighter than 50 in light mode, darker in dark mode), not a fixed white */
+  --m-surface-0: var(--m-surface-palette-0);
   --m-surface-50: var(--m-surface-palette-50);
   --m-surface-100: var(--m-surface-palette-100);
   --m-surface-200: var(--m-surface-palette-200);

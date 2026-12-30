@@ -10,10 +10,16 @@ const PRODUCTS = [
   { id: 'mug', name: 'Mug', icon: 'mi mi-bag-5' },
 ];
 
-type SelectArgs = Pick<
-  SelectComponent,
-  'placeholder' | 'multiple' | 'filter' | 'showClear' | 'disabled' | 'fluid' | 'ariaLabel'
-> & { model: unknown };
+type SelectArgs = {
+  model: unknown;
+  placeholder: string;
+  multiple: boolean;
+  filter: boolean;
+  showClear: boolean;
+  disabled: boolean;
+  fluid: boolean;
+  ariaLabel: string;
+};
 
 const meta: Meta<SelectArgs> = {
   title: 'Forms/Select',
@@ -43,6 +49,20 @@ type Story = StoryObj<SelectArgs>;
 export const Playground: Story = {};
 export const WithFilter: Story = { args: { filter: true, showClear: true, model: 'hoodie' } };
 export const Multiple: Story = { args: { multiple: true, model: ['tshirt', 'cap'] } };
+/** `lazy`: long lists are drawn while scrolling. */
+export const Lazy: Story = {
+  args: { filter: true, model: 1 },
+  render: (args) => ({
+    props: {
+      ...args,
+      options: Array.from({ length: 1000 }, (_, i) => ({ id: i + 1, name: `Commande CMD-${i + 1}` })),
+    },
+    template: `
+      <m-select lazy style="min-width:260px" [options]="options" optionLabel="name" optionValue="id"
+        ariaLabel="Commande" [filter]="filter" [(ngModel)]="model" />`,
+  }),
+};
+
 export const Disabled: Story = { args: { disabled: true, model: 'mug' } };
 
 export const CustomTemplates: Story = {

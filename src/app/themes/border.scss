@@ -1,0 +1,43 @@
+/* Border color classes, following the selected palettes and the dark mode:
+   border-<shade> = --m-surface-<shade>, border-primary-<shade> = --m-primary-<shade>,
+   border-primary = --m-primary-color (the color of the filled primary elements).
+   They only set the color: the element needs a border (border: var(--m-global-border)). */
+$shades: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950;
+
+// !important: a utility class wins over the component's own styles
+.border-0 {
+  border-color: var(--m-surface-0) !important;
+}
+@each $shade in $shades {
+  .border-#{$shade} {
+    border-color: var(--m-surface-#{$shade}) !important;
+  }
+}
+
+.border-primary {
+  border-color: var(--m-primary-color) !important;
+}
+@each $shade in $shades {
+  .border-primary-#{$shade} {
+    border-color: var(--m-primary-#{$shade}) !important;
+  }
+}
+
+// Same classes on hover: hover:border-100, hover:border-primary... Only with a mouse: on touch
+// screens the hover would stay after a tap.
+@media (hover: hover) {
+  .hover\:border-0:hover {
+    border-color: var(--m-surface-0) !important;
+  }
+  .hover\:border-primary:hover {
+    border-color: var(--m-primary-color) !important;
+  }
+  @each $shade in $shades {
+    .hover\:border-#{$shade}:hover {
+      border-color: var(--m-surface-#{$shade}) !important;
+    }
+    .hover\:border-primary-#{$shade}:hover {
+      border-color: var(--m-primary-#{$shade}) !important;
+    }
+  }
+}

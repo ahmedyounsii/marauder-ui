@@ -1,11 +1,15 @@
-// Sizes and colors can be overridden by the parent:
-// --m-slider-track-size, --m-slider-handle-size, --m-slider-color, --m-slider-track-bg
-:host {
-  --m-slider-track-size: 4px;
-  --m-slider-handle-size: 18px;
+// Defaults of the variables. :where() keeps them weak: any rule on m-slider overrides them
+:where(:host) {
   --m-slider-color: var(--m-primary-500);
+  --m-slider-hover-color: var(--m-primary-600);
+  --m-slider-track-size: 4px;
   --m-slider-track-bg: var(--m-surface-200);
+  --m-slider-handle-size: 18px;
+  --m-slider-handle-border-width: 5px;
+  --m-slider-handle-bg: var(--m-surface-0);
+}
 
+:host {
   display: block;
 }
 
@@ -46,9 +50,9 @@ input {
   box-sizing: border-box;
   width: var(--m-slider-handle-size);
   height: var(--m-slider-handle-size);
-  border: 5px solid var(--m-slider-color);
+  border: var(--m-slider-handle-border-width) solid var(--m-slider-color);
   border-radius: 50%;
-  background: var(--m-surface-0);
+  background: var(--m-slider-handle-bg);
   cursor: pointer;
   transition:
     border-color 0.15s,
@@ -56,7 +60,7 @@ input {
 }
 
 @mixin thumb-active {
-  border-color: var(--m-primary-600);
+  border-color: var(--m-slider-hover-color);
 }
 
 @mixin thumb-focus {

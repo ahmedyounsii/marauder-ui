@@ -10,7 +10,11 @@
     "clear": "Clear",
     "loading": "Loading...",
     "yes": "Yes",
-    "no": "No"
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "no": "No",
+    "results": "{{count}} results",
+    "oneResult": "1 result"
   },
   "confirm": {
     "delete": "Delete"
@@ -39,6 +43,63 @@
   "chat": {
     "view": "View"
   },
+  "country": {
+    "label": "Country",
+    "placeholder": "Choose a country"
+  },
+  "currency": {
+    "label": "Currency",
+    "placeholder": "Choose a currency"
+  },
+  "phone": {
+    "label": "Phone",
+    "placeholder": "Phone number",
+    "dialCode": "Country code"
+  },
+  "paginator": {
+    "report": "{currentPage} of {totalPages}",
+    "first": "First page",
+    "previous": "Previous page",
+    "page": "Page {{page}}",
+    "next": "Next page",
+    "last": "Last page",
+    "jump": "Go to page",
+    "rowsPerPage": "Rows per page"
+  },
+  "table": {
+    "selection": "Selection",
+    "selectAll": "Select all",
+    "selectRow": "Select row {{row}}",
+    "details": "Details",
+    "order": "Order",
+    "moveRow": "Move row {{row}}",
+    "moveRowHint": "Up or down arrow to move the row",
+    "moveColumnHint": "Ctrl and left or right arrow to move the column",
+    "resizeColumn": "Width of the {{column}} column",
+    "rowMoved": "Row moved to position {{position}} of {{total}}",
+    "columnMoved": "Column {{column}} moved to position {{position}} of {{total}}",
+    "filterBy": "Filter {{column}}",
+    "filteredBy": "Filter {{column}}, active",
+    "contains": "Contains",
+    "from": "From",
+    "to": "To",
+    "min": "Minimum",
+    "max": "Maximum",
+    "all": "All",
+    "clearFilter": "Clear the filter"
+  },
+  "datepicker": {
+    "label": "Date",
+    "open": "Open the calendar",
+    "today": "Today",
+    "previous": "Previous",
+    "next": "Next",
+    "pickMonth": "pick the month",
+    "pickYear": "pick the year",
+    "day": "dd",
+    "month": "mm",
+    "year": "yyyy"
+  },
   "theme": {
     "menu": "Appearance",
     "mode": "Mode",
@@ -53,6 +114,7 @@
       "blue": "Blue",
       "violet": "Violet",
       "orange": "Orange",
+      "yellow": "Yellow",
       "rose": "Rose"
     },
     "surface": "Surface color",
@@ -71,5 +133,66 @@
       "plum": "Plum",
       "blush": "Blush"
     }
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb",
+    "more": "Show the hidden pages"
+  },
+  "stepper": {
+    "label": "Steps",
+    "step": "Step {{step}} of {{total}}",
+    "completed": "completed",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "fileUpload": {
+    "choose": "Choose files",
+    "chooseOne": "Choose a file",
+    "drop": "or drop them here",
+    "dropOne": "or drop it here",
+    "remove": "Remove {{name}}",
+    "tooLarge": "{{name}} is larger than {{size}}",
+    "wrongType": "{{name}}: this type of file is not accepted",
+    "tooMany": "At most {{max}} files",
+    "added": "{{count}} files added"
+  },
+  "form": {
+    "required": "This field is required",
+    "email": "Enter a valid email address",
+    "url": "Enter a link that starts with http:// or https://",
+    "min": "{{min}} at least",
+    "max": "{{max}} at most",
+    "minLength": "{{min}} characters at least",
+    "maxLength": "{{max}} characters at most",
+    "pattern": "This format is not valid",
+    "mask": "This field is incomplete",
+    "phone": "Enter a complete phone number",
+    "date": "Enter a valid date",
+    "dateRange": "This date is not available"
+  },
+  "timepicker": {
+    "label": "Time",
+    "open": "Choose a time",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "period": "AM or PM",
+    "hour": "hh",
+    "minute": "mm",
+    "now": "Now"
+  },
+  "progress": {
+    "label": "Progress"
+  },
+  "carousel": {
+    "label": "Carousel",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "slide": "{{index}} of {{total}}",
+    "goTo": "Slide {{index}}",
+    "pause": "Pause the slides",
+    "play": "Play the slides"
+  },
+  "splitter": {
+    "resize": "Resize the panels"
   }
 }

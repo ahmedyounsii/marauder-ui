@@ -1,0 +1,71 @@
+// Small reset of the elements of a component, so that it looks the same in a page without
+// src/styles/reset.scss. It is in the styles of every component, so it doesn't reach the rest of
+// the page, nor the content given to the component.
+// :where() keeps it weaker than any other rule.
+:where(:host),
+:where(*),
+:where(*)::before,
+:where(*)::after {
+  box-sizing: border-box;
+}
+
+:where(*) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(i) {
+  font-style: normal;
+}
+
+:where(button, input, select, textarea) {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(button) {
+  border-radius: 0;
+  text-transform: none;
+}
+
+:where(button:not(:disabled)) {
+  cursor: pointer;
+}
+
+:where(button:active) {
+  opacity: 0.6;
+}
+
+:where(button:focus:not(:focus-visible)) {
+  outline: 0;
+}
+
+:where(textarea) {
+  resize: vertical;
+}
+
+:where(img, svg) {
+  vertical-align: middle;
+}
+
+:where(label, output) {
+  display: inline-block;
+}
+
+:where(fieldset) {
+  min-width: 0;
+  border: 0;
+}
+
+:where(table) {
+  border-collapse: collapse;
+}
+
+:where(th) {
+  text-align: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}

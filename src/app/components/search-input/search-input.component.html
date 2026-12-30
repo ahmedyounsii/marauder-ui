@@ -1,8 +1,8 @@
-<i class="mi mi-search-1"></i>
-<input
-  class="m-input"
-  type="text"
-  [ngModel]="value"
-  (ngModelChange)="onInput($event)"
-  [placeholder]="placeholder"
+<m-input
+  fluid
+  icon="mi mi-search-1"
+  [value]="value()"
+  [placeholder]="placeholder() || ('common.search' | mTranslate)"
+  [ariaLabel]="placeholder() || ('common.search' | mTranslate)"
+  (valueChange)="onInput($event)"
 />

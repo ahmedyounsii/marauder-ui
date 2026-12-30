@@ -1,25 +1,37 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
-import { IconComponent, type IconSize, type IconVariant } from './icon.component';
+import { IconComponent, type IconSeverity, type IconSize } from './icon.component';
 
-const VARIANTS: IconVariant[] = [
-  'soft', 'primary', 'neutral', 'outlined', 'success', 'info', 'warning', 'danger', 'help',
-];
-const SIZES: IconSize[] = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl'];
+const SEVERITIES: IconSeverity[] = ['primary', 'secondary', 'success', 'info', 'warn', 'danger'];
+const SIZES: IconSize[] = ['xs', 'sm', 'md', 'lg'];
 
-type IconArgs = { icon: string; label: string; variant: IconVariant; size: IconSize; rounded: boolean };
+type IconArgs = {
+  icon: string;
+  label: string;
+  severity: IconSeverity;
+  size: IconSize;
+  rounded: boolean;
+  dark: boolean;
+};
 
 const meta: Meta<IconArgs> = {
   title: 'Display/Icon',
   component: IconComponent,
   decorators: [moduleMetadata({ imports: [IconComponent] })],
   argTypes: {
-    variant: { control: 'select', options: VARIANTS },
+    severity: { control: 'select', options: SEVERITIES },
     size: { control: 'inline-radio', options: SIZES },
   },
-  args: { icon: 'mi mi-star', label: '', variant: 'soft', size: 'lg', rounded: false },
+  args: {
+    icon: 'mi mi-star',
+    label: '',
+    severity: 'primary',
+    size: 'md',
+    rounded: false,
+    dark: false,
+  },
   render: (args) => ({
     props: args,
-    template: `<m-icon [icon]="icon" [label]="label" [variant]="variant" [size]="size" [rounded]="rounded" />`,
+    template: `<m-icon [icon]="icon" [label]="label" [severity]="severity" [size]="size" [rounded]="rounded" [dark]="dark" />`,
   }),
 };
 export default meta;
@@ -27,13 +39,25 @@ type Story = StoryObj<IconArgs>;
 
 export const Playground: Story = {};
 
-export const Variants: Story = {
+export const Severities: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
-    props: { variants: VARIANTS },
+    props: { severities: SEVERITIES },
     template: `
       <div style="display:flex;flex-wrap:wrap;gap:10px">
-        @for (variant of variants; track variant) { <m-icon icon="mi mi-star" [variant]="variant" /> }
+        @for (severity of severities; track severity) { <m-icon icon="mi mi-star" [severity]="severity" /> }
+      </div>`,
+  }),
+};
+
+/** `dark` swaps the icon color and the background. */
+export const Dark: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { severities: SEVERITIES },
+    template: `
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        @for (severity of severities; track severity) { <m-icon icon="mi mi-star" [severity]="severity" dark /> }
       </div>`,
   }),
 };

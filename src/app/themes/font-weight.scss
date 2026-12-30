@@ -1,0 +1,8 @@
+/* Font weight tokens (--m-font-weight-*) and their classes: font-normal ... font-black.
+   Only the weights that the Montserrat files have (themes/montserrat). */
+// !important: a utility class wins over the component's own styles
+@each $weight in 'normal', 'medium', 'semibold', 'bold', 'extrabold', 'black' {
+  .font-#{$weight} {
+    font-weight: var(--m-font-weight-#{$weight}) !important;
+  }
+}

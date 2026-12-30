@@ -1,0 +1,151 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-nav-tabs overrides them.
+// m-nav-tab inherits them
+:where(:host) {
+  --m-nav-tabs-border-color: var(--m-surface-200);
+  --m-nav-tabs-gap: 0px;
+
+  --m-nav-tabs-tab-height: 38px;
+  --m-nav-tabs-tab-padding: 0 14px;
+  --m-nav-tabs-tab-gap: 8px;
+  --m-nav-tabs-font-size: 14px;
+  --m-nav-tabs-font-weight: 600;
+  --m-nav-tabs-icon-size: 16px;
+  --m-nav-tabs-color: var(--m-surface-600);
+  --m-nav-tabs-hover-color: var(--m-surface-800);
+  --m-nav-tabs-hover-background: var(--m-surface-100);
+  --m-nav-tabs-active-color: var(--m-primary-500);
+  --m-nav-tabs-line-size: 1px;
+  --m-nav-tabs-focus-color: var(--m-primary-500);
+
+  --m-nav-tabs-badge-font-size: 11px;
+  --m-nav-tabs-badge-background: var(--m-surface-200);
+  --m-nav-tabs-badge-color: var(--m-surface-700);
+
+  --m-nav-tabs-content-padding: 16px;
+  --m-nav-tabs-content-font-size: 14px;
+  --m-nav-tabs-content-color: var(--m-surface-600);
+  --m-nav-tabs-content-border: 1px solid var(--m-nav-tabs-border-color);
+  --m-nav-tabs-content-radius: var(--m-card-radius);
+}
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+// The line under all the tabs
+.row {
+  box-shadow: inset 0 -1px var(--m-nav-tabs-border-color);
+}
+
+.list {
+  --m-_left: 0px;
+  --m-_right: 0px;
+
+  display: flex;
+  gap: var(--m-nav-tabs-gap);
+  overflow: auto hidden;
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--m-_left),
+    #000 calc(100% - var(--m-_right)),
+    transparent
+  );
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &.hidden-left {
+    --m-_left: 32px;
+  }
+
+  &.hidden-right {
+    --m-_right: 32px;
+  }
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--m-nav-tabs-tab-gap);
+  height: var(--m-nav-tabs-tab-height);
+  padding: var(--m-nav-tabs-tab-padding);
+  border: none;
+  background: none;
+  color: var(--m-nav-tabs-color);
+  font-family: inherit;
+  font-size: var(--m-nav-tabs-font-size);
+  font-weight: var(--m-nav-tabs-font-weight);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+
+  // The line of the selected tab grows from its middle
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--m-nav-tabs-line-size);
+    background: var(--m-nav-tabs-active-color);
+    transform: scaleX(0);
+    transition: transform 0.2s ease-out;
+  }
+
+  &:hover:not(:disabled, .selected) {
+    background: var(--m-nav-tabs-hover-background);
+    color: var(--m-nav-tabs-hover-color);
+  }
+
+  // Inside: the row clips what goes past it
+  &:focus-visible {
+    outline: 2px solid var(--m-nav-tabs-focus-color);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+
+  &.selected {
+    color: var(--m-nav-tabs-active-color);
+
+    &::after {
+      transform: none;
+    }
+  }
+
+  i {
+    font-size: var(--m-nav-tabs-icon-size);
+  }
+}
+
+:host(.fluid) .tab {
+  flex: 1 0 auto;
+}
+
+.badge {
+  min-width: 20px;
+  padding: 3px 6px;
+  background: var(--m-nav-tabs-badge-background);
+  color: var(--m-nav-tabs-badge-color);
+  font-size: var(--m-nav-tabs-badge-font-size);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab,
+  .tab::after {
+    transition: none;
+  }
+}

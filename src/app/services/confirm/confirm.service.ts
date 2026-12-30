@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { LanguageService } from '../language.service';
 
 export interface ConfirmOptions {
   header: string;
@@ -19,7 +19,7 @@ interface ConfirmRequest extends ConfirmOptions {
 // Styled replacement for window.confirm(), rendered once by <m-confirm-dialog> in the app root
 @Injectable({ providedIn: 'root' })
 export class ConfirmService {
-  private translate = inject(TranslateService);
+  private language = inject(LanguageService);
 
   readonly request = signal<ConfirmRequest | null>(null);
 
@@ -32,9 +32,9 @@ export class ConfirmService {
   // Shortcut for the delete confirmations used across the app
   confirmDelete(message: string, header?: string): Promise<boolean> {
     return this.ask({
-      header: header ?? this.translate.instant('confirm.delete'),
+      header: header ?? this.language.t('confirm.delete'),
       message,
-      acceptLabel: this.translate.instant('common.delete'),
+      acceptLabel: this.language.t('common.delete'),
       acceptIcon: 'mi mi-trash-1',
       severity: 'danger',
     });

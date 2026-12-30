@@ -1,0 +1,46 @@
+/* Spacing tokens (--m-spacing-*) and the utility classes that use them:
+   m / p (margin / padding) + side + step, and gap-<step> for flex / grid containers.
+   Sides: none = all, t = top, b = bottom, s = start, e = end, x = start + end, y = top + bottom.
+   Start / end are left / right, swapped in right-to-left pages.
+   Steps: 0 = none, 1 = xs, 2 = sm, 3 = md, 4 = lg, 5 = xl, 6 = xxl. Margins also have auto. */
+$steps: (
+  '0': 0,
+  '1': var(--m-spacing-xs),
+  '2': var(--m-spacing-sm),
+  '3': var(--m-spacing-md),
+  '4': var(--m-spacing-lg),
+  '5': var(--m-spacing-xl),
+  '6': var(--m-spacing-xxl),
+);
+
+// All sides first, then the axes, then single sides: the most precise class wins (p-3 pt-0)
+$sides: (
+  '': '',
+  'x': '-inline',
+  'y': '-block',
+  't': '-top',
+  'b': '-bottom',
+  's': '-inline-start',
+  'e': '-inline-end',
+);
+
+// !important: a utility class wins over the component's own styles
+@each $side, $suffix in $sides {
+  @each $step, $value in $steps {
+    .m#{$side}-#{$step} {
+      margin#{$suffix}: $value !important;
+    }
+    .p#{$side}-#{$step} {
+      padding#{$suffix}: $value !important;
+    }
+  }
+  .m#{$side}-auto {
+    margin#{$suffix}: auto !important;
+  }
+}
+
+@each $step, $value in $steps {
+  .gap-#{$step} {
+    gap: $value !important;
+  }
+}

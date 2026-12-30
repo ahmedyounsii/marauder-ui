@@ -1,0 +1,107 @@
+// The variables (--m-accordion-*) are listed in m-accordion, the items inherit them
+:host {
+  display: block;
+}
+
+:host(:not(:first-child)) {
+  border-top: var(--m-accordion-border);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--m-accordion-header-gap);
+  width: 100%;
+  min-height: var(--m-accordion-header-height);
+  padding: var(--m-accordion-header-padding);
+  border: none;
+  // Colored once open, there before so that the title doesn't move
+  border-bottom: 1px solid transparent;
+  background: var(--m-accordion-header-background);
+  color: var(--m-accordion-header-color);
+  font: inherit;
+  font-size: var(--m-accordion-header-font-size);
+  font-weight: var(--m-accordion-header-font-weight);
+  line-height: 1.4;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.2s;
+
+  &:hover:not(:disabled) {
+    background: var(--m-accordion-header-hover-background);
+  }
+
+  // Inside: the accordion clips what goes past its border
+  &:focus-visible {
+    outline: 2px solid var(--m-accordion-focus-color);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-weight: inherit;
+}
+
+// Same corners as the accordion
+m-icon {
+  --m-icon-radius: var(--m-accordion-radius);
+}
+
+.chevron {
+  flex-shrink: 0;
+  font-size: var(--m-accordion-chevron-size);
+  color: var(--m-accordion-chevron-color);
+  transition: transform 0.2s;
+}
+
+:host(.open) .header {
+  background: var(--m-accordion-header-open-background);
+  border-bottom-color: var(--m-accordion-header-open-border-color);
+}
+
+:host(.open) .chevron {
+  transform: rotate(180deg);
+}
+
+// Slides from no height to the one of the content. Hidden once closed, so that the keyboard and
+// the screen readers skip it
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.2s ease-out,
+    visibility 0.2s;
+}
+
+:host(.open) .panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.content {
+  padding: var(--m-accordion-content-padding);
+  font-size: var(--m-accordion-content-font-size);
+  color: var(--m-accordion-content-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .chevron {
+    transition: none;
+  }
+}

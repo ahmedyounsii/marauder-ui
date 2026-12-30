@@ -1,0 +1,115 @@
+@use '../../shared/field/field' as *;
+
+// Defaults of the variables. :where() keeps them weak: any rule on m-autocomplete overrides them
+:where(:host) {
+  --m-autocomplete-padding: 0.5rem 0.75rem;
+  --m-autocomplete-font-size: 14px;
+  --m-autocomplete-height: var(--m-input-height, 38px);
+  --m-autocomplete-background: var(--m-surface-0);
+  --m-autocomplete-color: var(--m-surface-700);
+  --m-autocomplete-border-color: var(--m-surface-200);
+  --m-autocomplete-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  --m-autocomplete-placeholder-color: var(--m-surface-500);
+  --m-autocomplete-hover-border-color: var(--m-surface-400);
+  --m-autocomplete-focus-border-color: var(--m-primary-500);
+  --m-autocomplete-invalid-color: var(--m-red-400);
+  --m-autocomplete-disabled-background: var(--m-surface-200);
+  --m-autocomplete-disabled-color: var(--m-surface-500);
+  --m-autocomplete-readonly-background: var(--m-surface-100);
+  --m-autocomplete-radius: var(--m-input-radius);
+  --m-autocomplete-icon-color: var(--m-surface-400);
+
+  /* List */
+  --m-autocomplete-list-padding: 4px;
+  --m-autocomplete-list-max-height: 15rem;
+  --m-autocomplete-option-padding: 0.5rem 0.75rem;
+  --m-autocomplete-option-radius: calc(var(--m-input-radius) - 4px);
+  --m-autocomplete-option-active-background: var(--m-surface-100);
+  --m-autocomplete-empty-color: var(--m-surface-500);
+}
+
+:host {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  width: 16rem;
+}
+
+:host(.fluid) {
+  display: flex;
+  width: 100%;
+}
+
+input {
+  @include field('autocomplete');
+
+  width: 100%;
+  height: var(--m-autocomplete-height);
+
+  &.with-icon {
+    padding-inline-start: 2.5rem;
+  }
+}
+
+:host(.invalid) input:enabled,
+:host(.ng-invalid.ng-dirty) input:enabled {
+  @include field-invalid('autocomplete');
+}
+
+.field-icon,
+.spinner {
+  position: absolute;
+  font-size: 1rem;
+  color: var(--m-autocomplete-icon-color);
+  pointer-events: none;
+}
+
+.field-icon {
+  inset-inline-start: 0.75rem;
+}
+
+.spinner {
+  inset-inline-end: 0.75rem;
+  font-size: 0.85rem;
+}
+
+/* List, in the popover */
+
+.select-popover {
+  --m-popover-padding: var(--m-autocomplete-list-padding);
+}
+
+.list {
+  max-height: var(--m-autocomplete-list-max-height);
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--m-autocomplete-option-padding);
+  border-radius: var(--m-autocomplete-option-radius);
+  font-size: var(--m-autocomplete-font-size);
+  cursor: pointer;
+
+  &.active {
+    background: var(--m-autocomplete-option-active-background);
+  }
+}
+
+.option-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.empty {
+  padding: var(--m-autocomplete-option-padding);
+  color: var(--m-autocomplete-empty-color);
+  font-size: var(--m-autocomplete-font-size);
+}

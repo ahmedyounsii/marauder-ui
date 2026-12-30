@@ -1,0 +1,38 @@
+/* Sizes shared by the components and the utility classes. Override them in :root */
+
+:root {
+  --m-spacing-xs: 4px;
+  --m-spacing-sm: 8px;
+  --m-spacing-md: 16px;
+  --m-spacing-lg: 24px;
+  --m-spacing-xl: 32px;
+  --m-spacing-xxl: 48px;
+}
+
+:root {
+  --m-radius-xs: 2px;
+  --m-radius-sm: 4px;
+  --m-radius-md: 8px;
+  --m-radius-lg: 12px;
+  --m-radius-xl: 16px;
+  --m-radius-xxl: 24px;
+  --m-radius-full: 999px;
+}
+
+:root {
+  --m-font-size-xs: 0.75rem; // 12px
+  --m-font-size-sm: 0.875rem; // 14px
+  --m-font-size-md: 1rem; // 16px
+  --m-font-size-lg: 1.25rem; // 20px
+  --m-font-size-xl: 1.5rem; // 24px
+  --m-font-size-xxl: 2rem; // 32px
+}
+
+:root {
+  --m-font-weight-normal: 400;
+  --m-font-weight-medium: 500;
+  --m-font-weight-semibold: 600;
+  --m-font-weight-bold: 700;
+  --m-font-weight-extrabold: 800;
+  --m-font-weight-black: 900;
+}

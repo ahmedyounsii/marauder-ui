@@ -1,38 +1,71 @@
-// Colors can be overridden by the parent, e.g. on a card or over an image:
-// --m-selectbutton-bg, --m-selectbutton-active-bg, --m-selectbutton-border,
-// --m-selectbutton-option-flex (1 to share the width between the options)
+// Defaults of the variables. :where() keeps them weak: any rule on m-selectbutton overrides them
+:where(:host) {
+  /* The group: --m-selectbutton-padding takes a single value */
+  --m-selectbutton-height: var(--m-input-height, 38px);
+  --m-selectbutton-padding: 4px;
+  --m-selectbutton-gap: 2px;
+  --m-selectbutton-radius: var(--m-button-radius);
+  --m-selectbutton-bg: var(--m-surface-0);
+  --m-selectbutton-border: 1px solid var(--m-surface-200);
+
+  /* The options. flex: 1 to share the width between them */
+  --m-selectbutton-option-flex: 0 0 auto;
+  --m-selectbutton-option-padding: 0 12px;
+  --m-selectbutton-option-gap: 6px;
+  --m-selectbutton-option-radius: calc(var(--m-selectbutton-radius) - 3px);
+  --m-selectbutton-font-size: 12px;
+  --m-selectbutton-font-weight: 600;
+  --m-selectbutton-icon-size: 14px;
+  --m-selectbutton-color: var(--m-surface-500);
+  --m-selectbutton-hover-color: var(--m-surface-800);
+  --m-selectbutton-active-bg: var(--m-surface-100);
+  --m-selectbutton-active-color: var(--m-primary-500);
+  --m-selectbutton-count-font-size: 11px;
+  --m-selectbutton-count-bg: var(--m-surface-100);
+}
+
+:where(:host(.fluid)) {
+  --m-selectbutton-option-flex: 1;
+}
+
+// Icon on top of the label
+:where(:host(.vertical)) {
+  --m-selectbutton-option-padding: 8px 12px;
+  --m-selectbutton-option-gap: 4px;
+  --m-selectbutton-icon-size: 16px;
+}
+
 :host {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 2px;
-  min-height: var(--m-input-height);
-  padding: 4px;
-  border: var(--m-selectbutton-border, 1px solid var(--m-surface-200));
-  border-radius: var(--m-button-radius);
-  background: var(--m-selectbutton-bg, var(--m-surface-0));
+  gap: var(--m-selectbutton-gap);
+  min-height: var(--m-selectbutton-height);
+  padding: var(--m-selectbutton-padding);
+  border: var(--m-selectbutton-border);
+  border-radius: var(--m-selectbutton-radius);
+  background: var(--m-selectbutton-bg);
 }
 
 :host(.fluid) {
   display: flex;
-  --m-selectbutton-option-flex: 1;
 }
 
 button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: var(--m-selectbutton-option-flex, 0 0 auto);
-  gap: 6px;
-  // Fills the group's min-height: --m-input-height minus 4px padding and 1px border on each side
-  min-height: calc(var(--m-input-height) - 10px);
-  padding: 0 12px;
+  flex: var(--m-selectbutton-option-flex);
+  gap: var(--m-selectbutton-option-gap);
+  // Fills the group's min-height: its height minus the padding and 1px border on each side
+  min-height: calc(var(--m-selectbutton-height) - 2 * var(--m-selectbutton-padding) - 2px);
+  padding: var(--m-selectbutton-option-padding);
   border: none;
-  border-radius: calc(var(--m-button-radius) - 3px);
+  border-radius: var(--m-selectbutton-option-radius);
   background: none;
-  color: var(--m-surface-500);
+  color: var(--m-selectbutton-color);
   font: inherit;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: var(--m-selectbutton-font-weight);
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -40,12 +73,12 @@ button {
     color 0.15s;
 
   &:hover:not(:disabled) {
-    color: var(--m-surface-800);
+    color: var(--m-selectbutton-hover-color);
   }
 
-  &[aria-pressed="true"] {
-    background: var(--m-selectbutton-active-bg, var(--m-surface-100));
-    color: var(--m-primary-500) !important;
+  &[aria-pressed='true'] {
+    background: var(--m-selectbutton-active-bg);
+    color: var(--m-selectbutton-active-color) !important;
   }
 
   &:disabled {
@@ -54,29 +87,22 @@ button {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--m-primary-500);
+    outline: 2px solid var(--m-selectbutton-active-color);
     outline-offset: 1px;
   }
 }
 
 i {
-  font-size: 14px;
+  font-size: var(--m-selectbutton-icon-size);
 }
 
 .label {
-  font-size: 12px;
+  font-size: var(--m-selectbutton-font-size);
 }
 
-// Icon on top of the label
 :host(.vertical) button {
   flex-direction: column;
-  gap: 4px;
   height: auto;
-  padding: 8px 12px;
-
-  i {
-    font-size: 16px;
-  }
 }
 
 // Options on several lines: separate buttons, no group background or border.
@@ -87,12 +113,12 @@ i {
   background: none;
 
   button {
-    background: var(--m-selectbutton-bg, var(--m-surface-0));
+    background: var(--m-selectbutton-bg);
     box-shadow: inset 0 0 0 1px var(--m-surface-200);
 
-    &[aria-pressed="true"] {
-      background: var(--m-selectbutton-active-bg, var(--m-surface-100));
-      box-shadow: inset 0 0 0 1px var(--m-primary-500);
+    &[aria-pressed='true'] {
+      background: var(--m-selectbutton-active-bg);
+      box-shadow: inset 0 0 0 1px var(--m-selectbutton-active-color);
     }
   }
 }
@@ -102,15 +128,15 @@ i {
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
-  border-radius: var(--m-tags-radius);
-  font-size: 11px;
+  border-radius: var(--m-selectbutton-radius);
+  font-size: var(--m-selectbutton-count-font-size);
   line-height: 18px;
   text-align: center;
-  color: var(--m-surface-500);
-  background: var(--m-surface-100);
+  color: var(--m-selectbutton-color);
+  background: var(--m-selectbutton-count-bg);
 }
 
-[aria-pressed="true"] .count {
-  color: var(--m-surface-0);
-  background: var(--m-primary-500);
+[aria-pressed='true'] .count {
+  color: var(--m-primary-contrast-color);
+  background: var(--m-selectbutton-active-color);
 }

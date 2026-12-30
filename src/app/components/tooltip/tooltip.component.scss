@@ -1,0 +1,89 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-tooltip overrides them.
+// Dark on a light page, light on a dark one
+:where(:host) {
+  --m-tooltip-background: var(--m-surface-800);
+  --m-tooltip-color: var(--m-surface-0);
+  --m-tooltip-padding: 6px 10px;
+  --m-tooltip-font-size: 12px;
+  --m-tooltip-font-weight: 500;
+  --m-tooltip-radius: var(--m-card-radius);
+  --m-tooltip-shadow: var(--m-shadow-sm);
+  --m-tooltip-max-width: 240px;
+  /* Space with the element, arrow included. In px */
+  --m-tooltip-offset: 8px;
+  --m-tooltip-arrow-size: 5px;
+}
+
+:host {
+  position: fixed;
+  // Instead of the styles of the browser for [popover]
+  inset: auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(var(--m-tooltip-max-width), 100vw - 16px);
+  margin: 0;
+  padding: var(--m-tooltip-padding);
+  border: none;
+  border-radius: var(--m-tooltip-radius);
+  overflow: visible;
+  background: var(--m-tooltip-background);
+  color: var(--m-tooltip-color);
+  font-size: var(--m-tooltip-font-size);
+  font-weight: var(--m-tooltip-font-weight);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  box-shadow: var(--m-tooltip-shadow);
+  animation: tooltip-in 0.12s ease-out;
+}
+
+// Arrow
+:host::after {
+  content: '';
+  position: absolute;
+  width: calc(var(--m-tooltip-arrow-size) * 2);
+  height: var(--m-tooltip-arrow-size);
+  background: var(--m-tooltip-background);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+:host(.top)::after {
+  top: 100%;
+  left: var(--m-_arrow);
+  transform: translateX(-50%);
+}
+
+:host(.bottom)::after {
+  bottom: 100%;
+  left: var(--m-_arrow);
+  transform: translateX(-50%) rotate(180deg);
+}
+
+:host(.left)::after,
+:host(.right)::after {
+  top: var(--m-_arrow);
+  width: var(--m-tooltip-arrow-size);
+  height: calc(var(--m-tooltip-arrow-size) * 2);
+  transform: translateY(-50%);
+}
+
+:host(.left)::after {
+  left: 100%;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+:host(.right)::after {
+  right: 100%;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
+
+@keyframes tooltip-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    animation: none;
+  }
+}

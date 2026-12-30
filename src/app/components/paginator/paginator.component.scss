@@ -1,0 +1,117 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-paginator overrides them
+:where(:host) {
+  --m-paginator-padding: 8px 12px;
+  --m-paginator-gap: 4px;
+  --m-paginator-font-size: 13px;
+  --m-paginator-color: var(--m-surface-600);
+  --m-paginator-background: transparent;
+
+  /* Page numbers and arrows */
+  --m-paginator-item-size: 32px;
+  --m-paginator-item-radius: var(--m-button-radius);
+  --m-paginator-item-font-weight: 600;
+  --m-paginator-item-hover-background: var(--m-surface-100);
+  --m-paginator-item-hover-color: var(--m-surface-800);
+  --m-paginator-item-selected-background: color-mix(in srgb, var(--m-primary-500) 14%, transparent);
+  --m-paginator-item-selected-color: var(--m-primary-500);
+  --m-paginator-icon-size: 16px;
+  --m-paginator-focus-color: var(--m-primary-500);
+}
+
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--m-paginator-gap);
+  padding: var(--m-paginator-padding);
+  background: var(--m-paginator-background);
+  color: var(--m-paginator-color);
+  font-size: var(--m-paginator-font-size);
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.start {
+  margin-inline-end: auto;
+}
+
+.end {
+  margin-inline-start: auto;
+}
+
+.start:empty,
+.end:empty {
+  display: none;
+}
+
+.report {
+  padding: 0 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--m-paginator-item-size);
+  height: var(--m-paginator-item-size);
+  padding: 0 6px;
+  border: none;
+  border-radius: var(--m-paginator-item-radius);
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--m-paginator-item-font-weight);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+
+  &:hover:not(:disabled, .selected) {
+    background: var(--m-paginator-item-hover-background);
+    color: var(--m-paginator-item-hover-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-paginator-focus-color);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+
+  &.selected {
+    background: var(--m-paginator-item-selected-background);
+    color: var(--m-paginator-item-selected-color);
+  }
+
+  i {
+    font-size: var(--m-paginator-icon-size);
+  }
+}
+
+m-select,
+m-input-number {
+  --m-select-height: var(--m-paginator-item-size);
+  --m-select-font-size: var(--m-paginator-font-size);
+  --m-input-number-height: var(--m-paginator-item-size);
+  --m-input-number-font-size: var(--m-paginator-font-size);
+
+  margin-inline-start: 8px;
+}
+
+m-select {
+  min-width: 68px;
+}
+
+m-input-number {
+  width: 56px;
+}

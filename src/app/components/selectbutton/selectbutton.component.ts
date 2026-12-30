@@ -1,16 +1,17 @@
 import {
   afterNextRender,
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
   ElementRef,
-  EventEmitter,
   inject,
-  Input,
-  Output,
+  input,
+  model,
   signal,
 } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { focusByArrow } from '../../shared/a11y/keyboard';
+import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
 
 export type SelectButtonOption<T = string> = {
   // Translation key (or plain text)
@@ -22,6 +23,8 @@ export type SelectButtonOption<T = string> = {
   iconSize?: string;
   // Badge after the label, hidden when 0 or missing
   count?: number;
+  // Cannot be picked
+  disabled?: boolean;
 };
 
 // Builds options from values, labelled by a translation key per value
@@ -30,31 +33,32 @@ export const toSelectOptions = <T>(
   label: (value: T) => string,
 ): SelectButtonOption<T>[] => values.map((value) => ({ value, label: label(value) }));
 
-// Single choice segmented control made of native buttons
+// Single choice segmented control made of native buttons, with [(value)].
+// Tab reaches the group, the arrows / Home / End move between its buttons, Enter or Space picks one.
 @Component({
     selector: 'm-selectbutton',
-    imports: [TranslatePipe],
+    imports: [UiTranslatePipe],
     templateUrl: './selectbutton.component.html',
-    styleUrl: './selectbutton.component.scss',
+    styleUrls: ['../../shared/base.scss', './selectbutton.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
       role: 'group',
-      '[class.fluid]': 'fluid',
-      '[class.vertical]': "layout === 'vertical'",
+      '[class.fluid]': 'fluid()',
+      '[class.vertical]': "layout() === 'vertical'",
       '[class.wrapped]': 'wrapped()',
-      '[attr.aria-label]': 'ariaLabel || null',
+      '[attr.aria-label]': 'ariaLabel() || null',
+      '(keydown)': 'onKeydown($event)',
     }
 })
 export class SelectButtonComponent<T = string> {
-  @Input() options: SelectButtonOption<T>[] = [];
-  @Input() value: T | null = null;
-  @Input() ariaLabel = '';
+  readonly options = input<SelectButtonOption<T>[]>([]);
+  readonly value = model<T | null>(null);
+  readonly ariaLabel = input('');
   // Stretches the buttons to fill the available width
-  @Input() fluid = false;
+  readonly fluid = input(false, { transform: booleanAttribute });
   // Vertical: the icon stacked above the label, e.g. light / dark / system
-  @Input() layout: 'horizontal' | 'vertical' = 'horizontal';
-  @Input() disabled = false;
-  @Output() valueChange = new EventEmitter<T>();
+  readonly layout = input<'horizontal' | 'vertical'>('horizontal');
+  readonly disabled = input(false, { transform: booleanAttribute });
 
   // True when the buttons no longer fit on one line: shown as separate buttons
   readonly wrapped = signal(false);
@@ -77,7 +81,19 @@ export class SelectButtonComponent<T = string> {
     this.wrapped.set(!!first && last.offsetTop > first.offsetTop);
   }
 
+  // Only the picked button (or the first) is in the Tab order, the arrows reach the others
+  protected tabIndex(index: number): number {
+    const options = this.options();
+    const picked = options.findIndex((option) => option.value === this.value() && !option.disabled);
+    const first = options.findIndex((option) => !option.disabled);
+    return index === (picked === -1 ? first : picked) ? 0 : -1;
+  }
+
   select(value: T) {
-    if (value !== this.value) this.valueChange.emit(value);
+    if (value !== this.value()) this.value.set(value);
+  }
+
+  protected onKeydown(event: KeyboardEvent) {
+    focusByArrow(event, [...this.host.nativeElement.querySelectorAll<HTMLElement>('button:not(:disabled)')]);
   }
 }

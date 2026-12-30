@@ -1,15 +1,15 @@
 <input
   type="checkbox"
-  [id]="inputId || null"
-  [checked]="checked"
-  [indeterminate]="indeterminate && !checked"
-  [disabled]="disabled"
-  [attr.aria-label]="ariaLabel || null"
+  [id]="inputId() || null"
+  [checked]="checked()"
+  [indeterminate]="indeterminate() && !checked()"
+  [disabled]="isDisabled()"
+  [attr.aria-label]="ariaLabel() || null"
   (change)="toggle($event)"
   (blur)="blur()"
 />
-@if (checked) {
+@if (checked()) {
   <i class="mark mi mi-tick" aria-hidden="true"></i>
-} @else if (indeterminate) {
+} @else if (indeterminate()) {
   <span class="mark dash" aria-hidden="true"></span>
 }

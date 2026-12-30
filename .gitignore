@@ -38,6 +38,7 @@ yarn-error.log
 testem.log
 /typings
 __screenshots__/
+/.vitest
 
 # System files
 .DS_Store
@@ -47,3 +48,6 @@ Thumbs.db
 /storybook-static
 *storybook.log
 /.storybook/storybook.lock
+
+# Files moved out, to delete by hand
+/_to_delete

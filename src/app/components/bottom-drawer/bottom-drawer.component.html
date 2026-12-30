@@ -1,11 +1,14 @@
 <div class="bottom-drawer-backdrop" (click)="close()"></div>
 <div
+  #panel
   class="bottom-drawer"
   [class.dragging]="dragOffset() > 0"
   [style.transform]="dragOffset() > 0 ? 'translateY(' + dragOffset() + 'px)' : null"
   [attr.role]="asDrawer() ? 'dialog' : null"
   [attr.aria-modal]="asDrawer() ? 'true' : null"
   [attr.aria-label]="ariaLabel()"
+  [attr.tabindex]="asDrawer() ? -1 : null"
+  (keydown)="onKeydown($event)"
 >
   <div
     class="bottom-drawer-top"

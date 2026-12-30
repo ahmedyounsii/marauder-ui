@@ -1,28 +1,69 @@
-// Sizes can be overridden by the parent: --m-select-height, --m-select-font-size
+// Defaults of the variables. :where() keeps them weak: any rule on m-select overrides them
+:where(:host) {
+  --m-select-height: var(--m-input-height, 38px);
+  --m-select-padding: 0.375rem 0 0.375rem 0.75rem;
+  --m-select-font-size: 14px;
+  --m-select-radius: var(--m-card-radius);
+  --m-select-background: var(--m-surface-0);
+  --m-select-color: var(--m-surface-700);
+  --m-select-border-color: var(--m-surface-200);
+  --m-select-hover-border-color: var(--m-surface-400);
+  --m-select-focus-border-color: var(--m-primary-500);
+  --m-select-disabled-background: var(--m-surface-100);
+  --m-select-placeholder-color: var(--m-surface-700);
+  /* Chevron, clear and remove buttons */
+  --m-select-icon-size: 0.75rem;
+  --m-select-icon-color: var(--m-surface-500);
+  --m-select-icon-hover-color: var(--m-surface-800);
+
+  /* Selected options of a multiple select */
+  --m-select-chip-gap: 4px;
+  --m-select-chip-padding: 2px 8px;
+  --m-select-chip-font-size: 0.85em;
+  --m-select-chip-radius: var(--m-input-radius);
+  --m-select-chip-background: var(--m-surface-100);
+  --m-select-chip-color: var(--m-surface-700);
+
+  /* List */
+  --m-select-list-padding: 4px;
+  --m-select-list-width: auto;
+  --m-select-list-max-height: 15rem;
+  --m-select-search-height: 2.25rem;
+  --m-select-search-font-size: 14px;
+  --m-select-option-padding: 0.5rem 0.75rem;
+  --m-select-option-gap: 8px;
+  --m-select-option-font-size: var(--m-select-font-size);
+  --m-select-option-radius: calc(var(--m-input-radius) - 4px);
+  --m-select-option-active-background: var(--m-surface-100);
+  --m-select-option-selected-background: var(--m-surface-100);
+  --m-select-option-selected-color: var(--m-primary-500);
+  --m-select-empty-color: var(--m-surface-500);
+}
+
 :host {
   position: relative;
   display: inline-flex;
   align-items: center;
   min-width: 0;
   max-width: 100%;
-  min-height: var(--m-select-height, var(--m-input-height));
-  border: 1px solid var(--m-surface-200);
-  border-radius: var(--m-card-radius);
-  background: var(--m-surface-0);
-  color: var(--m-surface-700);
-  font-size: var(--m-select-font-size, 1rem);
+  min-height: var(--m-select-height);
+  border: 1px solid var(--m-select-border-color);
+  border-radius: var(--m-select-radius);
+  background: var(--m-select-background);
+  color: var(--m-select-color);
+  font-size: var(--m-select-font-size);
   transition:
     border-color 0.15s,
     box-shadow 0.15s;
 }
 
 :host(:hover:not(.disabled)) {
-  border-color: var(--m-surface-400);
+  border-color: var(--m-select-hover-border-color);
 }
 
 :host(:focus-within),
 :host(.open) {
-  border-color: var(--m-primary-500);
+  border-color: var(--m-select-focus-border-color);
 }
 
 :host(.fluid) {
@@ -32,7 +73,7 @@
 
 :host(.disabled) {
   opacity: 0.6;
-  background: var(--m-surface-100);
+  background: var(--m-select-disabled-background);
 }
 
 // The whole field opens the list, the clear button and chevron sit on its right
@@ -42,7 +83,7 @@
   align-items: center;
   align-self: stretch;
   min-width: 0;
-  padding: 0.375rem 0 0.375rem 0.75rem;
+  padding: var(--m-select-padding);
   border: none;
   background: none;
   color: inherit;
@@ -70,7 +111,7 @@
   display: inline-block;
   min-height: 1em;
   vertical-align: middle;
-  color: var(--m-surface-700);
+  color: var(--m-select-placeholder-color);
   opacity: 0.5;
   cursor: default;
 }
@@ -78,7 +119,7 @@
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--m-select-chip-gap);
   min-width: 0;
 }
 
@@ -87,21 +128,21 @@
   align-items: center;
   gap: 6px;
   max-width: 100%;
-  padding: 2px 8px;
-  border-radius: var(--m-tags-radius);
-  background: var(--m-surface-100);
-  color: var(--m-surface-700);
-  font-size: 0.85em;
+  padding: var(--m-select-chip-padding);
+  border-radius: var(--m-select-chip-radius);
+  background: var(--m-select-chip-background);
+  color: var(--m-select-chip-color);
+  font-size: var(--m-select-chip-font-size);
   white-space: nowrap;
 }
 
 .chip-remove {
   font-size: 0.65rem;
-  color: var(--m-surface-500);
+  color: var(--m-select-icon-color);
   cursor: pointer;
 
   &:hover {
-    color: var(--m-surface-800);
+    color: var(--m-select-icon-hover-color);
   }
 }
 
@@ -112,28 +153,28 @@
   height: 1.75rem;
   padding: 0;
   border: none;
-  border-radius: var(--m-icon-radius);
+  border-radius: var(--m-input-radius);
   background: none;
-  color: var(--m-surface-500);
+  color: var(--m-select-icon-color);
   cursor: pointer;
 
   i {
-    font-size: 0.75rem;
+    font-size: var(--m-select-icon-size);
   }
 
   &:hover {
-    color: var(--m-surface-800);
+    color: var(--m-select-icon-hover-color);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--m-primary-500);
+    outline: 2px solid var(--m-select-focus-border-color);
   }
 }
 
 .chevron {
-  padding: 0 0.75rem 0 0.5rem;
-  font-size: 0.75rem;
-  color: var(--m-surface-500);
+  padding: 0 0.5rem 0 0.5rem;
+  font-size: var(--m-select-icon-size);
+  color: var(--m-select-icon-color);
   cursor: pointer;
   transition: transform 0.15s;
 
@@ -149,7 +190,7 @@
 /* List, in the popover */
 
 .select-popover {
-  --m-popover-padding: 4px;
+  --m-popover-padding: var(--m-select-list-padding);
 }
 
 .search {
@@ -162,50 +203,58 @@
     left: 10px;
     transform: translateY(-50%);
     font-size: 0.8rem;
-    color: var(--m-surface-500);
+    color: var(--m-select-icon-color);
   }
 
   input {
     width: 100%;
-    height: 2.25rem;
+    height: var(--m-select-search-height);
     padding: 0 10px 0 30px;
-    border: 1px solid var(--m-surface-200);
-    border-radius: calc(var(--m-input-radius) - 4px);
-    background: var(--m-surface-0);
+    border: 1px solid var(--m-select-border-color);
+    border-radius: var(--m-select-option-radius);
+    background: var(--m-select-background);
     color: inherit;
     font: inherit;
-    font-size: 0.9rem;
+    font-size: var(--m-select-search-font-size);
 
     &:focus {
       outline: none;
-      border-color: var(--m-primary-500);
+      border-color: var(--m-select-focus-border-color);
     }
   }
 }
 
 .list {
-  max-height: 15rem;
+  width: var(--m-select-list-width);
+  max-width: calc(100vw - 2rem);
+  max-height: var(--m-select-list-max-height);
   margin: 0;
   padding: 0;
-  overflow-y: auto;
+  overflow: hidden auto;
   list-style: none;
+
+  // Keeps its width when longer options are drawn
+  &.lazy {
+    contain: inline-size;
+  }
 }
 
 .option {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 0.5rem 0.75rem;
-  border-radius: calc(var(--m-input-radius) - 4px);
-  font-size: var(--m-select-font-size, 1rem);
+  gap: var(--m-select-option-gap);
+  padding: var(--m-select-option-padding);
+  border-radius: var(--m-select-option-radius);
+  font-size: var(--m-select-option-font-size);
   cursor: pointer;
 
   &.active {
-    background: var(--m-surface-100);
+    background: var(--m-select-option-active-background);
   }
 
   &.selected {
-    color: var(--m-primary-500);
+    background: var(--m-select-option-selected-background);
+    color: var(--m-select-option-selected-color);
     font-weight: 600;
   }
 }
@@ -236,14 +285,14 @@
   }
 
   .selected & {
-    border-color: var(--m-primary-500);
-    background: var(--m-primary-500);
-    color: var(--m-surface-0);
+    border-color: var(--m-select-option-selected-color);
+    background: var(--m-select-option-selected-color);
+    color: var(--m-primary-contrast-color);
   }
 }
 
 .empty {
-  padding: 0.5rem 0.75rem;
-  color: var(--m-surface-500);
-  font-size: 0.9rem;
+  padding: var(--m-select-option-padding);
+  color: var(--m-select-empty-color);
+  font-size: var(--m-select-option-font-size);
 }

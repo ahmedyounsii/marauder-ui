@@ -1,0 +1,151 @@
+@use '../../shared/field/field' as *;
+
+// Defaults of the variables. :where() keeps them weak: any rule on m-timepicker overrides them
+:where(:host) {
+  --m-timepicker-padding: 0.5rem 0.75rem;
+  --m-timepicker-font-size: 14px;
+  --m-timepicker-height: var(--m-input-height, 38px);
+  --m-timepicker-background: var(--m-surface-0);
+  --m-timepicker-color: var(--m-surface-700);
+  --m-timepicker-border-color: var(--m-surface-200);
+  --m-timepicker-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  --m-timepicker-placeholder-color: var(--m-surface-500);
+  --m-timepicker-hover-border-color: var(--m-surface-400);
+  --m-timepicker-focus-border-color: var(--m-primary-500);
+  --m-timepicker-invalid-color: var(--m-red-400);
+  --m-timepicker-disabled-background: var(--m-surface-200);
+  --m-timepicker-disabled-color: var(--m-surface-500);
+  --m-timepicker-readonly-background: var(--m-surface-100);
+  --m-timepicker-radius: var(--m-input-radius);
+  --m-timepicker-icon-color: var(--m-surface-400);
+
+  /* Panel */
+  /* Smallest width of the hours and of the minutes */
+  --m-timepicker-part-width: 4.25rem;
+}
+
+:host {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  width: 10rem;
+}
+
+:host(.fluid) {
+  display: flex;
+  width: 100%;
+}
+
+input {
+  @include field('timepicker');
+
+  width: 100%;
+  height: var(--m-timepicker-height);
+  // Room for the clock icon on the start side, the buttons on the end side
+  padding-inline: 2.5rem 4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+:host(.invalid) input:enabled,
+:host(.ng-invalid.ng-dirty) input:enabled {
+  @include field-invalid('timepicker');
+}
+
+.field-icon {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  font-size: 1rem;
+  color: var(--m-timepicker-icon-color);
+  pointer-events: none;
+}
+
+// Clear and chevron, on the end side of the field
+.actions {
+  position: absolute;
+  inset-inline-end: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--m-input-radius);
+  background: none;
+  color: var(--m-timepicker-icon-color);
+  cursor: pointer;
+
+  &:hover:enabled {
+    color: var(--m-surface-800);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-timepicker-focus-border-color);
+  }
+
+  i {
+    font-size: 0.75rem;
+  }
+}
+
+/* Panel, in the popover */
+
+.parts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+// They share the width of the panel
+.part {
+  flex: 1 1 var(--m-timepicker-part-width);
+  width: var(--m-timepicker-part-width);
+}
+
+.separator {
+  color: var(--m-surface-700);
+  font-weight: 600;
+}
+
+.periods {
+  margin-bottom: 8px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: var(--m-global-border);
+}
+
+.text-button {
+  padding: 4px 8px;
+  border: none;
+  border-radius: var(--m-input-radius);
+  background: none;
+  color: var(--m-primary-500);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--m-surface-100);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-timepicker-focus-border-color);
+  }
+}

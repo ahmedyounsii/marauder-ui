@@ -4,13 +4,15 @@ export interface AppToast {
   type: 'success' | 'error' | 'warn' | 'info';
   title?: string;
   message: string;
+  // Icon classes, in place of the one of the type
   icon?: string;
+  // Picture url, in place of the icon
   image?: string | null;
   // Where "View" leads
   link?: { commands: string[]; queryParams?: Record<string, string> };
 }
 
-// The m-wide toast (m-toast in app.component.html): one at a time, the newest replacing the
+// The app-wide toast (m-toast, mounted once in the app root): one at a time, the newest replacing the
 // one shown, hidden after a few seconds
 @Injectable({ providedIn: 'root' })
 export class ToastService {

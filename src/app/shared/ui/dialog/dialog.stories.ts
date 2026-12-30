@@ -1,5 +1,7 @@
 import { FormsModule } from '@angular/forms';
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
+import { ButtonComponent } from '../../../components/button/button.component';
+import { InputComponent } from '../../../components/input/input.component';
 import { SelectComponent } from '../../../components/select/select.component';
 import { DialogComponent } from './dialog.component';
 
@@ -14,7 +16,7 @@ type DialogArgs = {
 const meta: Meta<DialogArgs> = {
   title: 'Overlays/Dialog',
   component: DialogComponent,
-  decorators: [moduleMetadata({ imports: [DialogComponent, SelectComponent, FormsModule] })],
+  decorators: [moduleMetadata({ imports: [ButtonComponent, DialogComponent, InputComponent, SelectComponent, FormsModule] })],
   // In its own frame on the docs page: an open dialog covers the whole document
   parameters: { docs: { story: { inline: false, height: '420px' } } },
   args: {
@@ -27,12 +29,12 @@ const meta: Meta<DialogArgs> = {
   render: (args) => ({
     props: args,
     template: `
-      <button type="button" class="m-btn" (click)="open = true"><span>Ouvrir la fenêtre</span></button>
+      <m-button (click)="open = true">Ouvrir la fenêtre</m-button>
       <m-dialog [(open)]="open" [header]="header" [width]="width" [closable]="closable" [dismissableMask]="dismissableMask">
         <p>Votre design sera visible par tous les visiteurs de la boutique.</p>
         <div dialogFooter class="dialog-actions">
-          <button type="button" class="m-btn m-btn-xs m-btn-secondary m-btn-text" (click)="open = false"><span>Annuler</span></button>
-          <button type="button" class="m-btn m-btn-xs" (click)="open = false"><span>Partager</span></button>
+          <m-button severity="secondary" variant="text" size="xs" (click)="open = false">Annuler</m-button>
+          <m-button size="xs" (click)="open = false">Partager</m-button>
         </div>
       </m-dialog>`,
   }),
@@ -49,17 +51,17 @@ export const WithForm: Story = {
   render: (args) => ({
     props: { ...args, name: 'Vintage car', category: null, categories: ['Anime', 'Musique', 'Voitures', 'Films'] },
     template: `
-      <button type="button" class="m-btn" (click)="open = true"><span>Modifier</span></button>
+      <m-button (click)="open = true">Modifier</m-button>
       <m-dialog [(open)]="open" [header]="header" [width]="width" [closable]="closable" [dismissableMask]="dismissableMask">
         <div style="display:grid;gap:6px">
           <label for="design-name">Nom</label>
-          <input id="design-name" class="m-input m-input-fluid" [(ngModel)]="name" />
+          <m-input inputId="design-name" fluid [(ngModel)]="name" />
           <label for="design-category" style="margin-top:8px">Catégorie</label>
           <m-select inputId="design-category" [fluid]="true" [options]="categories" placeholder="Choisir une catégorie" [(ngModel)]="category" />
         </div>
         <div dialogFooter class="dialog-actions">
-          <button type="button" class="m-btn m-btn-xs m-btn-secondary m-btn-text" (click)="open = false"><span>Annuler</span></button>
-          <button type="button" class="m-btn m-btn-xs" (click)="open = false"><span>Enregistrer</span></button>
+          <m-button severity="secondary" variant="text" size="xs" (click)="open = false">Annuler</m-button>
+          <m-button size="xs" (click)="open = false">Enregistrer</m-button>
         </div>
       </m-dialog>`,
   }),
@@ -70,11 +72,11 @@ export const LongContent: Story = {
   render: (args) => ({
     props: { ...args, lines: Array.from({ length: 40 }, (_, i) => i + 1) },
     template: `
-      <button type="button" class="m-btn" (click)="open = true"><span>Ouvrir</span></button>
+      <m-button (click)="open = true">Ouvrir</m-button>
       <m-dialog [(open)]="open" [header]="header" [width]="width">
         @for (line of lines; track line) { <p>Article {{ line }} : exemple de contenu qui défile.</p> }
         <div dialogFooter class="dialog-actions">
-          <button type="button" class="m-btn m-btn-xs" (click)="open = false"><span>J'ai compris</span></button>
+          <m-button size="xs" (click)="open = false">J'ai compris</m-button>
         </div>
       </m-dialog>`,
   }),

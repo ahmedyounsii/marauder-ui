@@ -1,38 +1,40 @@
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
-  Input,
-  Output,
+  computed,
+  input,
+  model,
+  numberAttribute,
 } from '@angular/core';
 
-// Native range input: a thick track filled up to the value, a ring handle in the primary color
+// Native range input: a thick track filled up to the value, a ring handle in the primary color.
+// The arrows, Page Up / Down, Home and End move it, as any native range input.
 @Component({
     selector: 'm-slider',
     templateUrl: './slider.component.html',
-    styleUrl: './slider.component.scss',
+    styleUrls: ['../../shared/base.scss', './slider.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
     host: {
-      '[style.--m-slider-fill]': 'fill + "%"',
+      '[style.--m-slider-fill]': 'fill() + "%"',
     }
 })
 export class SliderComponent {
-  @Input() value = 0;
-  @Input() min = 0;
-  @Input() max = 100;
-  @Input() step = 1;
-  @Input() ariaLabel = '';
-  @Input() disabled = false;
-  @Output() valueChange = new EventEmitter<number>();
+  readonly value = model(0);
+  readonly min = input(0, { transform: numberAttribute });
+  readonly max = input(100, { transform: numberAttribute });
+  readonly step = input(1, { transform: numberAttribute });
+  readonly ariaLabel = input('');
+  readonly disabled = input(false, { transform: booleanAttribute });
 
   // Filled part of the track, in percent
-  get fill(): number {
-    const range = this.max - this.min;
+  protected readonly fill = computed(() => {
+    const range = this.max() - this.min();
     if (range <= 0) return 0;
-    return Math.min(100, Math.max(0, ((this.value - this.min) / range) * 100));
-  }
+    return Math.min(100, Math.max(0, ((this.value() - this.min()) / range) * 100));
+  });
 
   onInput(event: Event) {
-    this.valueChange.emit(+(event.target as HTMLInputElement).value);
+    this.value.set(+(event.target as HTMLInputElement).value);
   }
 }

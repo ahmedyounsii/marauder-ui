@@ -1,4 +1,5 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
+import { ButtonComponent } from '../button/button.component';
 import { BottomDrawerComponent } from './bottom-drawer.component';
 
 type BottomDrawerArgs = {
@@ -11,19 +12,19 @@ type BottomDrawerArgs = {
 const meta: Meta<BottomDrawerArgs> = {
   title: 'Overlays/BottomDrawer',
   component: BottomDrawerComponent,
-  decorators: [moduleMetadata({ imports: [BottomDrawerComponent] })],
+  decorators: [moduleMetadata({ imports: [BottomDrawerComponent, ButtonComponent] })],
   parameters: { docs: { story: { inline: false, height: '420px' } } },
   args: { open: false, mobileOnly: false, closeOnEscape: true, blockScroll: true },
   render: (args) => ({
     props: args,
     template: `
-      <button type="button" class="m-btn" (click)="open = true"><span>Ouvrir les filtres</span></button>
+      <m-button (click)="open = true">Ouvrir les filtres</m-button>
       @if (open) {
         <m-bottom-drawer #drawer ariaLabel="Filtres" [mobileOnly]="mobileOnly" [closeOnEscape]="closeOnEscape"
           [blockScroll]="blockScroll" (doClose)="open = false">
           <strong drawerHeader style="display:block;padding-bottom:10px">Filtres</strong>
           <p style="padding-bottom:16px">Glissez la poignée vers le bas pour fermer.</p>
-          <button drawerFooter type="button" class="m-btn m-btn-block" (click)="drawer.close()"><span>Appliquer</span></button>
+          <m-button drawerFooter block (click)="drawer.close()">Appliquer</m-button>
         </m-bottom-drawer>
       }`,
   }),

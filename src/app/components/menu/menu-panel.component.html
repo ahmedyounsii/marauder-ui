@@ -1,0 +1,86 @@
+<div
+  #panel
+  class="panel"
+  popover="manual"
+  role="menu"
+  tabindex="-1"
+  [id]="panelId"
+  [class.open]="open()"
+  [class.positioned]="positioned()"
+  [attr.aria-label]="ariaLabel() || null"
+  (keydown)="onKeydown($event)"
+  (scroll)="onScroll()"
+>
+  @if (open()) {
+    @for (item of items(); track $index; let i = $index) {
+      @if (item.separator) {
+        <div class="separator" role="separator"></div>
+      } @else {
+        @if (item.href && !item.disabled && !item.items?.length) {
+          <a
+            #element
+            class="item"
+            tabindex="-1"
+            role="menuitem"
+            [class.danger]="item.danger"
+            [href]="item.href"
+            [attr.target]="item.target || null"
+            [attr.rel]="item.target === '_blank' ? 'noopener' : null"
+            [attr.data-index]="i"
+            (click)="onClick(item, i, $event)"
+            (pointerenter)="onEnter(i, $event)"
+          >
+            @if (item.icon) {
+              <i class="icon {{ item.icon }}" aria-hidden="true"></i>
+            }
+            <span class="label">{{ item.label | mTranslate }}</span>
+            @if (item.shortcut) {
+              <kbd aria-hidden="true">{{ item.shortcut }}</kbd>
+            }
+          </a>
+        } @else {
+          <button
+            #element
+            type="button"
+            class="item"
+            tabindex="-1"
+            [class.danger]="item.danger"
+            [class.opened]="opened() === i"
+            [attr.role]="item.checked === undefined ? 'menuitem' : 'menuitemcheckbox'"
+            [attr.aria-checked]="item.checked ?? null"
+            [attr.aria-disabled]="item.disabled || null"
+            [attr.aria-haspopup]="item.items?.length ? 'menu' : null"
+            [attr.aria-expanded]="item.items?.length ? opened() === i : null"
+            [attr.aria-keyshortcuts]="item.shortcut || null"
+            [attr.data-index]="i"
+            (click)="onClick(item, i, $event)"
+            (pointerenter)="onEnter(i, $event)"
+          >
+            @if (item.checked !== undefined) {
+              <i class="icon mi mi-tick" [class.off]="!item.checked" aria-hidden="true"></i>
+            }
+            @if (item.icon) {
+              <i class="icon {{ item.icon }}" aria-hidden="true"></i>
+            }
+            <span class="label">{{ item.label | mTranslate }}</span>
+            @if (item.shortcut) {
+              <kbd aria-hidden="true">{{ item.shortcut }}</kbd>
+            }
+            @if (item.items?.length) {
+              <i class="arrow mi mi-chevron-right" aria-hidden="true"></i>
+            }
+          </button>
+        }
+        @if (item.items?.length) {
+          <m-menu-panel
+            [items]="item.items!"
+            [ariaLabel]="item.label | mTranslate"
+            (picked)="picked.emit($event)"
+            (left)="leaveSubmenu(i)"
+            (pointerenter)="onSubmenuEnter()"
+          />
+        }
+      }
+    }
+  }
+</div>

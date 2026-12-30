@@ -1,7 +1,16 @@
-// Size can be overridden by the parent: --m-checkbox-size
-:host {
-  --m-checkbox-size: 1.125rem;
+// Defaults of the variables. :where() keeps them weak: any rule on m-checkbox overrides them
+:where(:host) {
+  --m-checkbox-size: 1.25rem;
+  --m-checkbox-radius: var(--m-input-radius);
+  --m-checkbox-background: var(--m-surface-0);
+  --m-checkbox-border-color: var(--m-surface-300);
+  --m-checkbox-checked-background: var(--m-primary-500);
+  --m-checkbox-checked-hover-background: var(--m-primary-600);
+  --m-checkbox-mark-color: var(--m-primary-contrast-color);
+  --m-checkbox-mark-size: calc(var(--m-checkbox-size) * 0.58);
+}
 
+:host {
   position: relative;
   display: inline-grid;
   flex-shrink: 0;
@@ -16,9 +25,9 @@ input {
   width: 100%;
   height: 100%;
   margin: 0;
-  border: 1px solid var(--m-surface-300);
-  border-radius: var(--m-input-radius);
-  background: var(--m-surface-0);
+  border: 1px solid var(--m-checkbox-border-color);
+  border-radius: var(--m-checkbox-radius);
+  background: var(--m-checkbox-background);
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
@@ -27,22 +36,22 @@ input {
     border-color 0.15s;
 
   &:hover:not(:disabled) {
-    border-color: var(--m-primary-500);
+    border-color: var(--m-checkbox-checked-background);
   }
 
   &:checked,
   &:indeterminate {
-    border-color: var(--m-primary-500);
-    background: var(--m-primary-500);
+    border-color: var(--m-checkbox-checked-background);
+    background: var(--m-checkbox-checked-background);
 
     &:hover:not(:disabled) {
-      border-color: var(--m-primary-600);
-      background: var(--m-primary-600);
+      border-color: var(--m-checkbox-checked-hover-background);
+      background: var(--m-checkbox-checked-hover-background);
     }
   }
 
   &:focus-visible {
-    outline: 2px solid var(--m-primary-500);
+    outline: 2px solid var(--m-checkbox-checked-background);
     outline-offset: 2px;
   }
 
@@ -57,12 +66,12 @@ input {
   // Above the box when disabled too (its opacity makes a stacking context)
   position: relative;
   grid-area: 1 / 1;
-  color: var(--m-surface-0);
+  color: var(--m-checkbox-mark-color);
   pointer-events: none;
 }
 
 i.mark {
-  font-size: calc(var(--m-checkbox-size) * 0.58);
+  font-size: var(--m-checkbox-mark-size);
   font-weight: 700;
 }
 

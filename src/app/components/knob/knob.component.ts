@@ -21,7 +21,6 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 // Round dial to pick a number: drag around it, click on it, or use the keyboard (arrows,
 // Page up / down for 10 steps, Home / End). Works with [(ngModel)] / forms or [(value)].
 // With a negative min, the colored arc starts at 0.
-// Colors can be overridden by the parent: --m-knob-color, --m-knob-track-bg, --m-knob-text-color
 @Component({
   selector: 'm-knob',
   template: `
@@ -40,7 +39,7 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
       }
     </svg>
   `,
-  styleUrl: './knob.component.scss',
+  styleUrls: ['../../shared/base.scss', './knob.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [
     {

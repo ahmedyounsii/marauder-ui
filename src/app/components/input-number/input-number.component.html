@@ -1,18 +1,40 @@
 <input
   #input
   type="text"
+  role="spinbutton"
   inputmode="decimal"
   autocomplete="off"
-  class="m-input"
-  [class]="inputClass"
-  [attr.id]="inputId || null"
-  [attr.aria-label]="ariaLabel || null"
-  [attr.aria-valuemin]="min ?? null"
-  [attr.aria-valuemax]="max ?? null"
-  [placeholder]="placeholder"
-  [disabled]="disabled"
+  [class]="inputClass()"
+  [attr.id]="inputId() || null"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-valuemin]="min() ?? null"
+  [attr.aria-valuemax]="max() ?? null"
+  [attr.aria-valuenow]="value()"
+  [attr.aria-valuetext]="valueText()"
+  [placeholder]="placeholder()"
+  [disabled]="isDisabled()"
   (focus)="onFocus()"
   (input)="onInput()"
   (blur)="onBlur()"
   (keydown)="onKeydown($event)"
 />
+@if (showArrows()) {
+  <!-- Pointer only: the arrow keys do the same -->
+  <span class="arrows" aria-hidden="true">
+    @for (up of [true, false]; track up) {
+      <button
+        type="button"
+        tabindex="-1"
+        [disabled]="up ? !canStepUp() : !canStepDown()"
+        (mousedown)="$event.preventDefault()"
+        (pointerdown)="hold($event, up ? 1 : -1)"
+        (pointerup)="release()"
+        (pointerleave)="release()"
+        (pointercancel)="release()"
+        (contextmenu)="$event.preventDefault()"
+      >
+        <i [class]="up ? 'mi mi-chevron-up' : 'mi mi-chevron-down'"></i>
+      </button>
+    }
+  </span>
+}

@@ -15,7 +15,9 @@ import {
   DOCUMENT
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { TranslatePipe } from '@ngx-translate/core';
+import { trapTab } from '../../shared/a11y/keyboard';
+import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
+import { ButtonComponent } from '../button/button.component';
 
 // Shown drawers, last one on top: only the top one reacts to Escape
 const openDrawers: DrawerComponent[] = [];
@@ -23,13 +25,14 @@ const openDrawers: DrawerComponent[] = [];
 let scrollLocks = 0;
 
 // Side drawer: slides in from the left or right, closes on its close button, backdrop and Escape.
+// Modal: the focus moves into it, Tab stays inside, and the focus goes back to the opener.
 // Mount it with @if and unmount it on (doClose); call close() to dismiss it with the animation.
 // Slots: [drawerHeader] (next to the close button), default body, [drawerFooter] (sticks under the body).
 @Component({
   selector: 'm-drawer',
-  imports: [TranslatePipe],
+  imports: [UiTranslatePipe, ButtonComponent],
   templateUrl: './drawer.component.html',
-  styleUrl: './drawer.component.scss',
+  styleUrls: ['../../shared/base.scss', './drawer.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.left]': "position() === 'left'",
@@ -87,5 +90,9 @@ export class DrawerComponent implements OnInit, OnDestroy {
 
   onEscape() {
     if (this.closeOnEscape() && openDrawers.at(-1) === this) this.close();
+  }
+
+  onKeydown(event: KeyboardEvent) {
+    trapTab(event, this.panel().nativeElement);
   }
 }

@@ -1,0 +1,68 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-currency overrides them
+:where(:host) {
+  --m-currency-gap: 8px;
+  --m-currency-font-size: 14px;
+  --m-currency-font-weight: 500;
+  --m-currency-color: currentColor;
+  --m-currency-code-color: var(--m-surface-600);
+  --m-currency-icon-size: 22px;
+  --m-currency-icon-missing-background: var(--m-surface-200);
+}
+
+// Sizes (md: above)
+:where(:host(.size-xs)) {
+  --m-currency-gap: 6px;
+  --m-currency-font-size: 12px;
+  --m-currency-icon-size: 16px;
+}
+
+:where(:host(.size-sm)) {
+  --m-currency-gap: 6px;
+  --m-currency-font-size: 13px;
+  --m-currency-icon-size: 18px;
+}
+
+:where(:host(.size-lg)) {
+  --m-currency-gap: 10px;
+  --m-currency-font-size: 16px;
+  --m-currency-icon-size: 28px;
+}
+
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--m-currency-gap);
+  // A long name is cut, not what is next to it
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--m-currency-font-size);
+  line-height: 1.4;
+  color: var(--m-currency-color);
+  vertical-align: middle;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: var(--m-currency-icon-size);
+  height: var(--m-currency-icon-size);
+}
+
+span.icon {
+  border-radius: 50%;
+  background: var(--m-currency-icon-missing-background);
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--m-currency-font-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code {
+  flex-shrink: 0;
+  font-size: 0.85em;
+  font-weight: var(--m-currency-font-weight);
+  color: var(--m-currency-code-color);
+}

@@ -1,0 +1,107 @@
+<i class="mi mi-clock-1 field-icon" aria-hidden="true"></i>
+<input
+  #field
+  type="text"
+  autocomplete="off"
+  inputmode="numeric"
+  [attr.id]="inputId() || null"
+  [attr.aria-label]="ariaLabel() || (inputId() ? null : ('timepicker.label' | mTranslate))"
+  [attr.aria-invalid]="invalid() || null"
+  [placeholder]="placeholder() || defaultPlaceholder()"
+  [value]="text()"
+  [disabled]="isDisabled()"
+  (input)="onInput($event)"
+  (blur)="onBlur()"
+  (keydown)="onFieldKeydown($event)"
+/>
+<span class="actions">
+  @if (showClear() && value() && !isDisabled()) {
+    <button
+      type="button"
+      class="icon-button"
+      [attr.aria-label]="'common.clear' | mTranslate"
+      (click)="clear()"
+    >
+      <i class="mi mi-close" aria-hidden="true"></i>
+    </button>
+  }
+  <button
+    type="button"
+    class="icon-button"
+    aria-haspopup="dialog"
+    [attr.aria-expanded]="popover().open()"
+    [attr.aria-label]="'timepicker.open' | mTranslate"
+    [disabled]="isDisabled()"
+    (click)="toggleList()"
+  >
+    <i class="mi mi-chevron-down chevron" aria-hidden="true"></i>
+  </button>
+</span>
+
+<m-popover [autoFocus]="false" [offset]="4" (closed)="onClosed()">
+  <div class="time-panel" role="dialog" [attr.aria-label]="'timepicker.label' | mTranslate">
+    @if (twelve()) {
+      <m-selectbutton
+        class="periods"
+        fluid
+        [ariaLabel]="'timepicker.period' | mTranslate"
+        [options]="periods()"
+        [value]="period()"
+        (valueChange)="pickPeriod($event)"
+      />
+    }
+    <div class="parts">
+      <m-input-number
+        #hoursPart
+        class="part"
+        showArrows
+        loop
+        strictMax
+        [minIntegerDigits]="twelve() ? 1 : 2"
+        [maxFractionDigits]="0"
+        [min]="hourLimits().min"
+        [max]="hourLimits().max"
+        [step]="1"
+        [ariaLabel]="'timepicker.hours' | mTranslate"
+        [placeholder]="'timepicker.hour' | mTranslate"
+        [ngModel]="hour()"
+        (ngModelChange)="pickHour($event, hoursPart)"
+        (beforeinput)="typing = true"
+        (input)="typing = false"
+        (focusin)="selectPart($event)"
+        (focusout)="hoursPart.writeValue(hour())"
+        (keydown.enter)="onPartEnter($event)"
+      />
+      <span class="separator" aria-hidden="true">:</span>
+      <m-input-number
+        #minutesPart
+        class="part"
+        showArrows
+        loop
+        strictMax
+        [minIntegerDigits]="2"
+        [maxFractionDigits]="0"
+        [min]="minuteLimits().min"
+        [max]="minuteLimits().max"
+        [step]="step()"
+        [ariaLabel]="'timepicker.minutes' | mTranslate"
+        [placeholder]="'timepicker.minute' | mTranslate"
+        [ngModel]="minute()"
+        (ngModelChange)="pickMinute($event, minutesPart)"
+        (beforeinput)="typing = true"
+        (input)="typing = false"
+        (focusin)="selectPart($event)"
+        (focusout)="minutesPart.writeValue(minute())"
+        (keydown.enter)="onPartEnter($event)"
+      />
+    </div>
+    <div class="footer">
+      <button type="button" class="text-button" (click)="now()">
+        {{ 'timepicker.now' | mTranslate }}
+      </button>
+      <button type="button" class="text-button" (click)="close()">
+        {{ 'common.close' | mTranslate }}
+      </button>
+    </div>
+  </div>
+</m-popover>

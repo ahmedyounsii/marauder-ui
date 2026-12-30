@@ -1,0 +1,119 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-phone-input overrides them
+:where(:host) {
+  --m-phone-input-width: 280px;
+  --m-phone-input-height: var(--m-input-height, 38px);
+  --m-phone-input-padding: 0.5rem 0.75rem;
+  --m-phone-input-font-size: 14px;
+  --m-phone-input-radius: var(--m-input-radius);
+  --m-phone-input-background: var(--m-surface-0);
+  --m-phone-input-color: var(--m-surface-700);
+  --m-phone-input-border-color: var(--m-surface-200);
+  --m-phone-input-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  --m-phone-input-placeholder-color: var(--m-surface-500);
+  --m-phone-input-hover-border-color: var(--m-surface-400);
+  --m-phone-input-focus-border-color: var(--m-primary-500);
+  --m-phone-input-invalid-color: var(--m-red-400);
+  --m-phone-input-disabled-background: var(--m-surface-200);
+  --m-phone-input-disabled-color: var(--m-surface-500);
+
+  /* Dropdown of the dial codes */
+  --m-phone-input-dial-gap: 8px;
+  --m-phone-input-dial-color: var(--m-surface-600);
+  --m-phone-input-list-width: 300px;
+}
+
+:host {
+  display: inline-flex;
+  box-sizing: border-box;
+  width: var(--m-phone-input-width);
+  max-width: 100%;
+  height: var(--m-phone-input-height);
+  border: 1px solid var(--m-phone-input-border-color);
+  border-radius: var(--m-phone-input-radius);
+  background: var(--m-phone-input-background);
+  color: var(--m-phone-input-color);
+  font-size: var(--m-phone-input-font-size);
+  box-shadow: var(--m-phone-input-shadow);
+  vertical-align: middle;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+:host(.fluid) {
+  display: flex;
+  width: 100%;
+}
+
+:host(:hover:not(.disabled)) {
+  border-color: var(--m-phone-input-hover-border-color);
+}
+
+// .open: the dropdown, whose search is not in :focus-within
+:host(:focus-within:not(.disabled)),
+:host(:has(.open):not(.disabled)) {
+  border-color: var(--m-phone-input-focus-border-color);
+}
+
+:host(.invalid:not(.disabled)) {
+  border-color: var(--m-phone-input-invalid-color);
+}
+
+:host(.disabled) {
+  background: var(--m-phone-input-disabled-background);
+  color: var(--m-phone-input-disabled-color);
+}
+
+// The border is the one of the whole field
+m-select {
+  --m-select-height: 0;
+  --m-select-font-size: var(--m-phone-input-font-size);
+  --m-select-list-width: var(--m-phone-input-list-width);
+  --m-select-disabled-background: transparent;
+
+  flex-shrink: 0;
+  border: none;
+  border-inline-end: 1px solid var(--m-phone-input-border-color);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.selected {
+  display: flex;
+  align-items: center;
+  gap: var(--m-phone-input-dial-gap);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--m-phone-input-dial-gap);
+}
+
+.dial {
+  flex-shrink: 0;
+  color: var(--m-phone-input-dial-color);
+
+  // Selected country: the color of its name
+  .current & {
+    color: inherit;
+  }
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--m-phone-input-padding);
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+
+  &::placeholder {
+    color: var(--m-phone-input-placeholder-color);
+  }
+}

@@ -1,0 +1,42 @@
+/* Text color classes, following the selected palettes and the dark mode:
+   text-<shade> = --m-surface-<shade>, text-primary-<shade> = --m-primary-<shade>,
+   text-primary = --m-primary-color (the color of the filled primary elements). */
+$shades: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950;
+
+// !important: a utility class wins over the component's own styles
+.text-0 {
+  color: var(--m-surface-0) !important;
+}
+@each $shade in $shades {
+  .text-#{$shade} {
+    color: var(--m-surface-#{$shade}) !important;
+  }
+}
+
+.text-primary {
+  color: var(--m-primary-color) !important;
+}
+@each $shade in $shades {
+  .text-primary-#{$shade} {
+    color: var(--m-primary-#{$shade}) !important;
+  }
+}
+
+// Same classes on hover: hover:text-100, hover:text-primary... Only with a mouse: on touch screens
+// the hover would stay after a tap.
+@media (hover: hover) {
+  .hover\:text-0:hover {
+    color: var(--m-surface-0) !important;
+  }
+  .hover\:text-primary:hover {
+    color: var(--m-primary-color) !important;
+  }
+  @each $shade in $shades {
+    .hover\:text-#{$shade}:hover {
+      color: var(--m-surface-#{$shade}) !important;
+    }
+    .hover\:text-primary-#{$shade}:hover {
+      color: var(--m-primary-#{$shade}) !important;
+    }
+  }
+}

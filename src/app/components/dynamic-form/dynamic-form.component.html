@@ -1,0 +1,328 @@
+<form
+  novalidate
+  [class.horizontal]="layout() === 'horizontal'"
+  [attr.aria-label]="ariaLabel() | mTranslate"
+  [style.--columns]="columns()"
+  (submit)="onSubmit($event)"
+>
+  @for (view of views(); track view.field.name) {
+    @let field = view.field;
+    @let id = view.id;
+    @let control = this.control(field.name);
+    @let label = field.label ?? '' | mTranslate;
+    @let placeholder = field.placeholder ?? '' | mTranslate;
+    @let error = errorOf(field);
+    @let describedBy = error || field.hint ? id + '-help' : '';
+
+    <div
+      class="field"
+      [class.invalid]="error"
+      [attr.data-field]="field.name"
+      [style.--span]="field.span ?? 1"
+    >
+      @if (label) {
+        @switch (field.type) {
+          @case ('checkbox') {}
+          @case ('switch') {}
+          @case ('radio') {
+            <span class="label" [id]="id + '-label'">
+              {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
+            </span>
+          }
+          @case ('selectbutton') {
+            <span class="label">
+              {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
+            </span>
+          }
+          @case ('slider') {
+            <span class="label">
+              {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
+              <span class="value">{{ control.value }}</span>
+            </span>
+          }
+          @case ('knob') {
+            <span class="label">
+              {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
+            </span>
+          }
+          @case ('rating') {
+            <span class="label">
+              {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
+            </span>
+          }
+          @default {
+            <label class="label" [for]="id">
+              {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
+            </label>
+          }
+        }
+      }
+
+      @switch (field.type) {
+        @case ('textarea') {
+          <m-textarea
+            fluid
+            [formControl]="control"
+            [inputId]="id"
+            [name]="field.name"
+            [placeholder]="placeholder"
+            [rows]="field.rows ?? 3"
+            [autoresize]="field.autoresize"
+            [maxlength]="field.maxLength ?? null"
+            [required]="view.required"
+            [invalid]="!!error"
+            [describedBy]="describedBy"
+          />
+        }
+        @case ('password') {
+          <m-password
+            fluid
+            toggleMask
+            [formControl]="control"
+            [inputId]="id"
+            [placeholder]="placeholder"
+            [feedback]="field.feedback"
+            [autocomplete]="
+              field.autocomplete ?? (field.feedback ? 'new-password' : 'current-password')
+            "
+          />
+        }
+        @case ('number') {
+          <m-input-number
+            fluid
+            [formControl]="control"
+            [inputId]="id"
+            [placeholder]="placeholder"
+            [min]="field.min"
+            [max]="field.max"
+            [step]="field.step ?? 1"
+            [prefix]="field.prefix ?? ''"
+            [suffix]="field.suffix ?? ''"
+            [maxFractionDigits]="field.maxFractionDigits"
+            [showArrows]="field.showArrows"
+            [locale]="field.locale ?? 'en-US'"
+          />
+        }
+        @case ('mask') {
+          <m-input-mask
+            fluid
+            [formControl]="control"
+            [inputId]="id"
+            [name]="field.name"
+            [placeholder]="placeholder"
+            [mask]="field.mask"
+            [unmask]="field.unmask"
+            [icon]="field.icon ?? ''"
+            [required]="view.required"
+            [invalid]="!!error"
+            [describedBy]="describedBy"
+          />
+        }
+        @case ('phone') {
+          <m-phone-input
+            fluid
+            [formControl]="control"
+            [inputId]="id"
+            [name]="field.name"
+            [placeholder]="placeholder"
+            [country]="field.country ?? ''"
+            [codes]="field.codes ?? []"
+            [invalid]="!!error"
+          />
+        }
+        @case ('autocomplete') {
+          <m-autocomplete
+            fluid
+            [formControl]="control"
+            [inputId]="id"
+            [placeholder]="placeholder"
+            [options]="labelsOf(view.options)"
+            [forceSelection]="field.forceSelection"
+            [invalid]="!!error"
+          />
+        }
+        @case ('select') {
+          <m-select
+            fluid
+            optionLabel="label"
+            optionValue="value"
+            [formControl]="control"
+            [inputId]="id"
+            [placeholder]="placeholder"
+            [options]="view.options"
+            [multiple]="field.multiple"
+            [filter]="field.filter"
+            [showClear]="field.showClear"
+          />
+        }
+        @case ('country') {
+          <m-country-select
+            fluid
+            [formControl]="control"
+            [inputId]="id"
+            [placeholder]="placeholder"
+            [codes]="field.codes ?? []"
+          />
+        }
+        @case ('currency') {
+          <m-currency-select
+            fluid
+            [formControl]="control"
+            [inputId]="id"
+            [placeholder]="placeholder"
+            [codes]="field.codes ?? []"
+          />
+        }
+        @case ('date') {
+          <m-datepicker
+            fluid
+            [formControl]="control"
+            [inputId]="id"
+            [name]="field.name"
+            [placeholder]="placeholder"
+            [range]="field.range"
+            [dataType]="field.dataType ?? 'string'"
+            [min]="field.min ?? null"
+            [max]="field.max ?? null"
+            [disabledDays]="field.disabledDays ?? []"
+            [invalid]="!!error"
+          />
+        }
+        @case ('time') {
+          <m-timepicker
+            fluid
+            [formControl]="control"
+            [inputId]="id"
+            [placeholder]="placeholder"
+            [hourFormat]="field.hourFormat ?? '24'"
+            [step]="field.step ?? 5"
+            [min]="field.min ?? null"
+            [max]="field.max ?? null"
+            [invalid]="!!error"
+          />
+        }
+        @case ('file') {
+          <m-file-upload
+            [formControl]="control"
+            [inputId]="id"
+            [multiple]="field.multiple"
+            [accept]="field.accept ?? ''"
+            [maxFileSize]="field.maxFileSize ?? 0"
+            [maxFiles]="field.maxFiles ?? 0"
+            [preview]="field.preview"
+          />
+        }
+        @case ('checkbox') {
+          <label class="choice single">
+            <m-checkbox [formControl]="control" [inputId]="id" />
+            <span>
+              {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
+            </span>
+          </label>
+        }
+        @case ('switch') {
+          <label class="choice single">
+            <m-toggleswitch [formControl]="control" />
+            <span>
+              {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
+            </span>
+          </label>
+        }
+        @case ('radio') {
+          <div
+            class="choices"
+            role="radiogroup"
+            [attr.aria-labelledby]="label ? id + '-label' : null"
+            [attr.aria-required]="view.required || null"
+            [attr.aria-invalid]="!!error || null"
+            [attr.aria-describedby]="describedBy || null"
+          >
+            @for (option of view.options; track option.value) {
+              <label class="choice">
+                <m-radio [formControl]="control" [name]="id" [value]="option.value" />
+                {{ option.label | mTranslate }}
+              </label>
+            }
+          </div>
+        }
+        @case ('selectbutton') {
+          <m-selectbutton
+            [ariaLabel]="label"
+            [options]="view.options"
+            [disabled]="view.disabled"
+            [value]="control.value"
+            (valueChange)="pick(field.name, $event)"
+          />
+        }
+        @case ('slider') {
+          <m-slider
+            [ariaLabel]="label"
+            [min]="field.min ?? 0"
+            [max]="field.max ?? 100"
+            [step]="field.step ?? 1"
+            [disabled]="view.disabled"
+            [value]="control.value ?? 0"
+            (valueChange)="pick(field.name, $event)"
+          />
+        }
+        @case ('knob') {
+          <m-knob
+            [formControl]="control"
+            [ariaLabel]="label"
+            [min]="field.min ?? 0"
+            [max]="field.max ?? 100"
+            [step]="field.step ?? 1"
+            [prefix]="field.prefix ?? ''"
+            [suffix]="field.suffix ?? ''"
+          />
+        }
+        @case ('rating') {
+          <m-rating-stars
+            editable
+            size="lg"
+            [label]="label"
+            [disabled]="view.disabled"
+            [value]="control.value ?? 0"
+            (valueChange)="pick(field.name, $event)"
+          />
+        }
+        @default {
+          <m-input
+            fluid
+            [formControl]="control"
+            [type]="field.type"
+            [inputId]="id"
+            [name]="field.name"
+            [placeholder]="placeholder"
+            [icon]="field.icon ?? ''"
+            [autocomplete]="field.autocomplete ?? ''"
+            [maxlength]="field.maxLength ?? null"
+            [required]="view.required"
+            [invalid]="!!error"
+            [describedBy]="describedBy"
+          />
+        }
+      }
+
+      @if (error) {
+        <p class="error" role="alert" [id]="id + '-help'">{{ error }}</p>
+      } @else if (field.hint) {
+        <p class="hint" [id]="id + '-help'">{{ field.hint | mTranslate }}</p>
+      }
+    </div>
+  }
+
+  <div class="actions">
+    <ng-content select="[formActions]">
+      <m-button type="submit" [loading]="loading()" [disabled]="disabled()">{{
+        submitLabel() || 'common.save' | mTranslate
+      }}</m-button>
+    </ng-content>
+  </div>
+</form>
+
+<ng-template #star let-required="required">
+  @if (required) {
+    <span class="star" [title]="'form.required' | mTranslate">*</span>
+  }
+</ng-template>
