@@ -8,6 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "storybook": "ng run marauder-ui:storybook",
     "build-storybook": "ng run marauder-ui:build-storybook",
+    "test": "ng test --no-watch",
+    "test:a11y": "node scripts/check-a11y.mjs",
     "build:lib": "node scripts/build-lib.mjs"
   },
   "private": true,
@@ -28,10 +30,14 @@
     "@storybook/addon-a11y": "^11.1.0",
     "@storybook/addon-docs": "^11.1.0",
     "@storybook/angular-vite": "^11.1.0",
+    "@vitest/browser-playwright": "^5.1.2",
+    "axe-core": "^4.14.1",
     "ng-packagr": "^22.3.0",
+    "playwright": "^1.66.1",
     "prettier": "^3.8.1",
     "sass": "^1.108.2",
     "storybook": "^11.1.0",
-    "typescript": "~6.0.2"
+    "typescript": "~6.0.2",
+    "vitest": "^5.1.2"
   }
 }

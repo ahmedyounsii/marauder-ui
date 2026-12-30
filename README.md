@@ -18,6 +18,21 @@ npm start                # small demo page, http://localhost:4200
 npm run build-storybook  # static site in storybook-static/
 ```
 
+## Test
+
+```bash
+npx playwright install chromium  # once
+npm test                         # components in a real browser (*.spec.ts)
+npm run build-storybook
+npm run test:a11y                # every story with axe, in light and dark mode
+```
+
+`npm run test:a11y` fails on new problems only. The known ones are in `scripts/a11y-known.json`: take a line out once it is fixed. GitHub Actions runs all of it on each push.
+
+## Styles
+
+`src/styles/` has the files of the package: `core.scss` (needed), `reset.scss` and `utilities.scss` (optional). The components must look right without the reset, so each one starts with `shared/base.scss` in its `styleUrls`: add it to the new ones.
+
 The Storybook toolbar switches light / dark mode, the primary and surface palettes, and French / English.
 
 ## What's inside
@@ -73,6 +88,10 @@ For a single one: `<m-panel style="--m-panel-content-padding: 0">`. Set them on 
 1. Raise the version: `cd lib`, `npm version patch` (or `minor`, `major`), `cd ..`.
 2. `npm run build:lib` makes the package in `dist/ui`. It also lists every component in `src/public-api.ts`, new ones included.
 3. `npm publish ./dist/ui`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
 
 ## Differences from the original
 

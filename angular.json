@@ -94,6 +94,16 @@
           },
           "defaultConfiguration": "development"
         },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "buildTarget": "marauder-ui:build:development",
+            "tsConfig": "tsconfig.spec.json",
+            "runner": "vitest",
+            "browsers": ["ChromiumHeadless"],
+            "browserViewport": "1200x800"
+          }
+        },
         "storybook": {
           "builder": "@storybook/angular-vite:start-storybook",
           "options": {
