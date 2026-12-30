@@ -91,7 +91,7 @@ For a single one: `<m-panel style="--m-panel-content-padding: 0">`. Set them on 
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT for the code, see [LICENSE](LICENSE). It does not cover the icons: [Solar Icon Set](https://www.figma.com/community/file/1166831539721848736) by 480 Design, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Converted to a font, with some icons renamed. The fonts and flags keep their own licenses too, next to their files.
 
 ## Differences from the original
 

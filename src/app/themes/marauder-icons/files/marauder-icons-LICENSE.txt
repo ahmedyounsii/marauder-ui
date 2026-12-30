@@ -1,0 +1,15 @@
+marauder-icons (marauder-icons.woff, marauder-icons.woff2)
+
+The icons come from the Solar Icon Set by 480 Design:
+https://www.figma.com/community/file/1166831539721848736
+
+Copyright (C) 2024 by original authors @ fontello.com
+
+They are licensed under the Creative Commons Attribution 4.0 International
+license (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+The full text is at https://creativecommons.org/licenses/by/4.0/legalcode
+
+Changes: converted to a font with Fontello, some icons renamed, and the font
+renamed "marauder-icons". 480 Design does not endorse Marauder UI.
+
+The MIT license of Marauder UI does not apply to these icons.

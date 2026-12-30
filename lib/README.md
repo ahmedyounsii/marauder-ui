@@ -356,8 +356,10 @@ They have no effect on touch screens, where the hover would stay after a tap.
 
 ## License
 
-MIT.
+MIT for the code. The icons, fonts and flags keep their own licenses, below.
 
 ## Credits
+
+Icons: [Solar Icon Set](https://www.figma.com/community/file/1166831539721848736) by 480 Design, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Converted to a font, with some icons renamed.
 
 [Montserrat](https://github.com/JulietaUla/Montserrat) (OFL), [flag-icons](https://github.com/lipis/flag-icons) (MIT). Some currency symbols come from [Noto Sans](https://github.com/notofonts) (OFL). The phone formats come from [libphonenumber](https://github.com/google/libphonenumber) (Apache 2.0).
