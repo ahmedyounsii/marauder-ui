@@ -34,29 +34,29 @@ import { DialogComponent } from './shared/ui/dialog/dialog.component';
       <m-header-theme />
     </header>
     <main>
-      <label for="name">Nom du design</label>
-      <m-input inputId="name" fluid placeholder="Nom du design..." [(ngModel)]="name" />
-      <label for="category">Catégorie</label>
+      <label for="name">Design name</label>
+      <m-input inputId="name" fluid placeholder="Design name..." [(ngModel)]="name" />
+      <label for="category">Category</label>
       <m-select
         inputId="category"
-        placeholder="Choisir une catégorie"
+        placeholder="Choose a category"
         [fluid]="true"
         [options]="categories"
         [(ngModel)]="category"
       />
       <div class="actions">
-        <m-button (click)="dialogOpen.set(true)">Enregistrer</m-button>
-        <m-button severity="danger" variant="outlined" (click)="remove()">Supprimer</m-button>
+        <m-button (click)="dialogOpen.set(true)">Save</m-button>
+        <m-button severity="danger" variant="outlined" (click)="remove()">Delete</m-button>
       </div>
     </main>
 
-    <m-dialog header="Enregistrer le design" [(open)]="dialogOpen">
-      <p>« {{ name() || 'Sans nom' }} » sera ajouté à vos designs.</p>
+    <m-dialog header="Save the design" [(open)]="dialogOpen">
+      <p>“{{ name() || 'Untitled' }}” will be added to your designs.</p>
       <div dialogFooter class="dialog-actions">
         <m-button severity="secondary" variant="text" size="xs" (click)="dialogOpen.set(false)"
-          >Annuler</m-button
+          >Cancel</m-button
         >
-        <m-button size="xs" (click)="save()">Enregistrer</m-button>
+        <m-button size="xs" (click)="save()">Save</m-button>
       </div>
     </m-dialog>
 
@@ -95,7 +95,7 @@ export class App {
   private toasts = inject(ToastService);
   readonly loader = inject(LoaderService);
 
-  readonly categories = ['Anime', 'Films', 'Musique', 'Voitures'];
+  readonly categories = ['Anime', 'Films', 'Music', 'Cars'];
   readonly name = signal('');
   readonly category = signal<string | null>(null);
   readonly dialogOpen = signal(false);
@@ -106,15 +106,15 @@ export class App {
     await this.loader.during(new Promise<void>((resolve) => setTimeout(resolve, 800)));
     this.toasts.show({
       type: 'success',
-      title: 'Design enregistré',
-      message: this.name() || 'Sans nom',
+      title: 'Design saved',
+      message: this.name() || 'Untitled',
     });
   }
 
   async remove() {
-    if (!(await this.confirm.confirmDelete('Ce design sera supprimé.'))) return;
+    if (!(await this.confirm.confirmDelete('This design will be deleted.'))) return;
     this.name.set('');
     this.category.set(null);
-    this.toasts.show({ type: 'success', message: 'Design supprimé' });
+    this.toasts.show({ type: 'success', message: 'Design deleted' });
   }
 }

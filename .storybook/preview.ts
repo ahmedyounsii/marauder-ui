@@ -19,7 +19,7 @@ import '../src/styles.scss';
 import { createTheme, type Globals, systemDark } from './theme';
 
 // Language picked in the toolbar, followed by the running stories
-const language = signal<Language>('fr');
+const language = signal<Language>('en');
 
 // Theme picked in the toolbar
 type Theme = { mode: ThemeMode; primary: PrimaryColor; surface: SurfaceColor };
@@ -73,7 +73,7 @@ const initialGlobals: Globals = {
   mode: 'light',
   primary: DEFAULT_PRIMARY_COLOR,
   surface: DEFAULT_SURFACE_COLOR,
-  language: 'fr',
+  language: 'en',
   ...docsPageGlobals(),
 };
 
@@ -140,8 +140,8 @@ const preview: Preview = {
         icon: 'globe',
         dynamicTitle: true,
         items: [
-          { value: 'fr', title: 'Français' },
           { value: 'en', title: 'English' },
+          { value: 'fr', title: 'Français' },
         ],
       },
     },
@@ -149,7 +149,7 @@ const preview: Preview = {
   decorators: [
     applicationConfig({
       providers: [
-        provideUi({ lang: 'fr' }),
+        provideUi({ lang: 'en' }),
         provideEnvironmentInitializer(() => {
           const service = inject(LanguageService);
           effect(() => service.use(language()));

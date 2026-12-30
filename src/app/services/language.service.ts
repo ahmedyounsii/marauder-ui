@@ -14,7 +14,7 @@ import fr from '../i18n/fr.json';
 export type Language = 'en' | 'fr';
 
 export const LANGUAGES: Language[] = ['en', 'fr'];
-export const DEFAULT_LANGUAGE: Language = 'fr';
+export const DEFAULT_LANGUAGE: Language = 'en';
 
 // Nested texts, as in src/app/i18n/en.json: { common: { close: 'Close' } }
 export interface UiTranslations {
