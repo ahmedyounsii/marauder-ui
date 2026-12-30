@@ -1,11 +1,11 @@
-# @marauder/ui
+# Marauder UI
 
 Angular UI components: buttons, fields, dialogs, overlays, table, country and currency pickers. Light and dark mode, 5 primary colors and 13 surface colors.
 
 ## Install
 
 ```bash
-npm install @marauder/ui
+npm install marauder-ui
 ```
 
 In `angular.json`, add the styles, and the flags and currency icons if you use them:
@@ -13,10 +13,10 @@ In `angular.json`, add the styles, and the flags and currency icons if you use t
 ```json
 "assets": [
   { "glob": "**/*", "input": "public" },
-  { "glob": "**/*", "input": "node_modules/@marauder/ui/assets", "output": "/" }
+  { "glob": "**/*", "input": "node_modules/marauder-ui/assets", "output": "/" }
 ],
 "styles": [
-  "node_modules/@marauder/ui/styles.css",
+  "node_modules/marauder-ui/styles.css",
   "src/styles.scss"
 ]
 ```
@@ -34,7 +34,7 @@ Without `reset.css`, the components take the font of the page, and the page choo
 In `app.config.ts`, pick the language of the texts built in the components (`'en'`, the default, or `'fr'`):
 
 ```ts
-import { provideUi } from '@marauder/ui';
+import { provideUi } from 'marauder-ui';
 
 export const appConfig: ApplicationConfig = {
   providers: [provideUi({ lang: 'en' })],
@@ -46,7 +46,7 @@ No translation library is needed. Change the language with `inject(LanguageServi
 ## Use
 
 ```ts
-import { ButtonComponent, InputComponent } from '@marauder/ui';
+import { ButtonComponent, InputComponent } from 'marauder-ui';
 
 @Component({
   imports: [ButtonComponent, InputComponent],
