@@ -56,6 +56,10 @@
     "placeholder": "Numéro de téléphone",
     "dialCode": "Indicatif du pays"
   },
+  "otp": {
+    "label": "Code de vérification",
+    "character": "Caractère {{index}} sur {{total}}"
+  },
   "paginator": {
     "report": "{currentPage} sur {totalPages}",
     "first": "Première page",
@@ -86,7 +90,12 @@
     "min": "Minimum",
     "max": "Maximum",
     "all": "Tous",
-    "clearFilter": "Effacer le filtre"
+    "clearFilter": "Effacer le filtre",
+    "actions": "Actions",
+    "edit": "Modifier {{column}}",
+    "editRow": "Modifier la ligne {{row}}",
+    "saveRow": "Enregistrer la ligne {{row}}",
+    "cancelRow": "Annuler les modifications de la ligne {{row}}"
   },
   "datepicker": {
     "label": "Date",
@@ -138,6 +147,10 @@
     "label": "Fil d'Ariane",
     "more": "Afficher les pages masquées"
   },
+  "headerNav": {
+    "label": "Navigation principale",
+    "open": "Ouvrir le menu"
+  },
   "sidebar": {
     "label": "Menu principal",
     "expand": "Déplier le menu",
@@ -185,6 +198,16 @@
     "minute": "mm",
     "now": "Maintenant"
   },
+  "colorPicker": {
+    "label": "Couleur",
+    "open": "Choisir une couleur",
+    "area": "Saturation et luminosité",
+    "areaValue": "Saturation {{saturation}} %, luminosité {{brightness}} %",
+    "hue": "Teinte",
+    "opacity": "Opacité",
+    "presets": "Couleurs proposées",
+    "eyedropper": "Prélever une couleur à l'écran"
+  },
   "progress": {
     "label": "Progression"
   },
@@ -196,6 +219,21 @@
     "goTo": "Diapositive {{index}}",
     "pause": "Mettre en pause",
     "play": "Lancer le défilement"
+  },
+  "organization": {
+    "label": "Organigramme",
+    "team": "Équipe de {{name}}"
+  },
+  "pickList": {
+    "source": "Disponibles",
+    "target": "Sélectionnés",
+    "empty": "Glissez des éléments ici",
+    "drop": "Déposer ici",
+    "move": "Déplacer la sélection vers {{list}}",
+    "moveAll": "Tout déplacer vers {{list}}",
+    "items": "{{count}} éléments",
+    "moved": "{{name}} : déplacement vers {{list}}",
+    "reordered": "{{name}} : déplacement en position {{position}} sur {{total}}"
   },
   "splitter": {
     "resize": "Redimensionner les panneaux"

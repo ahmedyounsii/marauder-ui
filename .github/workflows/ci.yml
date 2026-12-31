@@ -1,7 +1,10 @@
 name: CI
 
 on:
+  # The tags are checked by release.yml, which calls this file
+  workflow_call:
   push:
+    branches: ['**']
   pull_request:
     # The branches of this repository are already checked on push
     types: [opened, synchronize, reopened]
@@ -29,6 +32,24 @@ jobs:
       - run: npm run build:lib
       - run: npx playwright install --with-deps chromium
       - run: npm test
+
+  package:
+    name: Package (ng add, server rendering, size)
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:lib
+      - run: npm run test:ng-add
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:ssr
+      - run: npm run size
 
   accessibility:
     name: Accessibility

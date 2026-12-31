@@ -1,0 +1,126 @@
+<m-table
+  [config]="columns()"
+  [data]="data()"
+  [cells]="templates()"
+  [rowKey]="rowKey()"
+  [ariaLabel]="ariaLabel()"
+  [striped]="striped()"
+  [loading]="loading()"
+  [loadingRows]="loadingRows()"
+  [emptyTitle]="emptyTitle()"
+  [emptyIcon]="emptyIcon()"
+  [paginator]="paginator()"
+  [(first)]="first"
+  [(rows)]="rows"
+  [totalRecords]="totalRecords()"
+  [(sort)]="sort"
+  [(filters)]="filters"
+  [search]="search()"
+  [scrollHeight]="scrollHeight()"
+  [selectionMode]="selectionMode()"
+  [(selection)]="selection"
+  [clickable]="clickable()"
+  [expandMode]="expandMode()"
+  [(expanded)]="expanded"
+  [reorderableRows]="reorderableRows()"
+  [reorderableColumns]="reorderableColumns()"
+  [resizableColumns]="resizableColumns()"
+  [locale]="locale()"
+  (pageChange)="pageChange.emit($event)"
+  (query)="query.emit($event)"
+  (rowClick)="rowClick.emit($event)"
+  (rowReorder)="reorderRows($event)"
+  (columnReorder)="reorderColumns($event)"
+  (columnResize)="resizeColumns($event)"
+>
+  @if (expand(); as expand) {
+    <ng-template mTableExpand let-row>
+      <ng-container
+        [ngTemplateOutlet]="expand.template"
+        [ngTemplateOutletContext]="{ $implicit: row }"
+      />
+    </ng-template>
+  }
+</m-table>
+
+<ng-template #cell let-value let-row="row" let-column="column" let-content="content">
+  @let draft = draftOf(row);
+  @let fields = draft?.editors()?.get(column.field);
+  @if (draft && fields && canEdit(column, draft.current())) {
+    <!-- (click): neither selects the row nor sends (rowClick) -->
+    <div
+      class="editor"
+      tabindex="-1"
+      [class.small]="fields[0].type === 'checkbox' || fields[0].type === 'switch'"
+      (click)="$event.stopPropagation()"
+      (keydown)="onKeydown($event, draft)"
+      (focusout)="onFocusOut($event, draft)"
+    >
+      <m-dynamic-form
+        compact
+        [fields]="fields"
+        [value]="valueOf(draft, column.field)"
+        [data]="$any(draft.current())"
+        (valueChange)="update(draft, column.field, $event)"
+      />
+    </div>
+  } @else if (editMode() === 'cell' && canEdit(column, row)) {
+    <div
+      class="display"
+      role="button"
+      tabindex="0"
+      (click)="edit(row, column.field)"
+      (keydown.enter)="$event.preventDefault(); edit(row, column.field)"
+      (keydown.space)="$event.preventDefault(); edit(row, column.field)"
+    >
+      <ng-container [ngTemplateOutlet]="shown" />
+      <span class="visually-hidden">{{
+        'table.edit' | mTranslate: { column: (column.title && (column.title | mTranslate)) || column.field }
+      }}</span>
+    </div>
+  } @else {
+    <ng-container [ngTemplateOutlet]="shown" />
+  }
+  <ng-template #shown>
+    <ng-container
+      [ngTemplateOutlet]="displays()[column.field] || content"
+      [ngTemplateOutletContext]="{ $implicit: value, row, column, content }"
+    />
+  </ng-template>
+</ng-template>
+
+<ng-template #actions let-row="row">
+  <span class="actions">
+    @if (draftOf(row); as draft) {
+      <m-button
+        variant="text"
+        size="xs"
+        icon="mi mi-tick"
+        iconOnly
+        [ariaLabel]="'table.saveRow' | mTranslate: { row: keyOf(row) }"
+        (click)="save(draft, true, $any($event.target))"
+      />
+      <m-button
+        variant="text"
+        severity="secondary"
+        size="xs"
+        icon="mi mi-close"
+        iconOnly
+        [ariaLabel]="'table.cancelRow' | mTranslate: { row: keyOf(row) }"
+        (click)="cancel(draft, $any($event.target))"
+      />
+    } @else {
+      <m-button
+        class="edit-row"
+        variant="text"
+        severity="secondary"
+        size="xs"
+        icon="mi mi-edit-1"
+        iconOnly
+        [disabled]="!canEditRow(row)"
+        [ariaLabel]="'table.editRow' | mTranslate: { row: keyOf(row) }"
+        (click)="edit(row)"
+      />
+    }
+  </span>
+</ng-template>

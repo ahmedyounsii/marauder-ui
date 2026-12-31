@@ -1,3 +1,6 @@
+import type { Type } from '@angular/core';
+import type { ColorPreset } from '../color-picker/color-picker.component';
+import type { OtpCharacters } from '../input-otp/input-otp.component';
 import type { InputType } from '../input/input.component';
 import type { DynamicFormValue, FormCondition } from './form-conditions';
 
@@ -87,6 +90,8 @@ export type DynamicFormField = FieldBase &
         locale?: string;
       } & RangeRules)
     | { type: 'mask'; mask: string; unmask?: boolean; icon?: string }
+    // One-time code, one character per cell
+    | { type: 'otp'; length?: number; characters?: OtpCharacters; masked?: boolean }
     // country: the one picked at first, e.g. 'tn'. codes: the only ones offered
     | { type: 'phone'; country?: string; codes?: readonly string[] }
     // The value is the text. forceSelection: only an option can be the value
@@ -112,6 +117,8 @@ export type DynamicFormField = FieldBase &
       }
     // The value is '14:30'
     | { type: 'time'; hourFormat?: '12' | '24'; step?: number; min?: string; max?: string }
+    // The value is '#1e90ff'. alpha: the opacity too, '#1e90ff80'
+    | { type: 'color'; alpha?: boolean; presets?: readonly ColorPreset[]; showClear?: boolean }
     // The value is an array of files. maxFileSize in bytes
     | {
         type: 'file';
@@ -126,6 +133,16 @@ export type DynamicFormField = FieldBase &
     | ({ type: 'knob'; prefix?: string; suffix?: string } & RangeRules)
     // 1 to 5, 0: not rated
     | { type: 'rating' }
+    // Any component with a `value` model (value = model()), or a ControlValueAccessor. It also gets
+    // inputId, ariaLabel, placeholder, disabled, required and invalid, if it has these inputs
+    | {
+        type: 'component';
+        component: Type<unknown>;
+        // Its other inputs, or a function when they depend on the fields or on [data]
+        inputs?:
+          | Record<string, unknown>
+          | ((value: DynamicFormValue, data: DynamicFormValue) => Record<string, unknown>);
+      }
   );
 
 export type DynamicFormFieldType = DynamicFormField['type'];

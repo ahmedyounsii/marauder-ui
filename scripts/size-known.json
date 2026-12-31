@@ -1,0 +1,26 @@
+{
+  "button": {
+    "raw": 35220,
+    "gzip": 11441
+  },
+  "select": {
+    "raw": 80697,
+    "gzip": 25471
+  },
+  "table": {
+    "raw": 277834,
+    "gzip": 73145
+  },
+  "dynamic-form": {
+    "raw": 393956,
+    "gzip": 96583
+  },
+  "everything": {
+    "raw": 763255,
+    "gzip": 180408
+  },
+  "styles.css": {
+    "raw": 96710,
+    "gzip": 16730
+  }
+}

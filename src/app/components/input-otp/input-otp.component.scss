@@ -1,0 +1,77 @@
+@use '../../shared/field/field' as *;
+
+// Defaults of the variables. :where() keeps them weak: any rule on m-input-otp overrides them
+:where(:host) {
+  --m-input-otp-size: var(--m-input-height, 38px);
+  --m-input-otp-gap: 0.5rem;
+  --m-input-otp-padding: 0;
+  --m-input-otp-font-size: 16px;
+  // Of the dots of [masked]
+  --m-input-otp-dot-size: 10px;
+  --m-input-otp-radius: var(--m-input-radius);
+  --m-input-otp-background: var(--m-surface-0);
+  --m-input-otp-color: var(--m-surface-700);
+  --m-input-otp-border-color: var(--m-input-border-color);
+  --m-input-otp-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  --m-input-otp-placeholder-color: var(--m-surface-500);
+  --m-input-otp-hover-border-color: var(--m-input-hover-border-color);
+  --m-input-otp-focus-border-color: var(--m-primary-500);
+  --m-input-otp-invalid-color: var(--m-red-400);
+  --m-input-otp-disabled-background: var(--m-surface-200);
+  --m-input-otp-disabled-color: var(--m-surface-500);
+  --m-input-otp-readonly-background: var(--m-surface-100);
+}
+
+:host {
+  display: inline-flex;
+  gap: var(--m-input-otp-gap);
+  max-width: 100%;
+  // A code reads from left to right in every language
+  direction: ltr;
+}
+
+:host(.fluid) {
+  display: flex;
+  width: 100%;
+}
+
+input {
+  @include field('input-otp');
+
+  // Narrower when there is not enough room for all the cells
+  flex: 0 1 var(--m-input-otp-size);
+  width: var(--m-input-otp-size);
+  min-width: 0;
+  height: var(--m-input-otp-size);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+:host(.fluid) input {
+  flex-grow: 1;
+}
+
+// The dot of the browser changes with the font, and is tiny in some: drawn here instead.
+// The text only loses its fill, so that currentcolor is still the color of the state
+:host(.masked) input.dot {
+  background-image: radial-gradient(
+    circle closest-side,
+    currentcolor calc(100% - 0.5px),
+    transparent
+  );
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: var(--m-input-otp-dot-size) var(--m-input-otp-dot-size);
+  -webkit-text-fill-color: transparent;
+  caret-color: transparent;
+
+  &::selection {
+    background: transparent;
+  }
+}
+
+// Once left, so that it is not red during the whole typing
+:host(.ng-invalid.ng-dirty.ng-touched) input,
+:host(.invalid) input:enabled {
+  @include field-invalid('input-otp');
+}

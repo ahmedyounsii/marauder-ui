@@ -271,9 +271,8 @@ zm|260|0|9|## #######|955123456|
 zw|263|0|9|## ### ####|712345678|
 `;
 
-export const PHONE_COUNTRIES: readonly PhoneCountry[] = DATA.trim()
-  .split('\n')
-  .map((line) => {
+const readCountries = (): PhoneCountry[] =>
+  DATA.trim().split('\n').map((line) => {
     const [code, dial, trunk, lengths, masks, example, prefixes] = line.split('|');
     return {
       code,
@@ -289,6 +288,9 @@ export const PHONE_COUNTRIES: readonly PhoneCountry[] = DATA.trim()
       prefixes: prefixes ? prefixes.split(',') : [],
     };
   });
+
+// PURE: left out of the apps that don't use it
+export const PHONE_COUNTRIES: readonly PhoneCountry[] = /* @__PURE__ */ readCountries();
 
 // Digits of a number inside its country: without the trunk digit, and not longer than possible
 export function cleanPhone(digits: string, country: PhoneCountry): string {

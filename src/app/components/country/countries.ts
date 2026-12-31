@@ -1,5 +1,5 @@
 // ISO codes of the countries and territories, each with its flag in public/flags
-export const COUNTRY_CODES: readonly string[] = `
+const CODES = `
   ad ae af ag ai al am ao aq ar as at au aw ax az ba bb bd be bf bg bh bi bj bl bm bn bo bq
   br bs bt bv bw by bz ca cc cd cf cg ch ci ck cl cm cn co cr cu cv cw cx cy cz de dj dk dm
   do dz ec ee eg eh er es et fi fj fk fm fo fr ga gb gd ge gf gg gh gi gl gm gn gp gq gr gs
@@ -9,9 +9,12 @@ export const COUNTRY_CODES: readonly string[] = `
   pn pr ps pt pw py qa re ro rs ru rw sa sb sc sd se sg sh si sj sk sl sm sn so sr ss st sv
   sx sy sz tc td tf tg th tj tk tl tm tn to tr tt tv tw tz ua ug um us uy uz va vc ve vg vi
   vn vu wf ws ye yt za zm zw
-`
-  .trim()
-  .split(/\s+/);
+`;
+
+const readCodes = () => CODES.trim().split(/\s+/);
+
+// PURE: left out of the apps that don't use it
+export const COUNTRY_CODES: readonly string[] = /* @__PURE__ */ readCodes();
 
 // Name of a country in a language: countryName('tn', 'fr') is "Tunisie". Unknown codes are
 // returned in capitals

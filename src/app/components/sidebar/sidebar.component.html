@@ -67,10 +67,16 @@
 </div>
 
 <ng-template #content let-entry>
-  @if (entry.item.icon) {
-    <i class="icon {{ entry.item.icon }}" aria-hidden="true"></i>
+  @if (entry.item.icon && iconTile()) {
+    <m-icon size="sm" [icon]="entry.item.icon" [style.--m-icon-color]="entry.item.color || null" />
+  } @else if (entry.item.icon) {
+    <i
+      class="glyph {{ entry.item.icon }}"
+      [style.color]="entry.item.color || null"
+      aria-hidden="true"
+    ></i>
   } @else if (compact()) {
-    <span class="icon letter" aria-hidden="true">{{ entry.letter }}</span>
+    <span class="glyph letter" aria-hidden="true">{{ entry.letter }}</span>
   }
   <span [class]="compact() ? 'visually-hidden' : 'label'">{{ entry.label }}</span>
   @if (entry.children.length && !compact()) {

@@ -54,6 +54,8 @@ export type MenuPlace = {
 
 // Minimum distance to the viewport edges
 const EDGE = 8;
+// Space between a menu and its submenu
+const SUBMENU_GAP = 4;
 // The pointer can cross other items on its way to a submenu (ms)
 const HOVER_DELAY = 150;
 // Letters typed within this time make one search (ms)
@@ -192,7 +194,13 @@ export class MenuPanelComponent {
     if (!element || !submenu || this.items()[index].disabled) return;
     if (this.opened() !== index) this.closeSubmenu();
     this.opened.set(index);
-    submenu.show({ anchor: () => element.getBoundingClientRect(), side: 'beside', gap: 2 }, focus);
+    // As high as its item, but away from the edge of the menu
+    const anchor = () => {
+      const { left, width } = this.panel().nativeElement.getBoundingClientRect();
+      const { top, height } = element.getBoundingClientRect();
+      return new DOMRect(left, top, width, height);
+    };
+    submenu.show({ anchor, side: 'beside', gap: SUBMENU_GAP }, focus);
   }
 
   private closeSubmenu() {

@@ -1,0 +1,88 @@
+<ng-container
+  [ngTemplateOutlet]="list"
+  [ngTemplateOutletContext]="{
+    $implicit: nodes(),
+    label: ariaLabel() || ('organization.label' | mTranslate),
+  }"
+/>
+
+<ng-template #list let-shown let-label="label">
+  <ul role="list" [attr.aria-label]="label || null">
+    @for (node of shown; track node.key) {
+      <li>
+        <div
+          class="card"
+          [class.expandable]="hasChildren(node)"
+          [class.selectable]="selectable()"
+          [class.selected]="isSelected(node)"
+        >
+          @if (nodeTpl(); as template) {
+            <ng-container
+              [ngTemplateOutlet]="template"
+              [ngTemplateOutletContext]="{ $implicit: node }"
+            />
+          } @else {
+            @if (node.icon) {
+              <m-icon
+                size="sm"
+                [icon]="node.icon"
+                [severity]="node.severity ?? 'primary'"
+                [style.--m-icon-color]="node.color || null"
+              />
+            } @else {
+              <!-- The name is read once, from the text -->
+              <span class="avatar" aria-hidden="true">
+                <m-avatar size="sm" [image]="node.image ?? ''" [name]="node.name | mTranslate" />
+              </span>
+            }
+            <div class="text">
+              <div class="name">{{ node.name | mTranslate }}</div>
+              @if (node.title) {
+                <div class="title">{{ node.title | mTranslate }}</div>
+              }
+            </div>
+          }
+          @if (selectable()) {
+            <!-- Over the whole card, and under the button that opens it -->
+            <button
+              type="button"
+              class="select"
+              [attr.aria-label]="node.name | mTranslate"
+              [attr.aria-pressed]="isSelected(node)"
+              (click)="select(node)"
+            ></button>
+          }
+          @if (hasChildren(node)) {
+            <button
+              type="button"
+              class="toggle"
+              [attr.aria-label]="
+                'organization.team' | mTranslate: { name: (node.name | mTranslate) }
+              "
+              [attr.aria-expanded]="isExpanded(node)"
+              [attr.aria-busy]="isLoading(node) || null"
+              [attr.aria-disabled]="isLoading(node) || null"
+              (click)="toggle(node, $event)"
+            >
+              @if (isLoading(node)) {
+                <i class="mi mi-loading mi-spin" aria-hidden="true"></i>
+              } @else {
+                <i
+                  class="arrow mi mi-chevron-down"
+                  [class.open]="isExpanded(node)"
+                  aria-hidden="true"
+                ></i>
+              }
+            </button>
+          }
+        </div>
+        @if (isExpanded(node)) {
+          <ng-container
+            [ngTemplateOutlet]="list"
+            [ngTemplateOutletContext]="{ $implicit: node.children }"
+          />
+        }
+      </li>
+    }
+  </ul>
+</ng-template>

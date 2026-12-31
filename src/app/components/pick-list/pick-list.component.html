@@ -1,0 +1,89 @@
+@for (list of lists(); track list.side) {
+  <div class="panel" [class]="list.side" [class.over]="drag()?.to === list.side">
+    <div class="title">{{ list.title | mTranslate }}</div>
+    <ul
+      role="listbox"
+      aria-multiselectable="true"
+      [attr.aria-label]="list.title | mTranslate"
+      [attr.aria-disabled]="disabled() || null"
+    >
+      @for (row of list.rows; track row.key) {
+        @if (row.gap) {
+          <ng-container [ngTemplateOutlet]="placeholder" />
+        }
+        <li
+          class="item"
+          role="option"
+          [class.selected]="row.selected"
+          [class.dragged]="row.dragged"
+          [tabindex]="row.key === list.active ? 0 : -1"
+          [attr.aria-selected]="row.selected"
+          [attr.aria-label]="itemTpl() ? null : (row.label | mTranslate)"
+          (pointerdown)="startDrag($event, list.side, row)"
+          (click)="onClick($event, list.side, row)"
+          (focus)="onFocus(row)"
+          (keydown)="onKeydown($event, list.side, row)"
+        >
+          <ng-container [ngTemplateOutlet]="content" [ngTemplateOutletContext]="{ row }" />
+        </li>
+      }
+      @if (list.gapAtEnd) {
+        <ng-container [ngTemplateOutlet]="placeholder" />
+      }
+    </ul>
+    @if (list.isEmpty) {
+      <div class="empty">{{ list.empty | mTranslate }}</div>
+    }
+  </div>
+
+  @if (list.side === 'source') {
+    <div class="controls">
+      @for (button of buttons(); track button.icon) {
+        <m-button
+          severity="secondary"
+          size="sm"
+          iconOnly
+          [icon]="button.icon"
+          [ariaLabel]="button.label | mTranslate: { list: (button.to | mTranslate) }"
+          [disabled]="button.disabled"
+          (click)="moveFrom(button.from, button.all)"
+        />
+      }
+    </div>
+  }
+}
+
+<div class="visually-hidden" aria-live="polite">{{ announcement() }}</div>
+
+@if (drag(); as drag) {
+  <div
+    #preview
+    class="item preview"
+    popover="manual"
+    aria-hidden="true"
+    [style.width.px]="drag.width"
+    [style.height.px]="drag.height"
+  >
+    <ng-container [ngTemplateOutlet]="content" [ngTemplateOutletContext]="{ row: drag.row }" />
+    @if (drag.keys.size > 1) {
+      <span class="count">{{ drag.keys.size }}</span>
+    }
+  </div>
+}
+
+<ng-template #placeholder>
+  <li class="placeholder" role="presentation" aria-hidden="true" [style.height.px]="drag()?.height">
+    <span class="label">{{ dropLabel() | mTranslate }}</span>
+  </li>
+</ng-template>
+
+<ng-template #content let-row="row">
+  @if (itemTpl(); as template) {
+    <ng-container
+      [ngTemplateOutlet]="template"
+      [ngTemplateOutletContext]="{ $implicit: row.item }"
+    />
+  } @else {
+    <span class="label">{{ row.label | mTranslate }}</span>
+  }
+</ng-template>

@@ -19,12 +19,12 @@ const GIFT_PRICE = 5;
 const COMPONENTS: Record<string, string> = {
   Actions: 'Button',
   Forms:
-    'Input Textarea InputNumber InputMask Password SearchInput Autocomplete Select CountrySelect CurrencySelect PhoneInput Datepicker TimePicker FileUpload Checkbox Radio ToggleSwitch SelectButton Slider Knob RatingStars DynamicForm',
+    'Input Textarea InputNumber InputMask InputOtp Password SearchInput Autocomplete Select CountrySelect CurrencySelect PhoneInput Datepicker TimePicker ColorPicker FileUpload Checkbox Radio ToggleSwitch SelectButton Slider Knob RatingStars DynamicForm',
   Overlays: 'Dialog ConfirmDialog Drawer BottomDrawer Popover Tooltip Toast LoaderMask',
   Feedback: 'Message Empty Skeleton ProgressBar',
-  Navigation: 'Breadcrumb Stepper Sidebar',
+  Navigation: 'Breadcrumb Stepper Sidebar HeaderNav',
   Display:
-    'Table Paginator NavTabs Accordion Panel Card Carousel Tree Splitter MeterGroup Tag Badge Avatar Icon Country Currency',
+    'Table EditableTable Paginator NavTabs Accordion Panel Card Carousel Tree Organization Timeline PickList Splitter Divider MeterGroup Tag Badge Avatar Icon Country Currency',
 };
 
 const GROUPS = Object.entries(COMPONENTS).map(([name, items]) => ({

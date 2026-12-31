@@ -1,0 +1,148 @@
+<header>
+  @if (mobile() && entries().length) {
+    <m-button
+      class="toggle"
+      severity="secondary"
+      variant="text"
+      iconOnly
+      icon="mi mi-menu-lines-1"
+      [ariaLabel]="'headerNav.open' | mTranslate"
+      (click)="menuOpen.set(true)"
+    />
+  }
+
+  @if (logoTpl(); as template) {
+    <div class="logo">
+      <ng-container [ngTemplateOutlet]="template" />
+    </div>
+  }
+
+  @if (!mobile() && entries().length) {
+    <nav class="bar" [attr.aria-label]="navLabel()">
+      <ul role="list">
+        @for (entry of entries(); track entry.item) {
+          <li>
+            @if (entry.children.length) {
+              <button
+                type="button"
+                class="item"
+                [class.active]="holdsActive(entry)"
+                [disabled]="entry.item.disabled"
+                [attr.aria-current]="holdsActive(entry) ? 'true' : null"
+                [mMenuTrigger]="menu"
+              >
+                <ng-container
+                  [ngTemplateOutlet]="content"
+                  [ngTemplateOutletContext]="{ $implicit: entry, open: menu.open() }"
+                />
+              </button>
+              <m-menu #menu [items]="entry.menu" [ariaLabel]="entry.label" />
+            } @else {
+              <ng-container
+                [ngTemplateOutlet]="leaf"
+                [ngTemplateOutletContext]="{ $implicit: entry }"
+              />
+            }
+          </li>
+        }
+      </ul>
+    </nav>
+  }
+
+  @if (actionsTpl(); as template) {
+    <div class="actions">
+      <ng-container
+        [ngTemplateOutlet]="template"
+        [ngTemplateOutletContext]="{ $implicit: mobile() }"
+      />
+    </div>
+  }
+</header>
+
+@if (menuOpen()) {
+  <m-drawer position="left" [ariaLabel]="navLabel()" (doClose)="menuOpen.set(false)">
+    <strong drawerHeader>{{ navLabel() }}</strong>
+    <nav class="side" [attr.aria-label]="navLabel()">
+      <ng-container
+        [ngTemplateOutlet]="list"
+        [ngTemplateOutletContext]="{ $implicit: entries() }"
+      />
+    </nav>
+  </m-drawer>
+}
+
+<ng-template #content let-entry let-open="open">
+  @if (entry.item.icon) {
+    <i class="icon {{ entry.item.icon }}" aria-hidden="true"></i>
+  }
+  <span class="label">{{ entry.label }}</span>
+  @if (entry.children.length) {
+    <i class="arrow mi mi-chevron-down" [class.open]="open" aria-hidden="true"></i>
+  }
+</ng-template>
+
+<ng-template #leaf let-entry>
+  @if (entry.item.href && !entry.item.disabled) {
+    <a
+      class="item"
+      [class.active]="entry.id === active()"
+      [href]="entry.item.href"
+      [attr.target]="entry.item.target || null"
+      [attr.rel]="entry.item.target === '_blank' ? 'noopener' : null"
+      [attr.aria-current]="entry.id === active() ? 'page' : null"
+      (click)="pick(entry, $event)"
+    >
+      <ng-container [ngTemplateOutlet]="content" [ngTemplateOutletContext]="{ $implicit: entry }" />
+    </a>
+  } @else {
+    <button
+      type="button"
+      class="item"
+      [class.active]="entry.id === active()"
+      [disabled]="entry.item.disabled"
+      [attr.aria-current]="entry.id === active() ? 'true' : null"
+      (click)="pick(entry, $event)"
+    >
+      <ng-container [ngTemplateOutlet]="content" [ngTemplateOutletContext]="{ $implicit: entry }" />
+    </button>
+  }
+</ng-template>
+
+<ng-template #list let-shown>
+  <ul role="list">
+    @for (entry of shown; track entry.item) {
+      <li>
+        @if (entry.children.length) {
+          <button
+            type="button"
+            class="item"
+            [class.active]="!isOpen(entry) && holdsActive(entry)"
+            [disabled]="entry.item.disabled"
+            [attr.aria-expanded]="isOpen(entry)"
+            (click)="toggleItem(entry)"
+          >
+            <ng-container
+              [ngTemplateOutlet]="content"
+              [ngTemplateOutletContext]="{ $implicit: entry, open: isOpen(entry) }"
+            />
+          </button>
+          @if (isOpen(entry)) {
+            <div class="nested" animate.enter="opening" animate.leave="closing">
+              <div class="clip">
+                <ng-container
+                  [ngTemplateOutlet]="list"
+                  [ngTemplateOutletContext]="{ $implicit: entry.children }"
+                />
+              </div>
+            </div>
+          }
+        } @else {
+          <ng-container
+            [ngTemplateOutlet]="leaf"
+            [ngTemplateOutletContext]="{ $implicit: entry }"
+          />
+        }
+      </li>
+    }
+  </ul>
+</ng-template>

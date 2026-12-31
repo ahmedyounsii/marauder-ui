@@ -1,0 +1,62 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-editable-table overrides them
+:where(:host) {
+  // Every field reads it: lower than in a form, to keep the rows compact
+  --m-input-height: 30px;
+  --m-editable-table-field-min-width: 160px;
+  --m-editable-table-cell-padding: 5px 8px;
+  --m-editable-table-cell-border-color: transparent;
+  --m-editable-table-cell-hover-border-color: var(--m-surface-300);
+  --m-editable-table-cell-radius: var(--m-input-radius);
+  --m-editable-table-focus-color: var(--m-primary-500);
+  --m-editable-table-actions-gap: 4px;
+}
+
+:host {
+  display: block;
+}
+
+// Cell to click. The margin keeps the text level with the other cells, and the row as high
+.display {
+  padding: var(--m-editable-table-cell-padding);
+  border: 1px solid var(--m-editable-table-cell-border-color);
+  border-radius: var(--m-editable-table-cell-radius);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--m-editable-table-cell-hover-border-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-editable-table-focus-color);
+    outline-offset: -1px;
+  }
+}
+
+.editor {
+  min-width: var(--m-editable-table-field-min-width);
+  // Errors and hints
+  text-align: start;
+  white-space: normal;
+  cursor: auto;
+
+  &.small,
+  :host(.resizable) & {
+    min-width: 0;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-editable-table-focus-color);
+  }
+}
+
+.actions {
+  display: inline-flex;
+  gap: var(--m-editable-table-actions-gap);
+  // The buttons don't make the rows higher
+  margin-block: -6px;
+  vertical-align: middle;
+}

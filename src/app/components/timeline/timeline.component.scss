@@ -1,0 +1,242 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-timeline overrides them
+:where(:host) {
+  /* Between two items */
+  --m-timeline-gap: 24px;
+  /* Between the line and the texts */
+  --m-timeline-content-gap: 12px;
+  --m-timeline-line-size: 2px;
+  --m-timeline-line-color: var(--m-surface-200);
+  /* Between the line and the markers */
+  --m-timeline-line-gap: 4px;
+  --m-timeline-dot-size: 12px;
+  --m-timeline-dot-border-size: 2px;
+  --m-timeline-dot-background: var(--m-surface-0);
+  /* Icons, and custom markers */
+  --m-timeline-marker-size: 28px;
+  --m-timeline-title-color: var(--m-surface-900);
+  --m-timeline-title-font-size: 14px;
+  --m-timeline-line-height: 20px;
+  --m-timeline-description-color: var(--m-surface-600);
+  --m-timeline-description-font-size: 13px;
+  --m-timeline-date-color: var(--m-surface-600);
+  --m-timeline-date-font-size: 12px;
+  /* Horizontal: narrower than that, the items scroll */
+  --m-timeline-item-min-width: 140px;
+  --m-timeline-focus-color: var(--m-primary-500);
+}
+
+:host {
+  display: block;
+}
+
+// The items share the columns of the list (its rows when horizontal), so that the line is straight
+ol {
+  display: grid;
+  list-style: none;
+}
+
+li {
+  --marker-size: var(--m-timeline-marker-size);
+  // First line of an item: its marker and its title are centered on it
+  --head-size: max(var(--marker-size), var(--m-timeline-line-height));
+  display: grid;
+  min-width: 0;
+
+  &.with-dot {
+    --marker-size: var(--m-timeline-dot-size);
+  }
+}
+
+.track {
+  display: flex;
+  align-items: center;
+}
+
+.marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: var(--marker-size);
+  min-height: var(--marker-size);
+
+  m-icon {
+    --m-icon-size: var(--m-timeline-marker-size);
+  }
+}
+
+.dot {
+  width: var(--m-timeline-dot-size);
+  height: var(--m-timeline-dot-size);
+  border: var(--m-timeline-dot-border-size) solid var(--m-primary-500);
+  border-radius: 50%;
+  background: var(--m-timeline-dot-background);
+
+  // Same colors as m-icon
+  &.secondary {
+    border-color: var(--m-surface-500);
+  }
+  &.success {
+    border-color: var(--m-green-500);
+  }
+  &.info {
+    border-color: var(--m-blue-500);
+  }
+  &.warn {
+    border-color: var(--m-orange-500);
+  }
+  &.danger {
+    border-color: var(--m-red-500);
+  }
+}
+
+.line {
+  flex: 1;
+  background: var(--m-timeline-line-color);
+}
+
+.content,
+.opposite {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.opposite {
+  color: var(--m-timeline-date-color);
+  font-size: var(--m-timeline-date-font-size);
+  line-height: var(--m-timeline-line-height);
+}
+
+.title {
+  color: var(--m-timeline-title-color);
+  font-size: var(--m-timeline-title-font-size);
+  font-weight: 600;
+  line-height: var(--m-timeline-line-height);
+}
+
+.description {
+  margin-top: 2px;
+  color: var(--m-timeline-description-color);
+  font-size: var(--m-timeline-description-font-size);
+  line-height: 1.5;
+}
+
+/* Vertical: a column on each side of the line */
+
+:host(.vertical) {
+  ol {
+    grid-template-columns: fit-content(40%) auto minmax(0, 1fr);
+  }
+
+  li {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .track {
+    grid-area: 1 / 2;
+    flex-direction: column;
+  }
+
+  .marker {
+    min-height: var(--head-size);
+  }
+
+  .line {
+    width: var(--m-timeline-line-size);
+    // The marker may be smaller than its box
+    margin-block: calc(
+      var(--m-timeline-line-gap) - (var(--head-size) - var(--marker-size)) / 2
+    );
+  }
+
+  .content,
+  .opposite {
+    padding-block: calc((var(--head-size) - var(--m-timeline-line-height)) / 2)
+      var(--m-timeline-gap);
+  }
+
+  li:last-child > :is(.content, .opposite) {
+    padding-bottom: 0;
+  }
+}
+
+:host(.vertical.end) ol {
+  grid-template-columns: minmax(0, 1fr) auto fit-content(40%);
+}
+
+:host(.vertical.alternate) ol {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+// Before the line, then after it
+:host(.vertical:not(.end)) .opposite,
+:host(.vertical.end) .content,
+:host(.vertical.alternate) li:nth-child(even) .content {
+  grid-area: 1 / 1;
+  padding-inline: 0 var(--m-timeline-content-gap);
+  text-align: end;
+}
+
+:host(.vertical:not(.end)) .content,
+:host(.vertical.end) .opposite,
+:host(.vertical.alternate) li:nth-child(even) .opposite {
+  grid-area: 1 / 3;
+  padding-inline: var(--m-timeline-content-gap) 0;
+  text-align: start;
+}
+
+/* Horizontal: a row on each side of the line */
+
+:host(.horizontal) {
+  ol {
+    grid-template-rows: auto auto auto;
+    grid-auto-columns: minmax(var(--m-timeline-item-min-width), 1fr);
+    grid-auto-flow: column;
+    overflow-x: auto;
+
+    &:focus-visible {
+      outline: 2px solid var(--m-timeline-focus-color);
+      outline-offset: 2px;
+    }
+  }
+
+  li {
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+  }
+
+  .track {
+    grid-area: 2 / 1;
+  }
+
+  .line {
+    height: var(--m-timeline-line-size);
+    margin-inline: var(--m-timeline-line-gap);
+  }
+
+  .content,
+  .opposite {
+    padding-inline-end: var(--m-timeline-gap);
+  }
+
+  li:last-child > :is(.content, .opposite) {
+    padding-inline-end: 0;
+  }
+}
+
+// Above the line, then under it
+:host(.horizontal:not(.end)) .opposite,
+:host(.horizontal.end) .content,
+:host(.horizontal.alternate) li:nth-child(even) .content {
+  grid-area: 1 / 1;
+  align-self: end;
+  padding-block: 0 var(--m-timeline-content-gap);
+}
+
+:host(.horizontal:not(.end)) .content,
+:host(.horizontal.end) .opposite,
+:host(.horizontal.alternate) li:nth-child(even) .opposite {
+  grid-area: 3 / 1;
+  align-self: start;
+  padding-block: var(--m-timeline-content-gap) 0;
+}

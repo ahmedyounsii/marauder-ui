@@ -7,6 +7,16 @@ Angular UI components: buttons, fields, dialogs, overlays, table, country and cu
 ## Install
 
 ```bash
+ng add marauder-ui
+```
+
+It installs the package, then adds the styles, the images and `provideUi()` to the app. It asks for the language, the look of the whole page (`reset.css` and `montserrat.css`), the utility classes and the images.
+
+The components work with server-side rendering and hydration.
+
+### By hand
+
+```bash
 npm install marauder-ui
 ```
 
@@ -81,7 +91,7 @@ fields: DynamicFormField[] = [
 
 **Layout:** labels sit above the fields, in `[columns]` columns (`span` in a field takes several). `layout="horizontal"` puts one field per row with the label on the left, `--m-dynamic-form-label-width` wide.
 
-**Types:** `text`, `email`, `tel`, `url`, `search`, `textarea`, `password`, `number`, `mask`, `phone`, `autocomplete`, `select`, `radio`, `selectbutton`, `country`, `currency`, `date`, `time`, `file`, `checkbox`, `switch`, `slider`, `knob`, `rating`.
+**Types:** `text`, `email`, `tel`, `url`, `search`, `textarea`, `password`, `number`, `mask`, `otp`, `phone`, `autocomplete`, `select`, `radio`, `selectbutton`, `country`, `currency`, `date`, `time`, `color`, `file`, `checkbox`, `switch`, `slider`, `knob`, `rating`.
 
 **Conditions:** `visible`, `required` and `disabled` take `true` / `false`, a rule, or a function `(value, data) => boolean`.
 
@@ -126,6 +136,112 @@ columns: TableColumn[] = [
 **From a server:** with `[totalRecords]`, the table doesn't sort or filter by itself. `(query)` gives `{ first, rows, sort, filters }` each time one of them changes. It is not sent for the first page, which the app loads itself, nor for `search`.
 
 **Many rows:** `scrollHeight="400px"` keeps the header in view. Add `virtualScroll` to only draw the visible rows: they all take `[rowHeight]` pixels (48 by default) on one line, without details nor handles to move them.
+
+## Editable table
+
+`<m-editable-table>` is `<m-table>` with cells to edit: the columns with an `editor`. It has the same inputs and outputs, but for `virtualScroll`.
+
+```ts
+columns: EditableTableColumn[] = [
+  { field: 'id', title: 'Id' },
+  { field: 'name', title: 'Name', editor: { type: 'text', required: true, maxLength: 40 } },
+  // true: the field of the type of the column, here a number
+  { field: 'price', title: 'Price', type: 'currency', currency: 'EUR', editor: true },
+  { field: 'city', title: 'City', editor: { type: 'select', options: (_, row) => citiesOf(row['country']) } },
+  // A component of the app
+  { field: 'color', title: 'Color', editor: { type: 'component', component: ColorPicker, inputs: { alpha: true } } },
+];
+```
+
+```html
+<m-editable-table [config]="columns" [(data)]="products" (rowSave)="save($event)" />
+```
+
+**Editor:** any field of the dynamic form, with its options and its rules. The conditions and the functions read the row as it is being edited: `disabled: { data: 'status', equals: 'sold' }`. A disabled cell can't be edited.
+
+**Your component** needs a `value` model (`value = model()`), or a `ControlValueAccessor`. It also gets `inputId`, `ariaLabel`, `placeholder`, `disabled`, `required` and `invalid`, if it has these inputs. The dynamic form takes it too, with the same `type: 'component'`.
+
+**`editMode`:** with `cell` (default), a click or Enter edits a cell. Enter or leaving it saves, Escape cancels, and it stays open while it is not valid. With `row`, buttons at the end of the rows edit all their cells, then save or cancel.
+
+**Save:** `data` gets a new array, and `(rowSave)` gives `{ row, previous, changes, index }`. `changes` only has the new values, by field. Each row needs its own `rowKey` (`id` by default).
+
+**Add a row:** put it in `data`, then call `table.edit(row)`. `(rowCancel)` gives the row when its edition is given up.
+
+## Organization
+
+```ts
+nodes: OrganizationNode[] = [
+  {
+    key: 'amy',
+    name: 'Amy Elsner',
+    title: 'Founder & CEO',
+    image: 'amy.jpg', // the initials without one
+    children: [
+      // An icon instead of the avatar, colored by a severity or any CSS color
+      { key: 'sales', name: 'Sales', icon: 'mi mi-cart-1', severity: 'success' },
+      { key: 'design', name: 'Design', icon: 'mi mi-paint-roller', color: '#d946ef' },
+      // Children to load
+      { key: 'code', name: 'Engineering', leaf: false },
+    ],
+  },
+];
+```
+
+```html
+<m-organization [nodes]="nodes" [(collapsedKeys)]="closed" (loadChildren)="load($event)" />
+```
+
+**Expand and collapse:** everything is shown, but the children of the `collapsedKeys`. `(expand)` and `(collapse)` give the node.
+
+**Lazy:** the button of a node with `leaf: false` and no `children` calls `(loadChildren)`, then spins until a new `nodes` array has them. `children: []` means nobody: the button goes away. If the request fails, take the key out of `[(loadingKeys)]` to allow another try.
+
+**Selection:** with `selectable`, a click on a card selects it with everybody under it, and another one unselects them. `[(selection)]` holds the keys.
+
+**Cards:** `<ng-template #node let-node>` replaces their content.
+
+## Timeline
+
+```ts
+items: TimelineItem[] = [
+  { title: 'Ordered', description: 'Paid by card', date: '15 Oct, 10:30' },
+  // An icon instead of the dot, colored by a severity or any CSS color
+  { title: 'Shipped', date: '16 Oct, 09:15', icon: 'mi mi-delivery', color: '#8b5cf6' },
+  { title: 'Delivered', date: '18 Oct, 11:45', icon: 'mi mi-tick', severity: 'success' },
+];
+```
+
+```html
+<m-timeline [items]="items" align="alternate" ariaLabel="History of the order" />
+```
+
+**Layout:** `align` is the side of the contents: `start` (default, after the line), `end` or `alternate`. The dates are on the other side. With `orientation="horizontal"`, the items scroll when each one has less than `--m-timeline-item-min-width`.
+
+**Templates:** `<ng-template #item let-item let-index="index">` replaces the title and the description, `#opposite` the date, and `#marker` the dot. `--m-timeline-marker-size` is the size of the icons and of your markers.
+
+## Pick list
+
+Two lists, to pick items from one into the other, by drag and drop or with the buttons:
+
+```html
+<m-pick-list
+  [(source)]="people"
+  [(target)]="team"
+  sourceTitle="Available Members"
+  targetTitle="Team Members"
+  targetEmpty="Drag members here"
+  (moved)="save($event)"
+>
+  <ng-template #item let-person>{{ person.name }}, {{ person.job }}</ng-template>
+</m-pick-list>
+```
+
+**Items:** each one needs its own `itemKey` (`id` by default), unique in both lists. Without a template, they show their `itemLabel` (`name` by default). Texts and numbers work too.
+
+**Drag:** a copy of the item, of the same width and height, follows the pointer, and a placeholder ("Drop here", or your `dropLabel`) shows where it drops, in the other list or at another place of its own. The other selected items of the list come with it. With a finger, hold the item first. Escape cancels.
+
+**Moves:** `source` and `target` get new arrays, then `(moved)` gives `{ items, from, to, index }`. `[(selection)]` holds the keys of the selected items.
+
+**Layout:** one list above the other, or side by side with `layout="horizontal"`. `--m-pick-list-height` is the height of each one.
 
 ## Menu
 
@@ -194,8 +310,11 @@ Every component works without a mouse:
 - SelectButton, Accordion, NavTabs, theme colors: Tab reaches the group, the arrows move inside it (left and right follow right-to-left pages).
 - InputNumber: arrows step the value, Page Up / Page Down by ten steps. `showArrows` adds up and down buttons.
 - TimePicker: arrows step the time, Alt + down opens the panel; there, Tab goes from the hours to the minutes.
+- ColorPicker: Alt + down opens the panel; on the square, left / right change the saturation, up / down the brightness, by 10 with Shift.
 - InputMask: Backspace and Delete skip the separators.
+- InputOtp: Backspace clears the cell, then the one before; left / right, Home / End move between the cells.
 - Datepicker, Table, Knob, RatingStars, Slider: arrows, Home / End, Enter.
+- PickList: arrows, Home / End; Space selects, Shift + arrows and Ctrl + A select several. Enter moves to the other list, Alt + up / down moves inside the list.
 - Menu: arrows, Home / End, letters, Enter or Space. Right opens a submenu, left or Escape closes it.
 - Popover: Escape and Tab out of it close it.
 

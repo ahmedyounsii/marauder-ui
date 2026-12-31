@@ -1,0 +1,128 @@
+<button
+  #swatch
+  type="button"
+  class="swatch-button"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="popover().open()"
+  [attr.aria-label]="'colorPicker.open' | mTranslate"
+  [disabled]="isDisabled()"
+  (click)="toggle()"
+>
+  <span class="swatch" [class.none]="!hex()" [style.--color]="hex() || null"></span>
+</button>
+<input
+  #field
+  type="text"
+  dir="ltr"
+  autocomplete="off"
+  spellcheck="false"
+  [attr.id]="inputId() || null"
+  [attr.name]="name() || null"
+  [attr.aria-label]="ariaLabel() || (inputId() ? null : ('colorPicker.label' | mTranslate))"
+  [attr.aria-invalid]="invalid() || null"
+  [class.clearable]="showClear()"
+  [placeholder]="placeholder() || (alpha() ? '#rrggbbaa' : '#rrggbb')"
+  [value]="text()"
+  [disabled]="isDisabled()"
+  (input)="onInput($event)"
+  (blur)="onBlur()"
+  (keydown)="onFieldKeydown($event)"
+/>
+@if (showClear() && value() && !isDisabled()) {
+  <button
+    type="button"
+    class="clear"
+    [attr.aria-label]="'common.clear' | mTranslate"
+    (click)="clear()"
+  >
+    <i class="mi mi-close" aria-hidden="true"></i>
+  </button>
+}
+
+<m-popover [offset]="4" (closed)="onClosed()">
+  <div class="color-panel" role="dialog" [attr.aria-label]="'colorPicker.label' | mTranslate">
+    <div
+      class="area"
+      role="slider"
+      tabindex="0"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      [attr.aria-valuenow]="saturation()"
+      [attr.aria-valuetext]="areaText()"
+      [attr.aria-label]="'colorPicker.area' | mTranslate"
+      [style.--color]="hueColor()"
+      (pointerdown)="onAreaDown($event)"
+      (pointermove)="onAreaMove($event)"
+      (keydown)="onAreaKeydown($event)"
+      (keydown.enter)="onEnter($event)"
+    >
+      <span
+        class="handle"
+        [style.left.%]="color().s"
+        [style.top.%]="100 - color().v"
+        [style.--color]="opaqueColor()"
+      ></span>
+    </div>
+
+    <div class="controls">
+      @if (hasEyeDropper) {
+        <button
+          type="button"
+          class="eyedropper"
+          [attr.aria-label]="'colorPicker.eyedropper' | mTranslate"
+          (click)="pickOnScreen()"
+        >
+          <i class="mi mi-eyedropper" aria-hidden="true"></i>
+        </button>
+      }
+      <div class="ranges">
+        <input
+          type="range"
+          class="hue"
+          min="0"
+          max="360"
+          [value]="hue()"
+          [attr.aria-label]="'colorPicker.hue' | mTranslate"
+          (input)="change({ h: numberOf($event) })"
+          (keydown.enter)="onEnter($event)"
+        />
+        @if (alpha()) {
+          <input
+            type="range"
+            class="opacity"
+            min="0"
+            max="100"
+            [value]="opacity()"
+            [attr.aria-label]="'colorPicker.opacity' | mTranslate"
+            [attr.aria-valuetext]="opacity() + '%'"
+            [style.--color]="opaqueColor()"
+            (input)="change({ a: numberOf($event) / 100 })"
+            (keydown.enter)="onEnter($event)"
+          />
+        }
+      </div>
+    </div>
+
+    @if (swatches().length) {
+      <div
+        class="presets"
+        role="group"
+        [attr.aria-label]="'colorPicker.presets' | mTranslate"
+        (keydown)="onPresetKeydown($event)"
+      >
+        @for (preset of swatches(); track $index) {
+          <button
+            type="button"
+            class="preset swatch"
+            [attr.aria-label]="preset.label | mTranslate"
+            [attr.aria-pressed]="preset.hex === hex()"
+            [attr.tabindex]="$index === tabPreset() ? 0 : -1"
+            [style.--color]="preset.hex"
+            (focus)="onPresetFocus($index)"
+            (click)="pickPreset(preset.color)"
+          ></button>
+        }
+      </div>
+    }
+  </div>
+</m-popover>

@@ -1,0 +1,271 @@
+@use '../../shared/field/field' as *;
+
+// Defaults of the variables. :where() keeps them weak: any rule on m-color-picker overrides them
+:where(:host) {
+  --m-color-picker-width: 10rem;
+  --m-color-picker-padding: 0.5rem 0.75rem;
+  --m-color-picker-font-size: 14px;
+  --m-color-picker-height: var(--m-input-height, 38px);
+  --m-color-picker-background: var(--m-surface-0);
+  --m-color-picker-color: var(--m-surface-700);
+  --m-color-picker-border-color: var(--m-input-border-color);
+  --m-color-picker-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
+  --m-color-picker-placeholder-color: var(--m-surface-500);
+  --m-color-picker-hover-border-color: var(--m-input-hover-border-color);
+  --m-color-picker-focus-border-color: var(--m-primary-500);
+  --m-color-picker-invalid-color: var(--m-red-400);
+  --m-color-picker-disabled-background: var(--m-surface-200);
+  --m-color-picker-disabled-color: var(--m-surface-500);
+  --m-color-picker-readonly-background: var(--m-surface-100);
+  --m-color-picker-radius: var(--m-input-radius);
+  --m-color-picker-icon-color: var(--m-surface-400);
+
+  /* Color in the field, and colors under the panel */
+  --m-color-picker-swatch-size: 20px;
+  --m-color-picker-swatch-radius: var(--m-input-radius);
+  --m-color-picker-preset-size: 24px;
+
+  /* Panel */
+  --m-color-picker-panel-width: 14rem;
+  --m-color-picker-area-height: 9rem;
+  --m-color-picker-track-size: 12px;
+  --m-color-picker-track-radius: var(--m-input-radius);
+  --m-color-picker-handle-size: 16px;
+}
+
+:host {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: var(--m-color-picker-width);
+  min-width: 0;
+  max-width: 100%;
+}
+
+:host(.fluid) {
+  display: flex;
+  width: 100%;
+}
+
+// The color, over the squares that show through when it is not opaque
+@mixin over-squares($image) {
+  background:
+    $image,
+    repeating-conic-gradient(#ccc 0 25%, #fff 0 50%) 0 0 / 8px 8px;
+}
+
+input[type='text'] {
+  @include field('color-picker');
+
+  width: 100%;
+  height: var(--m-color-picker-height);
+  // Room for the color on the start side
+  padding-inline-start: calc(var(--m-color-picker-swatch-size) + 1.25rem);
+  font-variant-numeric: tabular-nums;
+
+  &.clearable {
+    padding-inline-end: 2.25rem;
+  }
+}
+
+:host(.invalid) input[type='text']:enabled,
+:host(.ng-invalid.ng-dirty) input[type='text']:enabled {
+  @include field-invalid('color-picker');
+}
+
+.swatch-button,
+.clear,
+.eyedropper {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--m-input-radius);
+  background: none;
+  color: var(--m-color-picker-icon-color);
+
+  &:focus-visible {
+    outline: 2px solid var(--m-color-picker-focus-border-color);
+  }
+
+  &:hover:enabled {
+    color: var(--m-surface-800);
+  }
+}
+
+.swatch-button {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 6px;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+
+.clear {
+  position: absolute;
+  inset-inline-end: 4px;
+
+  i {
+    font-size: 0.75rem;
+  }
+}
+
+.swatch {
+  @include over-squares(linear-gradient(var(--color), var(--color)));
+
+  display: block;
+  width: var(--m-color-picker-swatch-size);
+  height: var(--m-color-picker-swatch-size);
+  border-radius: var(--m-color-picker-swatch-radius);
+  // Keeps the edge of a color close to the one of the background
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m-surface-900) 20%, transparent);
+
+  // No color: a line across
+  &.none {
+    background: linear-gradient(
+      to top left,
+      transparent calc(50% - 1px),
+      var(--m-red-400) calc(50% - 1px) calc(50% + 1px),
+      transparent calc(50% + 1px)
+    );
+  }
+}
+
+/* Panel, in the popover */
+
+m-popover {
+  --m-popover-border: 1px solid var(--m-input-border-color);
+  --m-popover-radius: var(--m-input-radius);
+}
+
+.color-panel {
+  display: grid;
+  gap: 12px;
+  width: var(--m-color-picker-panel-width);
+}
+
+@mixin handle {
+  box-sizing: border-box;
+  width: var(--m-color-picker-handle-size);
+  height: var(--m-color-picker-handle-size);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 35%),
+    0 1px 3px rgb(0 0 0 / 30%);
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--m-color-picker-focus-border-color);
+  outline-offset: 2px;
+}
+
+// Saturation from left to right, brightness from bottom to top
+.area {
+  position: relative;
+  height: var(--m-color-picker-area-height);
+  border-radius: var(--m-color-picker-swatch-radius);
+  background:
+    linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent),
+    var(--color);
+  cursor: crosshair;
+  // Dragged with a finger, the page does not scroll
+  touch-action: none;
+  user-select: none;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.handle {
+  @include handle;
+
+  position: absolute;
+  background: var(--color);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ranges {
+  display: grid;
+  flex: 1;
+  gap: 12px;
+  min-width: 0;
+}
+
+input[type='range'] {
+  display: block;
+  width: 100%;
+  height: var(--m-color-picker-track-size);
+  border-radius: var(--m-color-picker-track-radius);
+  // As the colors of the tracks, also in right-to-left pages
+  direction: ltr;
+  cursor: pointer;
+  appearance: none;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &::-webkit-slider-thumb {
+    @include handle;
+
+    appearance: none;
+  }
+
+  &::-moz-range-thumb {
+    @include handle;
+
+    background: transparent;
+  }
+}
+
+.hue {
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+
+.opacity {
+  @include over-squares(linear-gradient(to right, transparent, var(--color)));
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.preset {
+  width: var(--m-color-picker-preset-size);
+  height: var(--m-color-picker-preset-size);
+  border: none;
+
+  &[aria-pressed='true'] {
+    outline: 2px solid var(--m-surface-500);
+    outline-offset: 2px;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

@@ -286,42 +286,47 @@
                 } @else if (templates().get(column.field); as template) {
                   <ng-container
                     [ngTemplateOutlet]="template"
-                    [ngTemplateOutletContext]="{ $implicit: cell.value, row: item.row }"
+                    [ngTemplateOutletContext]="{ $implicit: cell.value, row: item.row, column, content }"
                   />
-                } @else if (cell.empty) {
-                  <span class="none">—</span>
                 } @else {
-                  @switch (column.type) {
-                    @case ('tag') {
-                      <span class="tags">
-                        @for (tag of cell.tags; track $index) {
-                          <m-tag
-                            [variant]="tag.variant"
-                            [icon]="tag.icon"
-                            [display]="column.display ?? 'filled'"
-                            [size]="column.size ?? 'sm'"
-                            >{{ tag.label | mTranslate }}</m-tag
-                          >
-                        }
-                      </span>
-                    }
-                    @case ('boolean') {
-                      <i
-                        [class]="cell.value ? 'mi mi-tick yes' : 'mi mi-close no'"
-                        aria-hidden="true"
-                      ></i>
-                      <span class="visually-hidden">{{
-                        (cell.value ? 'common.yes' : 'common.no') | mTranslate
-                      }}</span>
-                    }
-                    @case ('image') {
-                      <img [src]="cell.text" [alt]="altOf(item.row, column)" loading="lazy" />
-                    }
-                    @default {
-                      {{ cell.text }}
+                  <ng-container [ngTemplateOutlet]="content" />
+                }
+                <ng-template #content>
+                  @if (cell.empty) {
+                    <span class="none">—</span>
+                  } @else {
+                    @switch (column.type) {
+                      @case ('tag') {
+                        <span class="tags">
+                          @for (tag of cell.tags; track $index) {
+                            <m-tag
+                              [variant]="tag.variant"
+                              [icon]="tag.icon"
+                              [display]="column.display ?? 'filled'"
+                              [size]="column.size ?? 'sm'"
+                              >{{ tag.label | mTranslate }}</m-tag
+                            >
+                          }
+                        </span>
+                      }
+                      @case ('boolean') {
+                        <i
+                          [class]="cell.value ? 'mi mi-tick yes' : 'mi mi-close no'"
+                          aria-hidden="true"
+                        ></i>
+                        <span class="visually-hidden">{{
+                          (cell.value ? 'common.yes' : 'common.no') | mTranslate
+                        }}</span>
+                      }
+                      @case ('image') {
+                        <img [src]="cell.text" [alt]="altOf(item.row, column)" loading="lazy" />
+                      }
+                      @default {
+                        {{ cell.text }}
+                      }
                     }
                   }
-                }
+                </ng-template>
               </div>
               @if (loading()) {
                 @let skeleton = skeletonOf(column, r, i);

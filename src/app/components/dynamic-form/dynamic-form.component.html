@@ -25,33 +25,35 @@
           @case ('checkbox') {}
           @case ('switch') {}
           @case ('radio') {
-            <span class="label" [id]="id + '-label'">
+            <span class="label" [class.visually-hidden]="compact()" [id]="id + '-label'">
               {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
             </span>
           }
           @case ('selectbutton') {
-            <span class="label">
+            <span class="label" [class.visually-hidden]="compact()">
               {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
             </span>
           }
           @case ('slider') {
             <span class="label">
-              {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
+              <span [class.visually-hidden]="compact()">
+                {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
+              </span>
               <span class="value">{{ control.value }}</span>
             </span>
           }
           @case ('knob') {
-            <span class="label">
+            <span class="label" [class.visually-hidden]="compact()">
               {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
             </span>
           }
           @case ('rating') {
-            <span class="label">
+            <span class="label" [class.visually-hidden]="compact()">
               {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
             </span>
           }
           @default {
-            <label class="label" [for]="id">
+            <label class="label" [class.visually-hidden]="compact()" [for]="id">
               {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
             </label>
           }
@@ -113,6 +115,19 @@
             [mask]="field.mask"
             [unmask]="field.unmask"
             [icon]="field.icon ?? ''"
+            [required]="view.required"
+            [invalid]="!!error"
+            [describedBy]="describedBy"
+          />
+        }
+        @case ('otp') {
+          <m-input-otp
+            [formControl]="control"
+            [inputId]="id"
+            [ariaLabel]="label"
+            [length]="field.length ?? 6"
+            [characters]="field.characters ?? 'digits'"
+            [masked]="field.masked"
             [required]="view.required"
             [invalid]="!!error"
             [describedBy]="describedBy"
@@ -201,6 +216,19 @@
             [invalid]="!!error"
           />
         }
+        @case ('color') {
+          <m-color-picker
+            fluid
+            [formControl]="control"
+            [inputId]="id"
+            [name]="field.name"
+            [placeholder]="placeholder"
+            [alpha]="field.alpha"
+            [presets]="field.presets ?? []"
+            [showClear]="field.showClear"
+            [invalid]="!!error"
+          />
+        }
         @case ('file') {
           <m-file-upload
             [formControl]="control"
@@ -215,7 +243,7 @@
         @case ('checkbox') {
           <label class="choice single">
             <m-checkbox [formControl]="control" [inputId]="id" />
-            <span>
+            <span [class.visually-hidden]="compact()">
               {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
             </span>
           </label>
@@ -223,7 +251,7 @@
         @case ('switch') {
           <label class="choice single">
             <m-toggleswitch [formControl]="control" />
-            <span>
+            <span [class.visually-hidden]="compact()">
               {{ label }}<ng-container [ngTemplateOutlet]="star" [ngTemplateOutletContext]="view" />
             </span>
           </label>
@@ -286,6 +314,23 @@
             (valueChange)="pick(field.name, $event)"
           />
         }
+        @case ('component') {
+          <ng-container
+            [mFormComponent]="field.component"
+            [control]="control"
+            [value]="control.value"
+            [inputs]="view.inputs"
+            [optionalInputs]="{
+              inputId: id,
+              ariaLabel: label,
+              placeholder,
+              disabled: view.disabled,
+              required: view.required,
+              invalid: !!error,
+            }"
+            (picked)="pick(field.name, $event)"
+          />
+        }
         @default {
           <m-input
             fluid
@@ -312,13 +357,15 @@
     </div>
   }
 
-  <div class="actions">
-    <ng-content select="[formActions]">
-      <m-button type="submit" [loading]="loading()" [disabled]="disabled()">{{
-        submitLabel() || 'common.save' | mTranslate
-      }}</m-button>
-    </ng-content>
-  </div>
+  @if (!compact()) {
+    <div class="actions">
+      <ng-content select="[formActions]">
+        <m-button type="submit" [loading]="loading()" [disabled]="disabled()">{{
+          submitLabel() || 'common.save' | mTranslate
+        }}</m-button>
+      </ng-content>
+    </div>
+  }
 </form>
 
 <ng-template #star let-required="required">
