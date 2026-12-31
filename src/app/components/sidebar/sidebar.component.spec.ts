@@ -55,6 +55,20 @@ class NestedHost {
   readonly collapsed = signal(false);
 }
 
+@Component({
+  imports: [SidebarComponent],
+  template: `<m-sidebar [items]="items" [iconTile]="tile()" [collapsed]="collapsed()" />`,
+})
+class TileHost {
+  readonly items: SidebarItem[] = [
+    { label: 'Home', icon: 'mi mi-home-1', color: 'rgb(1, 2, 3)' },
+    { label: 'Orders', icon: 'mi mi-cart-1' },
+    { label: 'Files' },
+  ];
+  readonly tile = signal(false);
+  readonly collapsed = signal(false);
+}
+
 const toggle = () => find('.toggle button');
 const texts = () => findAll('m-sidebar .item').map((item) => item.textContent!.trim());
 const compact = () => find('.panel').classList.contains('compact');
@@ -186,7 +200,7 @@ describe('SidebarComponent', () => {
     await click(fixture, files());
     expect(texts()).toEqual(['Shop', 'Files', 'Quotes']);
     expect(files().getAttribute('aria-expanded')).toBe('true');
-    expect(byText('m-sidebar .item', 'Quotes').offsetHeight).toBeLessThan(files().offsetHeight);
+    expect(byText('m-sidebar .item', 'Quotes').offsetHeight).toBe(files().offsetHeight);
     expect(fixture.componentInstance.active()).toBe('');
     expect(await accessibilityProblems()).toEqual([]);
     await click(fixture, byText('m-sidebar .item', 'Quotes'));
@@ -223,6 +237,36 @@ describe('SidebarComponent', () => {
     await click(fixture, findAll('m-sidebar .item')[1]);
     expect(fixture.componentInstance.collapsed()).toBe(false);
     expect(texts()).toEqual(['Shop', 'Files', 'Quotes']);
+  });
+
+  it('gives its color to an icon, in a tile or not', async () => {
+    const fixture = await render(TileHost);
+    const color = (selector: string) => getComputedStyle(find(selector)).color;
+    const paddings = () => findAll('m-sidebar .item').map((item) => getComputedStyle(item).padding);
+    expect(findAll('m-sidebar .item m-icon')).toHaveLength(0);
+    expect(color('.item .mi-home-1')).toBe('rgb(1, 2, 3)');
+
+    fixture.componentInstance.tile.set(true);
+    await fixture.whenStable();
+    const tiles = findAll('m-sidebar .item m-icon');
+    expect(tiles).toHaveLength(2);
+    expect(tiles[0].getBoundingClientRect().width).toBe(28);
+    expect(color('.item .mi-home-1')).toBe('rgb(1, 2, 3)');
+    expect(color('.item .mi-cart-1')).not.toBe('rgb(1, 2, 3)');
+
+    // Closer to the edge, but not the item without an icon
+    expect(paddings()).toEqual(['0px 10px 0px 6px', '0px 10px 0px 6px', '0px 10px']);
+
+    // The letter of an item without an icon stays simple text
+    fixture.componentInstance.collapsed.set(true);
+    await fixture.whenStable();
+    expect(findAll('m-sidebar .item m-icon')).toHaveLength(2);
+    expect(find('.letter').textContent).toBe('F');
+    expect(paddings()).toEqual(['0px', '0px', '0px']);
+    // Without the square
+    const tile = find('m-sidebar .item m-icon');
+    expect(tile.getBoundingClientRect().width).toBeLessThan(28);
+    expect(getComputedStyle(tile).backgroundColor).toBe('rgba(0, 0, 0, 0)');
   });
 
   it('tells the footer when it is collapsed', async () => {

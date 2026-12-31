@@ -1,0 +1,59 @@
+<!-- A horizontal line may scroll: the keyboard has to reach it -->
+<ol
+  role="list"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.tabindex]="orientation() === 'horizontal' ? 0 : null"
+>
+  @for (item of items(); track $index; let last = $last) {
+    <li [class.with-dot]="!item.icon && !markerTpl()">
+      @if (oppositeTpl(); as template) {
+        <div class="opposite">
+          <ng-container
+            [ngTemplateOutlet]="template"
+            [ngTemplateOutletContext]="{ $implicit: item, index: $index }"
+          />
+        </div>
+      } @else if (item.date) {
+        <div class="opposite">{{ item.date }}</div>
+      }
+      <div class="track">
+        <div class="marker">
+          @if (markerTpl(); as template) {
+            <ng-container
+              [ngTemplateOutlet]="template"
+              [ngTemplateOutletContext]="{ $implicit: item, index: $index }"
+            />
+          } @else if (item.icon) {
+            <m-icon
+              size="sm"
+              [icon]="item.icon"
+              [severity]="item.severity ?? 'primary'"
+              [style.--m-icon-color]="item.color || null"
+            />
+          } @else {
+            <span
+              [class]="'dot ' + (item.severity ?? 'primary')"
+              [style.border-color]="item.color || null"
+            ></span>
+          }
+        </div>
+        @if (!last) {
+          <div class="line"></div>
+        }
+      </div>
+      <div class="content">
+        @if (itemTpl(); as template) {
+          <ng-container
+            [ngTemplateOutlet]="template"
+            [ngTemplateOutletContext]="{ $implicit: item, index: $index }"
+          />
+        } @else {
+          <div class="title">{{ item.title | mTranslate }}</div>
+          @if (item.description) {
+            <div class="description">{{ item.description | mTranslate }}</div>
+          }
+        }
+      </div>
+    </li>
+  }
+</ol>

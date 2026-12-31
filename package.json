@@ -10,7 +10,11 @@
     "build-storybook": "ng run marauder-ui:build-storybook",
     "test": "ng test --no-watch",
     "test:a11y": "node scripts/check-a11y.mjs",
-    "build:lib": "node scripts/build-lib.mjs"
+    "test:ssr": "node scripts/check-ssr.mjs",
+    "test:ng-add": "node scripts/check-ng-add.mjs",
+    "size": "node scripts/check-size.mjs",
+    "build:lib": "node scripts/build-lib.mjs",
+    "release": "node scripts/release.mjs"
   },
   "private": true,
   "license": "MIT",
@@ -24,14 +28,18 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular-devkit/schematics": "^22.3.2",
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
+    "@angular/platform-server": "^22.3.4",
+    "@schematics/angular": "^22.3.2",
     "@storybook/addon-a11y": "^11.1.0",
     "@storybook/addon-docs": "^11.1.0",
     "@storybook/angular-vite": "^11.1.0",
     "@vitest/browser-playwright": "^5.1.2",
     "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
     "ng-packagr": "^22.3.0",
     "playwright": "^1.66.1",
     "prettier": "^3.8.1",

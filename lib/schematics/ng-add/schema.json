@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "marauder-ui-ng-add",
+  "title": "Options of ng add marauder-ui",
+  "type": "object",
+  "properties": {
+    "project": {
+      "type": "string",
+      "description": "The app to set up",
+      "$default": { "$source": "projectName" }
+    },
+    "lang": {
+      "type": "string",
+      "description": "Language of the texts built in the components",
+      "enum": ["en", "fr"],
+      "default": "en",
+      "x-prompt": {
+        "message": "Which language for the texts built in the components?",
+        "type": "list",
+        "items": [
+          { "value": "en", "label": "English" },
+          { "value": "fr", "label": "French" }
+        ]
+      }
+    },
+    "reset": {
+      "type": "boolean",
+      "description": "Adds reset.css and montserrat.css, which change the look of the whole page",
+      "default": false,
+      "x-prompt": "Use the look of Marauder UI for the whole page (margins, headings, background, Montserrat font)?"
+    },
+    "utilities": {
+      "type": "boolean",
+      "description": "Adds utilities.css: classes for spacing, flex, grid, texts and colors",
+      "default": false,
+      "x-prompt": "Add the utility classes (spacing, flex, grid, texts, colors)?"
+    },
+    "images": {
+      "type": "boolean",
+      "description": "Copies the flags and the currency icons in the build",
+      "default": true,
+      "x-prompt": "Add the flags and the currency icons (country, currency and phone fields)?"
+    }
+  }
+}

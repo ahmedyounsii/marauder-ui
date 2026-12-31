@@ -20,6 +20,7 @@ import { LanguageService } from '../../services/language.service';
 import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
 import { searchable } from '../../shared/text/searchable';
 import { ButtonComponent } from '../button/button.component';
+import { IconComponent } from '../icon/icon.component';
 import { InputComponent } from '../input/input.component';
 import { TooltipDirective } from '../tooltip/tooltip.component';
 
@@ -28,6 +29,8 @@ export interface SidebarItem {
   label: string;
   // Icon classes, e.g. "mi mi-home-1". Without one, the collapsed sidebar shows the first letter
   icon?: string;
+  // Color of the icon, any CSS color, e.g. "var(--m-green-500)"
+  color?: string;
   // Makes it a link
   href?: string;
   target?: string;
@@ -72,11 +75,18 @@ function toggled(ids: ReadonlySet<string>, id: string): ReadonlySet<string> {
 // and navigate.
 @Component({
   selector: 'm-sidebar',
-  imports: [NgTemplateOutlet, UiTranslatePipe, ButtonComponent, InputComponent, TooltipDirective],
+  imports: [
+    NgTemplateOutlet,
+    UiTranslatePipe,
+    ButtonComponent,
+    IconComponent,
+    InputComponent,
+    TooltipDirective,
+  ],
   templateUrl: './sidebar.component.html',
   styleUrls: ['../../shared/base.scss', './sidebar.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.collapsed]': 'isCollapsed()' },
+  host: { '[class.collapsed]': 'isCollapsed()', '[class.icon-tile]': 'iconTile()' },
 })
 export class SidebarComponent {
   readonly items = input<readonly SidebarItem[]>([]);
@@ -87,6 +97,8 @@ export class SidebarComponent {
   readonly collapsedChange = output<boolean>();
   // Collapsed, the mouse opens it over the page
   readonly expandOnHover = input(true, { transform: booleanAttribute });
+  // The icons are small m-icon, on a square tinted with the color of the item
+  readonly iconTile = input(false, { transform: booleanAttribute });
   readonly showSearch = input(true, { transform: booleanAttribute });
   // Text of the search field, that filters the items
   readonly search = model('');

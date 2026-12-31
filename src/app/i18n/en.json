@@ -56,6 +56,10 @@
     "placeholder": "Phone number",
     "dialCode": "Country code"
   },
+  "otp": {
+    "label": "Verification code",
+    "character": "Character {{index}} of {{total}}"
+  },
   "paginator": {
     "report": "{currentPage} of {totalPages}",
     "first": "First page",
@@ -86,7 +90,12 @@
     "min": "Minimum",
     "max": "Maximum",
     "all": "All",
-    "clearFilter": "Clear the filter"
+    "clearFilter": "Clear the filter",
+    "actions": "Actions",
+    "edit": "Edit {{column}}",
+    "editRow": "Edit row {{row}}",
+    "saveRow": "Save row {{row}}",
+    "cancelRow": "Cancel the changes of row {{row}}"
   },
   "datepicker": {
     "label": "Date",
@@ -138,6 +147,10 @@
     "label": "Breadcrumb",
     "more": "Show the hidden pages"
   },
+  "headerNav": {
+    "label": "Main navigation",
+    "open": "Open the menu"
+  },
   "sidebar": {
     "label": "Main menu",
     "expand": "Expand the menu",
@@ -185,6 +198,16 @@
     "minute": "mm",
     "now": "Now"
   },
+  "colorPicker": {
+    "label": "Color",
+    "open": "Choose a color",
+    "area": "Saturation and brightness",
+    "areaValue": "Saturation {{saturation}}%, brightness {{brightness}}%",
+    "hue": "Hue",
+    "opacity": "Opacity",
+    "presets": "Suggested colors",
+    "eyedropper": "Pick a color on the screen"
+  },
   "progress": {
     "label": "Progress"
   },
@@ -196,6 +219,21 @@
     "goTo": "Slide {{index}}",
     "pause": "Pause the slides",
     "play": "Play the slides"
+  },
+  "organization": {
+    "label": "Organization chart",
+    "team": "Team of {{name}}"
+  },
+  "pickList": {
+    "source": "Available",
+    "target": "Selected",
+    "empty": "Drag items here",
+    "drop": "Drop here",
+    "move": "Move the selection to {{list}}",
+    "moveAll": "Move everything to {{list}}",
+    "items": "{{count}} items",
+    "moved": "{{name}} moved to {{list}}",
+    "reordered": "{{name}} moved to position {{position}} of {{total}}"
   },
   "splitter": {
     "resize": "Resize the panels"

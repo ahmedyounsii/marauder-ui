@@ -5,7 +5,7 @@
   --m-sidebar-height: 100dvh;
   --m-sidebar-padding: 12px;
   --m-sidebar-gap: var(--m-spacing-md);
-  --m-sidebar-background: var(--m-surface-0);
+  --m-sidebar-background: var(--m-surface-50);
   --m-sidebar-border: var(--m-global-border);
   --m-sidebar-shadow: var(--m-shadow-lg);
   --m-sidebar-z-index: 10;
@@ -13,15 +13,18 @@
   --m-sidebar-search-radius: var(--m-card-radius);
   --m-sidebar-font-size: var(--m-font-size-sm);
   --m-sidebar-item-gap: 5px;
-  --m-sidebar-item-height: 36px;
-  --m-sidebar-nested-item-height: 32px;
+  --m-sidebar-item-size: 40px;
+  --m-sidebar-nested-item-size: 40px;
+  --m-sidebar-item-tile-size: 40px;
+  --m-sidebar-item-tile-padding: 6px;
   --m-sidebar-item-padding: 10px;
   --m-sidebar-item-radius: var(--m-card-radius);
   --m-sidebar-item-color: var(--m-surface-700);
   --m-sidebar-item-hover-background: var(--m-surface-100);
-  --m-sidebar-item-active-background: var(--m-surface-200);
-  --m-sidebar-item-active-color: var(--m-surface-900);
+  --m-sidebar-item-active-background: var(--m-surface-100);
+  --m-sidebar-item-active-color: var(--m-surface-700);
   --m-sidebar-icon-size: 18px;
+  --m-sidebar-icon-radius: var(--m-card-radius);
   /* The labels line up with the one above */
   --m-sidebar-nested-indent: calc(var(--m-sidebar-icon-size) + var(--m-sidebar-item-padding));
   --m-sidebar-focus-color: var(--m-primary-500);
@@ -38,6 +41,17 @@
   height: var(--m-sidebar-height);
   font-size: var(--m-sidebar-font-size);
   transition: width 0.2s ease;
+}
+
+:host(.icon-tile) {
+  .item {
+    height: var(--m-sidebar-item-tile-size);
+  }
+
+  // The tile is closer to the edge than a bare icon. Collapsed, it is centered
+  .panel:not(.compact) .item:has(m-icon) {
+    padding-inline: var(--m-sidebar-item-tile-padding) var(--m-sidebar-item-padding);
+  }
 }
 
 :host(.collapsed) {
@@ -83,12 +97,17 @@
 
 // At the end of the header, also without a logo
 .toggle {
+  --m-button-radius: var(--m-card-radius);
+
   margin-inline-start: auto;
 }
 
 .search {
   flex: none;
-  padding: 0 var(--m-sidebar-padding) var(--m-sidebar-padding);
+  padding-bottom: var(--m-sidebar-padding);
+  border-bottom: var(--m-global-border);
+  margin-bottom: var(--m-sidebar-padding);
+  margin-inline: var(--m-sidebar-padding);
 
   m-input {
     --m-input-radius: var(--m-sidebar-search-radius);
@@ -152,7 +171,7 @@ ul {
   align-items: center;
   gap: var(--m-sidebar-item-padding);
   width: 100%;
-  height: var(--m-sidebar-item-height);
+  height: var(--m-sidebar-item-size);
   padding: 0 var(--m-sidebar-item-padding);
   border: none;
   border-radius: var(--m-sidebar-item-radius);
@@ -185,16 +204,28 @@ ul {
   }
 
   li li > & {
-    height: var(--m-sidebar-nested-item-height);
+    height: var(--m-sidebar-nested-item-size);
   }
 
   .compact & {
     justify-content: center;
     padding: 0;
+    width: var(--m-sidebar-item-size);
+    height: var(--m-sidebar-item-size);
   }
 }
 
-.icon {
+.item m-icon {
+  --m-icon-radius: var(--m-sidebar-icon-radius);
+
+  // Collapsed: only the icon, without its tile
+  .compact & {
+    --m-icon-size: auto;
+    --m-icon-background: none;
+  }
+}
+
+.glyph {
   flex: none;
   width: var(--m-sidebar-icon-size);
   font-size: var(--m-sidebar-icon-size);
@@ -232,7 +263,8 @@ ul {
 
 .footer {
   flex: none;
-  padding: var(--m-sidebar-padding);
+  padding-block: var(--m-sidebar-padding);
+  margin-inline: var(--m-sidebar-padding);
   overflow: hidden;
   border-top: var(--m-sidebar-border);
 }

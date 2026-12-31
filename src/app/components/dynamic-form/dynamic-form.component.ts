@@ -28,12 +28,14 @@ import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
 import { AutocompleteComponent } from '../autocomplete/autocomplete.component';
 import { ButtonComponent } from '../button/button.component';
 import { CheckboxComponent } from '../checkbox/checkbox.component';
+import { ColorPickerComponent } from '../color-picker/color-picker.component';
 import { CountrySelectComponent } from '../country-select/country-select.component';
 import { CurrencySelectComponent } from '../currency-select/currency-select.component';
 import { DatepickerComponent } from '../datepicker/datepicker.component';
 import { FileUploadComponent } from '../file-upload/file-upload.component';
 import { InputMaskComponent } from '../input-mask/input-mask.component';
 import { InputNumberComponent } from '../input-number/input-number.component';
+import { InputOtpComponent } from '../input-otp/input-otp.component';
 import { InputComponent } from '../input/input.component';
 import { KnobComponent } from '../knob/knob.component';
 import { PasswordComponent } from '../password/password.component';
@@ -52,6 +54,7 @@ import {
   FormCondition,
   isEmptyFormValue,
 } from './form-conditions';
+import { FormComponentDirective } from './form-component.directive';
 import { DynamicFormField, FormOptions } from './form-fields';
 
 type Controls = Record<string, FormControl<unknown>>;
@@ -63,6 +66,8 @@ type FieldView = {
   required: boolean;
   disabled: boolean;
   options: SelectButtonOption<unknown>[];
+  // Of a 'component' field
+  inputs: Record<string, unknown>;
 };
 
 let nextId = 0;
@@ -91,6 +96,7 @@ function defaultOf(field: DynamicFormField): unknown {
     case 'textarea':
     case 'password':
     case 'mask':
+    case 'otp':
       return '';
     default:
       return null;
@@ -124,13 +130,16 @@ function sameValues(a: DynamicFormValue, b: DynamicFormValue): boolean {
     AutocompleteComponent,
     ButtonComponent,
     CheckboxComponent,
+    ColorPickerComponent,
     CountrySelectComponent,
     CurrencySelectComponent,
     DatepickerComponent,
     FileUploadComponent,
+    FormComponentDirective,
     InputComponent,
     InputMaskComponent,
     InputNumberComponent,
+    InputOtpComponent,
     KnobComponent,
     PasswordComponent,
     PhoneInputComponent,
@@ -163,10 +172,14 @@ export class DynamicFormComponent {
   readonly loading = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   readonly ariaLabel = input('');
+  // Only the fields: no button, and the labels are only read by the screen readers. E.g. in a table
+  readonly compact = input(false, { transform: booleanAttribute });
   // Sent when every visible field is valid; if not, the errors show and the first one gets the focus
   readonly formSubmit = output<DynamicFormValue>();
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  // To know where the form is, e.g. in which cell of a table
+  readonly element = this.host.nativeElement;
   private readonly language = inject(LanguageService);
   private readonly id = `m-dynamic-form-${nextId++}`;
 
@@ -217,6 +230,7 @@ export class DynamicFormComponent {
         required: this.check(field.required, false, shown),
         disabled: this.disabled() || this.check(field.disabled, false, shown),
         options: 'options' in field ? this.optionsOf(field.options, shown) : [],
+        inputs: field.type === 'component' ? this.inputsOf(field.inputs, shown) : {},
       }));
   });
 
@@ -265,14 +279,16 @@ export class DynamicFormComponent {
 
   // Sends the form, as its button does
   submit() {
-    if (this.loading() || this.disabled()) return;
+    if (this.loading() || this.disabled() || !this.checkFields()) return;
+    this.publish();
+    this.formSubmit.emit(this.result());
+  }
+
+  // True when every visible field is valid. If not, the errors show and the first one gets the focus
+  checkFields(focus = true): boolean {
     this.refresh();
     const form = this.form();
-    if (!form.invalid) {
-      this.publish();
-      this.formSubmit.emit(this.result());
-      return;
-    }
+    if (!form.invalid) return true;
     // Not the hidden ones, which would show up with an error
     for (const { field } of this.views()) {
       const control = form.controls[field.name];
@@ -281,7 +297,8 @@ export class DynamicFormComponent {
       control.markAsDirty();
     }
     const first = this.views().find(({ field }) => form.controls[field.name].invalid);
-    if (first) this.focus(first.field.name);
+    if (first && focus) this.focus(first.field.name);
+    return false;
   }
 
   // Back to the [value] given, or the default values, without errors
@@ -303,7 +320,7 @@ export class DynamicFormComponent {
     const field =
       area?.querySelector<HTMLElement>(`[id="${CSS.escape(`${this.id}-${name}`)}"]`) ??
       area?.querySelector<HTMLElement>(
-        'input:not([tabindex="-1"]), button:not([tabindex="-1"]), [tabindex="0"]',
+        'input:not([tabindex="-1"]), select, textarea, button:not([tabindex="-1"]), [tabindex="0"]',
       );
     field?.focus();
   }
@@ -353,6 +370,13 @@ export class DynamicFormComponent {
     return list.map((option) =>
       typeof option === 'object' ? option : { label: String(option), value: option },
     );
+  }
+
+  private inputsOf(
+    inputs: Extract<DynamicFormField, { type: 'component' }>['inputs'],
+    value: DynamicFormValue,
+  ): Record<string, unknown> {
+    return (typeof inputs === 'function' ? inputs(value, this.data()) : inputs) ?? {};
   }
 
   // Value of a field in the [value] given, or its default one

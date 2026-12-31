@@ -1,0 +1,46 @@
+# Publishes a version on npm and on GitHub when its tag is pushed: see "Release" in README.md.
+# npm knows this file by its name (trusted publishing, no token to keep): don't rename it
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      # The release on GitHub
+      contents: write
+      # Proves to npm where the package comes from
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check the version and read its changes
+        run: node scripts/release.mjs --notes "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+      - run: npm ci
+      - run: npm run build:lib
+      # Trusted publishing needs npm 11.5.1 or later
+      - run: npm install -g npm@11
+      - name: Publish on npm
+        # Already there when the job runs again after a failure of the next step
+        run: npm view "marauder-ui@${GITHUB_REF_NAME#v}" version 2>/dev/null | grep . || npm publish ./dist/ui
+      - name: Release on GitHub
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}

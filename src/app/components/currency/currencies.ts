@@ -1,5 +1,5 @@
 // ISO 4217 codes of the currencies in use (2026), each with its icon in public/currencies
-export const CURRENCY_CODES: readonly string[] = `
+const CODES = `
   AED AFN ALL AMD AOA ARS AUD AWG AZN BAM BBD BDT BHD BIF BMD BND BOB BRL BSD BTN BWP BYN
   BZD CAD CDF CHF CLP CNY COP CRC CUP CVE CZK DJF DKK DOP DZD EGP ERN ETB EUR FJD FKP GBP
   GEL GHS GIP GMD GNF GTQ GYD HKD HNL HTG HUF IDR ILS INR IQD IRR ISK JMD JOD JPY KES KGS
@@ -8,9 +8,12 @@ export const CURRENCY_CODES: readonly string[] = `
   RUB RWF SAR SBD SCR SDG SEK SGD SHP SLE SOS SRD SSP STN SVC SYP SZL THB TJS TMT TND TOP
   TRY TTD TWD TZS UAH UGX USD UYU UZS VED VES VND VUV WST XAF XCD XCG XOF XPF YER ZAR ZMW
   ZWG
-`
-  .trim()
-  .split(/\s+/);
+`;
+
+const readCodes = () => CODES.trim().split(/\s+/);
+
+// PURE: left out of the apps that don't use it
+export const CURRENCY_CODES: readonly string[] = /* @__PURE__ */ readCodes();
 
 // Recent currencies that some browsers don't know yet
 const RECENT: Record<string, { en: string; fr: string }> = {

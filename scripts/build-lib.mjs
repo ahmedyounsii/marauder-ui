@@ -1,5 +1,5 @@
 // Builds the npm package in dist/ui: the list of what it exports (src/public-api.ts), the
-// components (ng-packagr), then the styles, the fonts and the images. Run it with: npm run build:lib
+// components (ng-packagr), then the styles, the fonts, the images and ng add. Run it with: npm run build:lib
 import { execSync } from 'node:child_process';
 import { copyFileSync, cpSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { compile } from 'sass';
@@ -45,5 +45,12 @@ write('montserrat', font('montserrat'));
 for (const name of ['flags', 'currencies']) {
   cpSync(`public/${name}`, `${DIST}/assets/${name}`, { recursive: true });
 }
+// ng add marauder-ui
+execSync('npx tsc -p lib/schematics/tsconfig.json', { stdio: 'inherit' });
+for (const file of ['package.json', 'collection.json', 'ng-add/schema.json']) {
+  copyFileSync(`lib/schematics/${file}`, `${DIST}/schematics/${file}`);
+}
+
 copyFileSync('lib/README.md', `${DIST}/README.md`);
+copyFileSync('CHANGELOG.md', `${DIST}/CHANGELOG.md`);
 copyFileSync('LICENSE', `${DIST}/LICENSE`);

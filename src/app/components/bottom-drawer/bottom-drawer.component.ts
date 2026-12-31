@@ -22,7 +22,9 @@ import { trapTab } from '../../shared/a11y/keyboard';
 
 export const MOBILE_QUERY = '(max-width: 900px)';
 
-export const isMobile = () => window.matchMedia(MOBILE_QUERY).matches;
+// False on the server
+export const isMobile = () =>
+  typeof window !== 'undefined' && window.matchMedia(MOBILE_QUERY).matches;
 
 // Live mobile breakpoint, false on the server. Call it in an injection context
 export function injectIsMobile(): Signal<boolean> {

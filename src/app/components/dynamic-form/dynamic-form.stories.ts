@@ -197,6 +197,7 @@ export const AllTypes: Story = {
       { name: 'password', type: 'password', label: 'password' },
       { name: 'number', type: 'number', label: 'number', min: 0, max: 10, showArrows: true },
       { name: 'mask', type: 'mask', label: 'mask', mask: '99/99' },
+      { name: 'otp', type: 'otp', label: 'otp' },
       { name: 'phone', type: 'phone', label: 'phone', country: 'tn' },
       {
         name: 'autocomplete',
@@ -223,6 +224,7 @@ export const AllTypes: Story = {
       { name: 'date', type: 'date', label: 'date' },
       { name: 'range', type: 'date', label: 'date (range)', range: true },
       { name: 'time', type: 'time', label: 'time' },
+      { name: 'color', type: 'color', label: 'color' },
       { name: 'radio', type: 'radio', label: 'radio', options: ['S', 'M', 'L'] },
       {
         name: 'selectbutton',

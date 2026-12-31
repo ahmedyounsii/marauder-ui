@@ -1,0 +1,210 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-header-nav overrides them
+:where(:host) {
+  --m-header-nav-height: 60px;
+  --m-header-nav-padding: 0 16px;
+  --m-header-nav-gap: var(--m-spacing-md);
+  --m-header-nav-background: var(--m-surface-50);
+  --m-header-nav-border: var(--m-global-border);
+  /* Above the sidebar */
+  --m-header-nav-z-index: 20;
+  --m-header-nav-logo-height: 28px;
+  /* Place of the items: flex-start, center or flex-end */
+  --m-header-nav-align: flex-start;
+  --m-header-nav-font-size: var(--m-font-size-sm);
+  --m-header-nav-item-gap: 5px;
+  --m-header-nav-item-height: 36px;
+  --m-header-nav-item-padding: 10px;
+  --m-header-nav-item-radius: var(--m-card-radius);
+  --m-header-nav-item-color: var(--m-surface-700);
+  --m-header-nav-item-hover-background: var(--m-surface-100);
+  --m-header-nav-item-active-background: var(--m-surface-200);
+  --m-header-nav-item-active-color: var(--m-surface-900);
+  --m-header-nav-icon-size: 18px;
+  --m-header-nav-focus-color: var(--m-primary-500);
+  --m-header-nav-drawer-width: 300px;
+  --m-header-nav-nested-indent: calc(
+    var(--m-header-nav-icon-size) + var(--m-header-nav-item-padding)
+  );
+}
+
+:host {
+  position: sticky;
+  top: 0;
+  z-index: var(--m-header-nav-z-index);
+  display: block;
+  font-size: var(--m-header-nav-font-size);
+}
+
+// The drawer is inside: it must also go over the rest of the page
+:host(.menu-open) {
+  z-index: 1000;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: var(--m-header-nav-gap);
+  height: var(--m-header-nav-height);
+  padding: var(--m-header-nav-padding);
+  border-bottom: var(--m-header-nav-border);
+  background: var(--m-header-nav-background);
+}
+
+.toggle {
+  --m-button-radius: var(--m-card-radius);
+
+  flex: none;
+}
+
+.logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: var(--m-header-nav-logo-height);
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--m-header-nav-gap);
+  margin-inline-start: auto;
+}
+
+ul {
+  display: flex;
+  gap: var(--m-header-nav-item-gap);
+  list-style: none;
+}
+
+// The labels are cut when there is no room for all the items
+.bar {
+  flex: 1;
+  min-width: 0;
+
+  ul {
+    justify-content: var(--m-header-nav-align);
+  }
+
+  li {
+    min-width: 0;
+  }
+}
+
+.side ul {
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--m-header-nav-item-padding);
+  width: 100%;
+  height: var(--m-header-nav-item-height);
+  padding: 0 var(--m-header-nav-item-padding);
+  border: none;
+  border-radius: var(--m-header-nav-item-radius);
+  background: none;
+  color: var(--m-header-nav-item-color);
+  text-align: start;
+  text-decoration: none;
+  transition: background-color 0.2s;
+
+  &:hover:enabled,
+  &:any-link:hover,
+  &[aria-haspopup][aria-expanded='true'] {
+    background: var(--m-header-nav-item-hover-background);
+  }
+
+  &.active,
+  &.active:hover {
+    background: var(--m-header-nav-item-active-background);
+    color: var(--m-header-nav-item-active-color);
+    font-weight: 600;
+  }
+
+  // Inside: the drawer cuts what goes out of it
+  &:focus-visible {
+    outline: 2px solid var(--m-header-nav-focus-color);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.icon {
+  flex: none;
+  width: var(--m-header-nav-icon-size);
+  font-size: var(--m-header-nav-icon-size);
+  line-height: 1;
+  text-align: center;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arrow {
+  flex: none;
+  font-size: 0.75em;
+  transition: transform 0.2s;
+
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+
+m-drawer {
+  --m-drawer-width: var(--m-header-nav-drawer-width);
+}
+
+// The row goes from 0 to the height of the list
+.nested {
+  display: grid;
+  grid-template-rows: 1fr;
+
+  &.opening {
+    animation: open 0.2s ease;
+  }
+
+  &.closing {
+    animation: open 0.2s ease reverse forwards;
+  }
+}
+
+@keyframes open {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+.clip {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.clip > ul {
+  margin-top: var(--m-header-nav-item-gap);
+  padding-inline-start: var(--m-header-nav-nested-indent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .arrow {
+    transition: none;
+  }
+
+  .nested.opening,
+  .nested.closing {
+    animation: none;
+  }
+}

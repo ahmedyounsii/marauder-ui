@@ -29,7 +29,7 @@
   --m-select-list-max-height: 15rem;
   --m-select-search-height: 2.25rem;
   --m-select-search-font-size: 14px;
-  --m-select-option-padding: 0.5rem 0.75rem;
+  --m-select-option-padding: 0.35rem 0.75rem;
   --m-select-option-gap: 8px;
   --m-select-option-font-size: var(--m-select-font-size);
   --m-select-option-radius: calc(var(--m-input-radius) - 4px);
@@ -45,7 +45,7 @@
   align-items: center;
   min-width: 0;
   max-width: 100%;
-  min-height: var(--m-select-height);
+  height: var(--m-select-height);
   border: 1px solid var(--m-select-border-color);
   border-radius: var(--m-select-radius);
   background: var(--m-select-background);

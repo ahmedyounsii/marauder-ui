@@ -31,6 +31,17 @@ npm run test:a11y                # every story with axe, in light and dark mode
 
 `npm run test:a11y` fails on new problems only. The known ones are in `scripts/a11y-known.json`: take a line out once it is fixed. GitHub Actions runs all of it on each push.
 
+The checks of the package need `npm run build:lib` first:
+
+```bash
+npm run test:ssr     # every component rendered on the server, then hydrated in a browser
+npm run test:ng-add  # ng add marauder-ui, on new apps kept in memory
+npm run size         # what the components add to an app
+```
+
+- **test:ssr** renders a new component without inputs. If it needs some, or a parent, add a case in `scripts/ssr/cases.mjs`.
+- **size** fails when a component gets more than 5% larger than in `scripts/size-known.json`. If it is worth it, `npm run size -- --update` writes the new sizes.
+
 ## Styles
 
 `src/styles/` has the files of the package: `core.scss` (needed), `reset.scss` and `utilities.scss` (optional). The components must look right without the reset, so each one starts with `shared/base.scss` in its `styleUrls`: add it to the new ones.
@@ -44,11 +55,11 @@ The Storybook toolbar switches light / dark mode, the primary and surface palett
 | Icons       | All icons, searchable |
 | Theme       | Logo, colors, ThemePanel |
 | Actions     | Button |
-| Forms       | Input / textarea, InputNumber, InputMask, Password, SearchInput, Autocomplete, Select (and MultiSelect with `multiple`), CountrySelect, CurrencySelect, PhoneInput, Datepicker (and date ranges with `range`), TimePicker, FileUpload, Checkbox, Radio, ToggleSwitch, SelectButton, Slider, Knob, RatingStars, DynamicForm (all of them, from a list of fields) |
+| Forms       | Input / textarea, InputNumber, InputMask, InputOtp, Password, SearchInput, Autocomplete, Select (and MultiSelect with `multiple`), CountrySelect, CurrencySelect, PhoneInput, Datepicker (and date ranges with `range`), TimePicker, ColorPicker, FileUpload, Checkbox, Radio, ToggleSwitch, SelectButton, Slider, Knob, RatingStars, DynamicForm (all of them, from a list of fields) |
 | Overlays    | Dialog, ConfirmDialog, Drawer, BottomDrawer, Popover, Menu (submenus and right click), Tooltip, Toast, LoaderMask |
 | Feedback    | Message, Empty, Skeleton, ProgressBar |
-| Navigation  | Breadcrumb, Stepper, Sidebar |
-| Display     | Table, Paginator, NavTabs, Accordion, Panel, Card, Carousel, Tree, Splitter, MeterGroup, Tag, Badge, Avatar, Icon, Country, Currency |
+| Navigation  | Breadcrumb, Stepper, Sidebar, HeaderNav |
+| Display     | Table, EditableTable, Paginator, NavTabs, Accordion, Panel, Card, Carousel, Tree, Organization, Timeline, PickList, Splitter, Divider, MeterGroup, Tag, Badge, Avatar, Icon, Country, Currency |
 
 Files keep the same paths as in the original app (`src/app/components`, `src/app/shared/ui`, `src/app/themes`), so a component can be compared or copied between the two projects. Each story sits next to its component (`*.stories.ts`).
 
@@ -85,11 +96,19 @@ For a single one: `<m-panel style="--m-panel-content-padding: 0">`. Set them on 
 
 `npm install marauder-ui`, then follow [lib/README.md](lib/README.md), the page shown on npm.
 
-## Publish on npm
+## Release
 
-1. Raise the version: `cd lib`, `npm version patch` (or `minor`, `major`), `cd ..`.
-2. `npm run build:lib` makes the package in `dist/ui`. It also lists every component in `src/public-api.ts`, new ones included.
-3. `npm publish ./dist/ui`.
+Write what changes for the apps under **Unreleased** in [CHANGELOG.md](CHANGELOG.md), along with the change itself. Then, for a new version:
+
+1. `npm run release -- minor` (or `patch`, `major`) raises the version and dates its changes in the changelog.
+2. Commit, and merge into `main`.
+3. On `main`: `git tag v0.2.0`, then `git push origin v0.2.0`.
+
+The tag runs all the checks, publishes the package on npm, and writes the release on GitHub from the changelog (`.github/workflows/release.yml`).
+
+**Once, before the first one:** on npmjs.com, in the settings of the package, add a trusted publisher: GitHub Actions, `ahmedyounsii` / `marauder-ui`, workflow `release.yml`. No token is needed.
+
+The first stable version can't be 1.0.0: npm already had one with this name, in 2019, and never takes a number twice. The script checks it.
 
 ## License
 

@@ -57,7 +57,7 @@ const controlOf = (element: HTMLElement): HTMLElement =>
       --m-menu-color: var(--m-surface-700);
       --m-menu-shadow: var(--m-shadow-md);
       --m-menu-font-size: 14px;
-      --m-menu-item-padding: 0.5rem 0.75rem;
+      --m-menu-item-padding: 0.35rem 0.75rem;
       --m-menu-item-gap: 10px;
       --m-menu-item-radius: 0;
       --m-menu-item-active-background: var(--m-surface-100);

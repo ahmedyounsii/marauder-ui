@@ -118,8 +118,14 @@ export type TablePaginator = {
   alwaysShow?: boolean;
 };
 
-// Context of a custom cell: let-value (the field's value), let-row="row"
-export type TableCellContext = { $implicit: any; row: any };
+// Context of a custom cell: let-value (the field's value), let-row="row", let-column="column".
+// content: what the column shows without the template, to draw it with ngTemplateOutlet
+export type TableCellContext = {
+  $implicit: any;
+  row: any;
+  column: TableColumn;
+  content: TemplateRef<unknown>;
+};
 
 // Custom cells given to [cells]: the template of each field
 export type TableCells = Record<string, TemplateRef<any> | null | undefined>;
