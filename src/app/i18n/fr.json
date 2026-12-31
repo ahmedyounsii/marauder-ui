@@ -138,6 +138,11 @@
     "label": "Fil d'Ariane",
     "more": "Afficher les pages masquées"
   },
+  "sidebar": {
+    "label": "Menu principal",
+    "expand": "Déplier le menu",
+    "collapse": "Replier le menu"
+  },
   "stepper": {
     "label": "Étapes",
     "step": "Étape {{step}} sur {{total}}",

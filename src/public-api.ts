@@ -49,6 +49,7 @@ export * from './app/components/rating-stars/rating-stars.component';
 export * from './app/components/search-input/search-input.component';
 export * from './app/components/select/select.component';
 export * from './app/components/selectbutton/selectbutton.component';
+export * from './app/components/sidebar/sidebar.component';
 export * from './app/components/skeleton/skeleton.component';
 export * from './app/components/slider/slider.component';
 export * from './app/components/splitter/splitter.component';

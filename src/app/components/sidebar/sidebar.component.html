@@ -1,0 +1,135 @@
+<div
+  class="panel"
+  [class.compact]="compact()"
+  [class.over]="isCollapsed() && !compact()"
+  (pointerenter)="onEnter($event)"
+  (pointerleave)="hovered.set(false)"
+>
+  <div class="header">
+    @if (logoTpl(); as template) {
+      <div class="logo" [hidden]="compact()">
+        <ng-container [ngTemplateOutlet]="template" />
+      </div>
+    }
+    <m-button
+      class="toggle"
+      severity="secondary"
+      variant="text"
+      iconOnly
+      icon="mi mi-sidebar-1"
+      [ariaLabel]="(isCollapsed() ? 'sidebar.expand' : 'sidebar.collapse') | mTranslate"
+      (click)="toggle()"
+    />
+  </div>
+
+  @if (showSearch()) {
+    <div class="search">
+      @if (compact()) {
+        <m-button
+          severity="secondary"
+          variant="text"
+          iconOnly
+          icon="mi mi-search-1"
+          [ariaLabel]="searchLabel()"
+          [mTooltip]="searchLabel()"
+          tooltipPosition="right"
+          (click)="openSearch()"
+        />
+      }
+      <m-input
+        fluid
+        icon="mi mi-search-1"
+        [hidden]="compact()"
+        [placeholder]="searchLabel()"
+        [ariaLabel]="searchLabel()"
+        [(value)]="search"
+        (focusin)="typing.set(true)"
+        (focusout)="typing.set(false)"
+      />
+    </div>
+  }
+
+  <nav [attr.aria-label]="ariaLabel() || ('sidebar.label' | mTranslate)">
+    <ng-container [ngTemplateOutlet]="list" [ngTemplateOutletContext]="{ $implicit: entries() }" />
+    @if (!entries().length && !compact() && search()) {
+      <p class="empty" role="status">{{ 'common.noResults' | mTranslate }}</p>
+    }
+  </nav>
+
+  @if (footerTpl(); as template) {
+    <div class="footer">
+      <ng-container
+        [ngTemplateOutlet]="template"
+        [ngTemplateOutletContext]="{ $implicit: compact() }"
+      />
+    </div>
+  }
+</div>
+
+<ng-template #content let-entry>
+  @if (entry.item.icon) {
+    <i class="icon {{ entry.item.icon }}" aria-hidden="true"></i>
+  } @else if (compact()) {
+    <span class="icon letter" aria-hidden="true">{{ entry.letter }}</span>
+  }
+  <span [class]="compact() ? 'visually-hidden' : 'label'">{{ entry.label }}</span>
+  @if (entry.children.length && !compact()) {
+    <i class="arrow mi mi-chevron-down" [class.open]="isOpen(entry)" aria-hidden="true"></i>
+  }
+</ng-template>
+
+<ng-template #list let-shown>
+  <ul role="list">
+    @for (entry of shown; track entry.item) {
+      <li>
+        @if (entry.item.href && !entry.item.disabled && !entry.children.length) {
+          <a
+            class="item"
+            [class.active]="entry.id === active()"
+            [href]="entry.item.href"
+            [attr.target]="entry.item.target || null"
+            [attr.rel]="entry.item.target === '_blank' ? 'noopener' : null"
+            [attr.aria-current]="entry.id === active() ? 'page' : null"
+            [mTooltip]="entry.label"
+            [tooltipDisabled]="!compact()"
+            tooltipPosition="right"
+            (click)="onClick(entry, $event)"
+          >
+            <ng-container
+              [ngTemplateOutlet]="content"
+              [ngTemplateOutletContext]="{ $implicit: entry }"
+            />
+          </a>
+        } @else {
+          <button
+            type="button"
+            class="item"
+            [class.active]="isActive(entry)"
+            [disabled]="entry.item.disabled"
+            [attr.aria-current]="entry.id === active() ? 'true' : null"
+            [attr.aria-expanded]="entry.children.length ? isOpen(entry) : null"
+            [mTooltip]="entry.label"
+            [tooltipDisabled]="!compact()"
+            tooltipPosition="right"
+            (click)="onClick(entry, $event)"
+          >
+            <ng-container
+              [ngTemplateOutlet]="content"
+              [ngTemplateOutletContext]="{ $implicit: entry }"
+            />
+          </button>
+        }
+        @if (entry.children.length && isOpen(entry)) {
+          <div class="nested" animate.enter="opening" animate.leave="closing">
+            <div class="clip">
+              <ng-container
+                [ngTemplateOutlet]="list"
+                [ngTemplateOutletContext]="{ $implicit: entry.children }"
+              />
+            </div>
+          </div>
+        }
+      </li>
+    }
+  </ul>
+</ng-template>

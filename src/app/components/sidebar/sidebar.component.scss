@@ -1,0 +1,252 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-sidebar overrides them
+:where(:host) {
+  --m-sidebar-width: 260px;
+  --m-sidebar-collapsed-width: 64px;
+  --m-sidebar-height: 100dvh;
+  --m-sidebar-padding: 12px;
+  --m-sidebar-gap: var(--m-spacing-md);
+  --m-sidebar-background: var(--m-surface-0);
+  --m-sidebar-border: var(--m-global-border);
+  --m-sidebar-shadow: var(--m-shadow-lg);
+  --m-sidebar-z-index: 10;
+  --m-sidebar-logo-height: 28px;
+  --m-sidebar-search-radius: var(--m-card-radius);
+  --m-sidebar-font-size: var(--m-font-size-sm);
+  --m-sidebar-item-gap: 5px;
+  --m-sidebar-item-height: 36px;
+  --m-sidebar-nested-item-height: 32px;
+  --m-sidebar-item-padding: 10px;
+  --m-sidebar-item-radius: var(--m-card-radius);
+  --m-sidebar-item-color: var(--m-surface-700);
+  --m-sidebar-item-hover-background: var(--m-surface-100);
+  --m-sidebar-item-active-background: var(--m-surface-200);
+  --m-sidebar-item-active-color: var(--m-surface-900);
+  --m-sidebar-icon-size: 18px;
+  /* The labels line up with the one above */
+  --m-sidebar-nested-indent: calc(var(--m-sidebar-icon-size) + var(--m-sidebar-item-padding));
+  --m-sidebar-focus-color: var(--m-primary-500);
+}
+
+// Room taken in the page. The panel inside can be wider: opened by the mouse, it goes over the page
+:host {
+  position: sticky;
+  top: 0;
+  z-index: var(--m-sidebar-z-index);
+  display: block;
+  flex: none;
+  width: var(--m-sidebar-width);
+  height: var(--m-sidebar-height);
+  font-size: var(--m-sidebar-font-size);
+  transition: width 0.2s ease;
+}
+
+:host(.collapsed) {
+  width: var(--m-sidebar-collapsed-width);
+}
+
+.panel {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--m-sidebar-width);
+  overflow: hidden;
+  border-inline-end: var(--m-sidebar-border);
+  background: var(--m-sidebar-background);
+  transition: width 0.2s ease;
+
+  &.compact {
+    width: var(--m-sidebar-collapsed-width);
+  }
+
+  &.over {
+    box-shadow: var(--m-sidebar-shadow);
+  }
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--m-sidebar-gap);
+  padding: var(--m-sidebar-padding);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: var(--m-sidebar-logo-height);
+  white-space: nowrap;
+}
+
+// At the end of the header, also without a logo
+.toggle {
+  margin-inline-start: auto;
+}
+
+.search {
+  flex: none;
+  padding: 0 var(--m-sidebar-padding) var(--m-sidebar-padding);
+
+  m-input {
+    --m-input-radius: var(--m-sidebar-search-radius);
+  }
+}
+
+nav {
+  flex: 1;
+  min-height: 0;
+  padding: 0 var(--m-sidebar-padding) var(--m-sidebar-padding);
+  overflow: hidden auto;
+
+  .compact & {
+    scrollbar-width: none;
+  }
+}
+
+ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--m-sidebar-item-gap);
+  list-style: none;
+}
+
+// The row goes from 0 to the height of the list
+.nested {
+  display: grid;
+  grid-template-rows: 1fr;
+
+  &.opening {
+    animation: open 0.2s ease;
+  }
+
+  &.closing {
+    animation: open 0.2s ease reverse forwards;
+  }
+}
+
+@keyframes open {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+.clip {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.clip > ul {
+  margin-top: var(--m-sidebar-item-gap);
+  padding-inline-start: var(--m-sidebar-nested-indent);
+}
+
+.item {
+  // The hidden label stays inside
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--m-sidebar-item-padding);
+  width: 100%;
+  height: var(--m-sidebar-item-height);
+  padding: 0 var(--m-sidebar-item-padding);
+  border: none;
+  border-radius: var(--m-sidebar-item-radius);
+  background: none;
+  color: var(--m-sidebar-item-color);
+  text-align: start;
+  text-decoration: none;
+  transition: background-color 0.2s;
+
+  &:hover:enabled,
+  &:any-link:hover {
+    background: var(--m-sidebar-item-hover-background);
+  }
+
+  &.active,
+  &.active:hover {
+    background: var(--m-sidebar-item-active-background);
+    color: var(--m-sidebar-item-active-color);
+    font-weight: 600;
+  }
+
+  // Inside: the list cuts what goes out of it
+  &:focus-visible {
+    outline: 2px solid var(--m-sidebar-focus-color);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+
+  li li > & {
+    height: var(--m-sidebar-nested-item-height);
+  }
+
+  .compact & {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+.icon {
+  flex: none;
+  width: var(--m-sidebar-icon-size);
+  font-size: var(--m-sidebar-icon-size);
+  line-height: 1;
+  text-align: center;
+}
+
+.letter {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arrow {
+  flex: none;
+  font-size: 0.75em;
+  transition: transform 0.2s;
+
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+
+.empty {
+  padding: var(--m-sidebar-item-padding);
+  color: var(--m-sidebar-item-color);
+}
+
+.footer {
+  flex: none;
+  padding: var(--m-sidebar-padding);
+  overflow: hidden;
+  border-top: var(--m-sidebar-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host,
+  .panel,
+  .item,
+  .arrow {
+    transition: none;
+  }
+
+  .nested.opening,
+  .nested.closing {
+    animation: none;
+  }
+}

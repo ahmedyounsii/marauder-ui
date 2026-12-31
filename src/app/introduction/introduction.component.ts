@@ -22,7 +22,7 @@ const COMPONENTS: Record<string, string> = {
     'Input Textarea InputNumber InputMask Password SearchInput Autocomplete Select CountrySelect CurrencySelect PhoneInput Datepicker TimePicker FileUpload Checkbox Radio ToggleSwitch SelectButton Slider Knob RatingStars DynamicForm',
   Overlays: 'Dialog ConfirmDialog Drawer BottomDrawer Popover Tooltip Toast LoaderMask',
   Feedback: 'Message Empty Skeleton ProgressBar',
-  Navigation: 'Breadcrumb Stepper',
+  Navigation: 'Breadcrumb Stepper Sidebar',
   Display:
     'Table Paginator NavTabs Accordion Panel Card Carousel Tree Splitter MeterGroup Tag Badge Avatar Icon Country Currency',
 };

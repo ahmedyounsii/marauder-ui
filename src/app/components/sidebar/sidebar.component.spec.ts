@@ -1,0 +1,235 @@
+import { Component, signal } from '@angular/core';
+import type { ComponentFixture } from '@angular/core/testing';
+import { accessibilityProblems, byText, find, findAll, render } from '../../../testing/render';
+import { SidebarComponent, type SidebarItem } from './sidebar.component';
+
+@Component({
+  imports: [SidebarComponent],
+  template: `
+    <m-sidebar
+      style="--m-sidebar-height: 500px"
+      [items]="items"
+      [expandOnHover]="hover()"
+      [(collapsed)]="collapsed"
+      [(active)]="active"
+    >
+      <ng-template #logo><b id="logo">Logo</b></ng-template>
+      <ng-template #footer let-collapsed
+        ><b id="footer">{{ collapsed ? 'S' : 'Sam' }}</b></ng-template
+      >
+    </m-sidebar>
+  `,
+})
+class Host {
+  readonly items: SidebarItem[] = [
+    { label: 'Home', icon: 'mi mi-home-1', href: '#home' },
+    { label: 'événements', id: 'events' },
+    { label: 'Billing', disabled: true },
+  ];
+  readonly hover = signal(false);
+  readonly collapsed = signal(false);
+  readonly active = signal('#home');
+}
+
+@Component({
+  imports: [SidebarComponent],
+  template: `<m-sidebar collapsed [items]="[{ label: 'Home' }]" />`,
+})
+class DefaultHost {}
+
+@Component({
+  imports: [SidebarComponent],
+  template: `<m-sidebar
+    [items]="items"
+    [(active)]="active"
+    [(collapsed)]="collapsed"
+    [expandOnHover]="false"
+  />`,
+})
+class NestedHost {
+  readonly items: SidebarItem[] = [
+    { label: 'Shop', items: [{ label: 'Orders', items: [{ label: 'Late' }] }, { label: 'Carts' }] },
+    { label: 'Files', items: [{ label: 'Quotes' }] },
+  ];
+  readonly active = signal('');
+  readonly collapsed = signal(false);
+}
+
+const toggle = () => find('.toggle button');
+const texts = () => findAll('m-sidebar .item').map((item) => item.textContent!.trim());
+const compact = () => find('.panel').classList.contains('compact');
+const point = async (fixture: ComponentFixture<Host>, type: string, pointerType = 'mouse') => {
+  find('.panel').dispatchEvent(new PointerEvent(type, { pointerType }));
+  await fixture.whenStable();
+};
+const click = async (fixture: ComponentFixture<unknown>, element: HTMLElement) => {
+  element.click();
+  await fixture.whenStable();
+};
+const type = async (fixture: ComponentFixture<unknown>, text: string) => {
+  const field = find<HTMLInputElement>('m-sidebar input');
+  field.value = text;
+  field.dispatchEvent(new Event('input'));
+  await fixture.whenStable();
+};
+
+describe('SidebarComponent', () => {
+  it('has the button on the right of the logo, and only keeps the button when collapsed', async () => {
+    const fixture = await render(Host);
+    expect(toggle().getBoundingClientRect().left).toBeGreaterThan(
+      find('#logo').getBoundingClientRect().right,
+    );
+    expect(toggle().getAttribute('aria-label')).toBe('Collapse the menu');
+    await click(fixture, toggle());
+    expect(fixture.componentInstance.collapsed()).toBe(true);
+    expect(toggle().getAttribute('aria-label')).toBe('Expand the menu');
+    expect(find('#logo').checkVisibility()).toBe(false);
+    expect(find('m-sidebar input').checkVisibility()).toBe(false);
+    await click(fixture, toggle());
+    expect(find('#logo').checkVisibility()).toBe(true);
+  });
+
+  it('shows the icon when collapsed, or the first letter without one', async () => {
+    const fixture = await render(Host);
+    expect(findAll('.letter')).toHaveLength(0);
+    fixture.componentInstance.collapsed.set(true);
+    await fixture.whenStable();
+    expect(findAll('.letter').map((letter) => letter.textContent)).toEqual(['É', 'B']);
+    expect(findAll('m-sidebar .item i.mi-home-1')).toHaveLength(1);
+    expect(await accessibilityProblems()).toEqual([]);
+  });
+
+  it('filters the items, but shows all of them when collapsed', async () => {
+    const fixture = await render(Host);
+    await type(fixture, 'EVEN');
+    expect(texts()).toEqual(['événements']);
+    await type(fixture, 'zzz');
+    expect(texts()).toEqual([]);
+    expect(find('m-sidebar .empty').textContent).toBe('No results');
+    fixture.componentInstance.collapsed.set(true);
+    await fixture.whenStable();
+    expect(texts()).toHaveLength(3);
+  });
+
+  it('opens on the search field from the collapsed search button', async () => {
+    const fixture = await render(Host);
+    fixture.componentInstance.collapsed.set(true);
+    await fixture.whenStable();
+    await click(fixture, find('.search button'));
+    expect(fixture.componentInstance.collapsed()).toBe(false);
+    expect(document.activeElement).toBe(find('m-sidebar input'));
+  });
+
+  it('opens with the mouse over the page, only with expandOnHover', async () => {
+    const fixture = await render(Host);
+    find('m-sidebar').style.transition = 'none';
+    fixture.componentInstance.collapsed.set(true);
+    await fixture.whenStable();
+    await point(fixture, 'pointerenter');
+    expect(compact()).toBe(true);
+    await point(fixture, 'pointerleave');
+
+    fixture.componentInstance.hover.set(true);
+    await point(fixture, 'pointerenter', 'touch');
+    expect(compact()).toBe(true);
+    await point(fixture, 'pointerenter');
+    expect(compact()).toBe(false);
+    expect(find('m-sidebar').offsetWidth).toBe(64);
+    expect(fixture.componentInstance.collapsed()).toBe(true);
+    await point(fixture, 'pointerleave');
+    expect(compact()).toBe(true);
+  });
+
+  it('opens with the mouse by default', async () => {
+    const fixture = await render(DefaultHost);
+    expect(compact()).toBe(true);
+    find('.panel').dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
+    await fixture.whenStable();
+    expect(compact()).toBe(false);
+  });
+
+  it('closes on the button with the mouse still over it', async () => {
+    const fixture = await render(Host);
+    fixture.componentInstance.hover.set(true);
+    await point(fixture, 'pointerenter');
+    await click(fixture, toggle());
+    expect(compact()).toBe(true);
+  });
+
+  it('stays open while the search field is used', async () => {
+    const fixture = await render(Host);
+    fixture.componentInstance.hover.set(true);
+    fixture.componentInstance.collapsed.set(true);
+    await point(fixture, 'pointerenter');
+    find('m-sidebar input').dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    await point(fixture, 'pointerleave');
+    expect(compact()).toBe(false);
+    find('m-sidebar input').dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    await fixture.whenStable();
+    expect(compact()).toBe(true);
+  });
+
+  it('marks the current item', async () => {
+    const fixture = await render(Host);
+    expect(find('[aria-current]').getAttribute('href')).toBe('#home');
+    await click(fixture, byText('m-sidebar .item', 'événements'));
+    expect(fixture.componentInstance.active()).toBe('events');
+    await click(fixture, byText('m-sidebar .item', 'Billing'));
+    expect(fixture.componentInstance.active()).toBe('events');
+  });
+
+  it('opens and closes nested items', async () => {
+    const fixture = await render(NestedHost);
+    const files = () => byText('m-sidebar .item', 'Files');
+    expect(texts()).toEqual(['Shop', 'Files']);
+    expect(files().getAttribute('aria-expanded')).toBe('false');
+    await click(fixture, files());
+    expect(texts()).toEqual(['Shop', 'Files', 'Quotes']);
+    expect(files().getAttribute('aria-expanded')).toBe('true');
+    expect(byText('m-sidebar .item', 'Quotes').offsetHeight).toBeLessThan(files().offsetHeight);
+    expect(fixture.componentInstance.active()).toBe('');
+    expect(await accessibilityProblems()).toEqual([]);
+    await click(fixture, byText('m-sidebar .item', 'Quotes'));
+    expect(fixture.componentInstance.active()).toBe('Quotes');
+    await click(fixture, files());
+    expect(texts()).toEqual(['Shop', 'Files']);
+    expect(files().classList.contains('active')).toBe(true);
+  });
+
+  it('opens the items around the current one', async () => {
+    const fixture = await render(NestedHost);
+    fixture.componentInstance.active.set('Late');
+    await fixture.whenStable();
+    expect(texts()).toEqual(['Shop', 'Orders', 'Late', 'Carts', 'Files']);
+  });
+
+  it('searches in the nested items', async () => {
+    const fixture = await render(NestedHost);
+    await type(fixture, 'late');
+    expect(texts()).toEqual(['Shop', 'Orders', 'Late']);
+    await click(fixture, byText('m-sidebar .item', 'Orders'));
+    expect(texts()).toEqual(['Shop', 'Orders']);
+    await type(fixture, 'files');
+    expect(texts()).toEqual(['Files', 'Quotes']);
+    await type(fixture, '');
+    expect(texts()).toEqual(['Shop', 'Files']);
+  });
+
+  it('expands to show the nested items when collapsed', async () => {
+    const fixture = await render(NestedHost);
+    fixture.componentInstance.collapsed.set(true);
+    await fixture.whenStable();
+    expect(texts()).toHaveLength(2);
+    await click(fixture, findAll('m-sidebar .item')[1]);
+    expect(fixture.componentInstance.collapsed()).toBe(false);
+    expect(texts()).toEqual(['Shop', 'Files', 'Quotes']);
+  });
+
+  it('tells the footer when it is collapsed', async () => {
+    const fixture = await render(Host);
+    expect(find('#footer').textContent).toBe('Sam');
+    expect(await accessibilityProblems()).toEqual([]);
+    await click(fixture, toggle());
+    expect(find('#footer').textContent).toBe('S');
+  });
+});
