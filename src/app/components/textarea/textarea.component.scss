@@ -7,10 +7,10 @@
   --m-textarea-radius: var(--m-input-radius);
   --m-textarea-background: var(--m-surface-0);
   --m-textarea-color: var(--m-surface-700);
-  --m-textarea-border-color: var(--m-surface-200);
+  --m-textarea-border-color: var(--m-input-border-color);
   --m-textarea-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
   --m-textarea-placeholder-color: var(--m-surface-500);
-  --m-textarea-hover-border-color: var(--m-surface-400);
+  --m-textarea-hover-border-color: var(--m-input-hover-border-color);
   --m-textarea-focus-border-color: var(--m-primary-500);
   --m-textarea-invalid-color: var(--m-red-400);
   --m-textarea-disabled-background: var(--m-surface-200);

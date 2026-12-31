@@ -20,6 +20,7 @@
 
   &::placeholder {
     color: var(--m-#{$name}-placeholder-color);
+    opacity: 1;
   }
 
   &:enabled:hover {

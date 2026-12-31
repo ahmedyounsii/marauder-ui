@@ -1,66 +1,102 @@
-<div class="viewport">
-  @if (showNavigators()) {
-    <button
-      type="button"
-      class="nav previous"
-      [disabled]="!canPrevious()"
-      [attr.aria-label]="'carousel.previous' | mTranslate"
-      (click)="step(-1)"
-    >
-      <i class="mi mi-chevron-left" aria-hidden="true"></i>
-    </button>
+<ng-template #previous>
+  <button
+    type="button"
+    class="nav previous"
+    [disabled]="!canPrevious()"
+    [attr.aria-label]="'carousel.previous' | mTranslate"
+    (click)="step(-1)"
+  >
+    <i class="mi mi-chevron-left" aria-hidden="true"></i>
+  </button>
+</ng-template>
+
+<ng-template #next>
+  <button
+    type="button"
+    class="nav next"
+    [disabled]="!canNext()"
+    [attr.aria-label]="'carousel.next' | mTranslate"
+    (click)="step(1)"
+  >
+    <i class="mi mi-chevron-right" aria-hidden="true"></i>
+  </button>
+</ng-template>
+
+<!-- Both arrows together -->
+<ng-template #navigators>
+  <div [class]="'navigators ' + navPos()" [class.on-slide]="navigatorsOnSlide()">
+    <ng-container [ngTemplateOutlet]="previous" />
+    <ng-container [ngTemplateOutlet]="next" />
+  </div>
+</ng-template>
+
+<div class="viewport" [class.beside]="navPos() === 'sides' && !navigatorsOnSlide()">
+  @if (navPlace() === 'top') {
+    <ng-container [ngTemplateOutlet]="navigators" />
+  } @else if (navPlace() === 'sides') {
+    <ng-container [ngTemplateOutlet]="previous" />
   }
 
   <!-- Polite while still, quiet while the slides turn by themselves -->
   <div
     #track
     class="track"
+    [class.draggable]="positions() > 1"
+    [class.dragging]="dragging()"
+    [class.no-snap]="noSnap()"
     tabindex="0"
     [attr.aria-live]="playing() ? 'off' : 'polite'"
     (scroll)="onScroll()"
     (keydown)="onTrackKeydown($event)"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerEnd()"
+    (pointercancel)="onPointerEnd()"
+    (dragstart)="$event.preventDefault()"
   >
     <ng-content />
   </div>
 
-  @if (showNavigators()) {
-    <button
-      type="button"
-      class="nav next"
-      [disabled]="!canNext()"
-      [attr.aria-label]="'carousel.next' | mTranslate"
-      (click)="step(1)"
-    >
-      <i class="mi mi-chevron-right" aria-hidden="true"></i>
-    </button>
+  @if (navPlace() === 'sides') {
+    <ng-container [ngTemplateOutlet]="next" />
   }
 </div>
 
-@if ((showIndicators() && positions() > 1) || autoplay() > 0) {
+@if (showDots() || autoplay() > 0 || navPlace() === 'bottom') {
   <div class="controls">
-    @if (autoplay() > 0) {
-      <button
-        type="button"
-        class="play"
-        [attr.aria-label]="(stopped() ? 'carousel.play' : 'carousel.pause') | mTranslate"
-        (click)="stopped.set(!stopped())"
-      >
-        <i [class]="stopped() ? 'mi mi-play' : 'mi mi-pause'" aria-hidden="true"></i>
-      </button>
+    @if (navPlace() === 'bottom' && navPos() !== 'bottom-right') {
+      <ng-container [ngTemplateOutlet]="navigators" />
     }
-    @if (showIndicators() && positions() > 1) {
-      <div class="dots">
-        @for (dot of dots(); track dot) {
+    @if (showDots() || autoplay() > 0) {
+      <div class="indicators">
+        @if (autoplay() > 0) {
           <button
             type="button"
-            class="dot"
-            [class.active]="dot === value()"
-            [attr.aria-label]="'carousel.goTo' | mTranslate: { index: dot + 1 }"
-            [attr.aria-current]="dot === value() || null"
-            (click)="goTo(dot)"
-          ></button>
+            class="play"
+            [attr.aria-label]="(stopped() ? 'carousel.play' : 'carousel.pause') | mTranslate"
+            (click)="stopped.set(!stopped())"
+          >
+            <i [class]="stopped() ? 'mi mi-play' : 'mi mi-pause'" aria-hidden="true"></i>
+          </button>
+        }
+        @if (showDots()) {
+          <div class="dots">
+            @for (dot of dots(); track dot; let i = $index) {
+              <button
+                type="button"
+                class="dot"
+                [class.active]="dot === stop()"
+                [attr.aria-label]="'carousel.goTo' | mTranslate: { index: i + 1 }"
+                [attr.aria-current]="dot === stop() || null"
+                (click)="goTo(dot)"
+              ></button>
+            }
+          </div>
         }
       </div>
+    }
+    @if (navPlace() === 'bottom' && navPos() === 'bottom-right') {
+      <ng-container [ngTemplateOutlet]="navigators" />
     }
   </div>
 }

@@ -5,12 +5,15 @@
   --m-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.08);
   --m-shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
 
-  --m-global-border: 1px solid var(--m-surface-200);
+  --m-global-border-color: var(--m-surface-200);
+  --m-global-border: 1px solid var(--m-global-border-color);
 
-  --m-card-radius: 0;
-  --m-input-radius: 0;
-  --m-button-radius: 0;
+  --m-card-radius: 0px;
+  --m-button-radius: 0px;
 
+  --m-input-radius: 10px;
+  --m-input-border-color: var(--m-surface-200);
+  --m-input-hover-border-color: var(--m-surface-400);
   --m-input-height: 38px;
 }
 

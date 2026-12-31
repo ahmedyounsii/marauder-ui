@@ -99,6 +99,19 @@ export const Colors: Story = {
   }),
 };
 
+/** `--m-knob-radius` rounds the ends of the arc. It follows `--m-input-radius`. */
+export const Radius: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    template: `
+      <div style="display:flex;flex-wrap:wrap;gap:24px">
+        <m-knob [value]="60" ariaLabel="Straight ends" style="--m-knob-radius: 0px" />
+        <m-knob [value]="60" ariaLabel="Slightly rounded ends" style="--m-knob-radius: 2px" />
+        <m-knob [value]="60" ariaLabel="Round ends" style="--m-knob-radius: 999px" />
+      </div>`,
+  }),
+};
+
 export const WithNgModel: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({

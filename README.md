@@ -47,8 +47,8 @@ The Storybook toolbar switches light / dark mode, the primary and surface palett
 | Forms       | Input / textarea, InputNumber, InputMask, Password, SearchInput, Autocomplete, Select (and MultiSelect with `multiple`), CountrySelect, CurrencySelect, PhoneInput, Datepicker (and date ranges with `range`), TimePicker, FileUpload, Checkbox, Radio, ToggleSwitch, SelectButton, Slider, Knob, RatingStars, DynamicForm (all of them, from a list of fields) |
 | Overlays    | Dialog, ConfirmDialog, Drawer, BottomDrawer, Popover, Menu (submenus and right click), Tooltip, Toast, LoaderMask |
 | Feedback    | Message, Empty, Skeleton, ProgressBar |
-| Navigation  | Breadcrumb, Stepper |
-| Display     | Table, Paginator, NavTabs, Accordion, Panel, Card, Carousel, Tree, Splitter, Tag, Badge, Avatar, Icon, Country, Currency |
+| Navigation  | Breadcrumb, Stepper, Sidebar |
+| Display     | Table, Paginator, NavTabs, Accordion, Panel, Card, Carousel, Tree, Splitter, MeterGroup, Tag, Badge, Avatar, Icon, Country, Currency |
 
 Files keep the same paths as in the original app (`src/app/components`, `src/app/shared/ui`, `src/app/themes`), so a component can be compared or copied between the two projects. Each story sits next to its component (`*.stories.ts`).
 

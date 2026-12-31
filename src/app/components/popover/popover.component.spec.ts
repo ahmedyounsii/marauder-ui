@@ -8,7 +8,7 @@ import { PopoverComponent } from './popover.component';
   template: `
     <button id="trigger" (click)="outer.toggle($event)">Open</button>
     <button id="other">Other</button>
-    <m-popover #outer id="outer" [offset]="offset()" (closed)="closed = closed + 1">
+    <m-popover #outer id="outer" [offset]="offset()" [paddingContent]="padding()" [paddingContentX]="paddingX()" (closed)="closed = closed + 1">
       <button id="first" (click)="inner.toggle($event)">First</button>
       <m-popover #inner id="inner"><button id="deep">Deep</button></m-popover>
     </m-popover>
@@ -18,6 +18,8 @@ class HostComponent {
   readonly outer = viewChild.required<PopoverComponent>('outer');
   readonly inner = viewChild.required<PopoverComponent>('inner');
   readonly offset = signal(10);
+  readonly padding = signal<string | number | null>(null);
+  readonly paddingX = signal<string | number | null>(null);
   closed = 0;
 }
 
@@ -71,6 +73,18 @@ describe('PopoverComponent', () => {
     expect(host.outer().open()).toBe(true);
     await userEvent.keyboard('{Escape}');
     expect(host.outer().open()).toBe(false);
+  });
+
+  it('replaces its padding', async () => {
+    const host = await open();
+    const padding = () => getComputedStyle(find('#outer > .panel')).padding;
+    expect(padding()).toBe('12px');
+    host.paddingX.set(24);
+    await expect.poll(padding).toBe('12px 24px');
+    host.padding.set('0px');
+    await expect.poll(padding).toBe('0px 24px');
+    host.paddingX.set(null);
+    await expect.poll(padding).toBe('0px');
   });
 
   it('stays inside the window', async () => {

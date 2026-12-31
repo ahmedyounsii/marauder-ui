@@ -7,12 +7,12 @@
   --m-datepicker-radius: var(--m-input-radius);
   --m-datepicker-background: var(--m-surface-0);
   --m-datepicker-color: var(--m-surface-700);
-  --m-datepicker-border-color: var(--m-surface-200);
+  --m-datepicker-border-color: var(--m-input-border-color);
   --m-datepicker-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
   --m-datepicker-placeholder-color: var(--m-surface-500);
-  --m-datepicker-icon-color: var(--m-surface-600);
+  --m-datepicker-icon-color: var(--m-surface-500);
   --m-datepicker-icon-hover-color: var(--m-surface-800);
-  --m-datepicker-hover-border-color: var(--m-surface-400);
+  --m-datepicker-hover-border-color: var(--m-input-hover-border-color);
   --m-datepicker-focus-border-color: var(--m-primary-500);
   --m-datepicker-invalid-color: var(--m-red-400);
   --m-datepicker-disabled-background: var(--m-surface-200);
@@ -22,7 +22,7 @@
   --m-datepicker-calendar-padding: 12px;
   --m-datepicker-calendar-font-size: 13px;
   --m-datepicker-day-size: 34px;
-  --m-datepicker-day-radius: var(--m-button-radius);
+  --m-datepicker-day-radius: var(--m-input-radius);
   --m-datepicker-day-hover-background: var(--m-surface-100);
   --m-datepicker-day-selected-background: var(--m-primary-500);
   --m-datepicker-day-selected-color: var(--m-primary-contrast-color);
@@ -55,6 +55,7 @@
   transition:
     background 0.2s,
     border-color 0.2s;
+  overflow: hidden;
 }
 
 :host(.fluid) {
@@ -96,6 +97,7 @@ input {
 
   &::placeholder {
     color: var(--m-datepicker-placeholder-color);
+    opacity: 1;
   }
 }
 
@@ -137,16 +139,21 @@ button {
 }
 
 .toggle {
-  width: 36px;
-  background: var(--m-surface-100);
+  width: auto;
+  max-width: 40px;
+  height: 100%;
+  aspect-ratio: 1;
+  background: var(--m-surface-50);
 
   i {
-    font-size: 0.75rem;
+    font-size: 0.9rem;
   }
 }
 
 m-popover {
   --m-popover-padding: var(--m-datepicker-calendar-padding);
+  --m-popover-border: 1px solid var(--m-input-border-color);
+  --m-popover-radius: var(--m-input-radius);
 }
 
 .calendar {
@@ -296,4 +303,8 @@ button.title {
   margin-top: 8px;
   padding-top: 8px;
   border-top: 1px solid var(--m-datepicker-border-color);
+
+  m-button {
+    --m-btn-radius: var(--m-input-radius);
+  }
 }

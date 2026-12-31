@@ -138,6 +138,11 @@
     "label": "Breadcrumb",
     "more": "Show the hidden pages"
   },
+  "sidebar": {
+    "label": "Main menu",
+    "expand": "Expand the menu",
+    "collapse": "Collapse the menu"
+  },
   "stepper": {
     "label": "Steps",
     "step": "Step {{step}} of {{total}}",

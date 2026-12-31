@@ -4,6 +4,9 @@
   popover="manual"
   [class.open]="open()"
   [class.positioned]="positioned()"
+  [style.padding]="size(paddingContent())"
+  [style.padding-inline]="size(paddingContentX(), ' !important')"
+  [style.padding-block]="size(paddingContentY(), ' !important')"
 >
   @if (open()) {
     <ng-content />
