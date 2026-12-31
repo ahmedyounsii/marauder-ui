@@ -23,17 +23,17 @@ const meta: Meta<CardArgs> = {
       },
     },
   },
-  args: { title: 'Sweat à capuche', subtitle: 'Coton bio, 6 couleurs', headingLevel: 3 },
+  args: { title: 'Hoodie', subtitle: 'Organic cotton, 6 colors', headingLevel: 3 },
   render: (args) => ({
     props: { ...args, picture: PICTURE },
     template: `
       <m-card style="max-width:320px" [title]="title" [subtitle]="subtitle" [headingLevel]="headingLevel">
         <img cardMedia [src]="picture" alt="" style="height:160px" />
-        <m-tag cardHeader variant="success" size="xs">Nouveau</m-tag>
-        Un sweat épais et doux, à personnaliser avec votre design.
+        <m-tag cardHeader variant="success" size="xs">New</m-tag>
+        A thick, soft hoodie to print your design on.
         <div cardFooter>
-          <m-button severity="secondary" variant="outlined" size="sm">Détails</m-button>
-          <m-button size="sm" icon="mi mi-cart-add">Ajouter</m-button>
+          <m-button severity="secondary" variant="outlined" size="sm">Details</m-button>
+          <m-button size="sm" icon="mi mi-cart-add">Add</m-button>
         </div>
       </m-card>`,
   }),
@@ -47,8 +47,8 @@ export const TextOnly: Story = {
   render: (args) => ({
     props: args,
     template: `
-      <m-card style="max-width:360px" title="Livraison" subtitle="2 à 4 jours">
-        La livraison est offerte dès 150 DT d'achat, partout en Tunisie.
+      <m-card style="max-width:360px" title="Delivery" subtitle="2 to 4 days">
+        Delivery is free from 150 TND, anywhere in Tunisia.
       </m-card>`,
   }),
 };
@@ -56,13 +56,13 @@ export const TextOnly: Story = {
 export const Grid: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
-    props: { picture: PICTURE, items: ['T-shirt', 'Casquette', 'Tote bag'] },
+    props: { picture: PICTURE, items: ['T-shirt', 'Cap', 'Tote bag'] },
     template: `
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px">
         @for (item of items; track item) {
-          <m-card [title]="item" subtitle="À partir de 29 DT">
+          <m-card [title]="item" subtitle="From 29 TND">
             <img cardMedia [src]="picture" alt="" style="height:120px" />
-            <div cardFooter><m-button size="sm" block>Personnaliser</m-button></div>
+            <div cardFooter><m-button size="sm" block>Customize</m-button></div>
           </m-card>
         }
       </div>`,

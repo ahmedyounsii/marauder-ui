@@ -24,8 +24,8 @@ const meta: Meta<SplitterArgs> = {
     props: args,
     template: `
       <m-splitter style="height:260px" [layout]="layout" [(sizes)]="sizes">
-        <m-splitter-panel [minSize]="15"><div style="${box}">Dossiers</div></m-splitter-panel>
-        <m-splitter-panel [minSize]="30"><div style="${box}">Fichiers</div></m-splitter-panel>
+        <m-splitter-panel [minSize]="15"><div style="${box}">Folders</div></m-splitter-panel>
+        <m-splitter-panel [minSize]="30"><div style="${box}">Files</div></m-splitter-panel>
       </m-splitter>
       <p style="margin-top:8px;font-size:13px;color:var(--m-surface-500)">sizes: {{ sizes }}</p>`,
   }),
@@ -45,11 +45,11 @@ export const Nested: Story = {
         <m-splitter-panel [size]="20"><div style="${box}">Menu</div></m-splitter-panel>
         <m-splitter-panel [size]="55">
           <m-splitter layout="vertical" style="height:100%;border:none">
-            <m-splitter-panel><div style="${box}">Éditeur</div></m-splitter-panel>
+            <m-splitter-panel><div style="${box}">Editor</div></m-splitter-panel>
             <m-splitter-panel [size]="30"><div style="${box}">Console</div></m-splitter-panel>
           </m-splitter>
         </m-splitter-panel>
-        <m-splitter-panel><div style="${box}">Aperçu</div></m-splitter-panel>
+        <m-splitter-panel><div style="${box}">Preview</div></m-splitter-panel>
       </m-splitter>`,
   }),
 };

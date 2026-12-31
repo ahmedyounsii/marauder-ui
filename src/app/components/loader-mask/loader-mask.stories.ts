@@ -26,4 +26,4 @@ export default meta;
 type Story = StoryObj<LoaderArgs>;
 
 export const Playground: Story = {};
-export const WithText: Story = { args: { text: 'Préparation de votre commande...' } };
+export const WithText: Story = { args: { text: 'Preparing your order...' } };

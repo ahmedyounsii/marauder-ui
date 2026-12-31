@@ -12,7 +12,7 @@ const meta: Meta<SliderArgs> = {
     min: 0,
     max: 100,
     step: 1,
-    ariaLabel: 'Taille du texte',
+    ariaLabel: 'Text size',
     disabled: false,
     valueChange: fn() as never,
   },

@@ -49,11 +49,11 @@ The value stays empty until the mask is complete. Works with \`[(ngModel)]\` / f
   render: (args) => ({
     props: args,
     template: `
-      <label for="story-mask" style="display:block;margin-bottom:6px;font-size:14px">Date de naissance</label>
+      <label for="story-mask" style="display:block;margin-bottom:6px;font-size:14px">Date of birth</label>
       <m-input-mask inputId="story-mask" [(value)]="value" [mask]="mask" [unmask]="unmask" [slotChar]="slotChar"
         [placeholder]="placeholder" [icon]="icon" [disabled]="disabled" [readonly]="readonly" [invalid]="invalid"
         [fluid]="fluid" />
-      <p style="margin-top:6px;font-size:13px">Valeur : {{ value || 'vide' }}</p>`,
+      <p style="margin-top:6px;font-size:13px">Value: {{ value || 'empty' }}</p>`,
   }),
 };
 export default meta;
@@ -66,11 +66,11 @@ export const Masks: Story = {
   render: () => ({
     props: {
       masks: [
-        { label: 'Téléphone', mask: '+216 99 999 999', icon: 'mi mi-phone-1' },
-        { label: 'Carte bancaire', mask: '9999 9999 9999 9999', icon: 'mi mi-card-1' },
-        { label: 'Heure', mask: '99:99', icon: '' },
-        { label: 'Référence (majuscules)', mask: 'AA-9999', icon: '' },
-        { label: 'Code postal, suite facultative', mask: '99999?-9999', icon: '' },
+        { label: 'Phone', mask: '+216 99 999 999', icon: 'mi mi-phone-1' },
+        { label: 'Bank card', mask: '9999 9999 9999 9999', icon: 'mi mi-card-1' },
+        { label: 'Time', mask: '99:99', icon: '' },
+        { label: 'Reference (upper case)', mask: 'AA-9999', icon: '' },
+        { label: 'Postal code, optional end', mask: '99999?-9999', icon: '' },
       ],
     },
     template: `
@@ -93,11 +93,11 @@ export const States: Story = {
   render: () => ({
     template: `
       <div style="display:grid;gap:12px;max-width:320px">
-        <m-input-mask fluid ariaLabel="Vide" mask="99/99/9999" />
-        <m-input-mask fluid ariaLabel="Rempli" mask="99/99/9999" value="31/12/2026" />
-        <m-input-mask fluid ariaLabel="Invalide" mask="99/99/9999" value="99/99/2026" invalid />
-        <m-input-mask fluid ariaLabel="Lecture seule" mask="99/99/9999" value="31/12/2026" readonly />
-        <m-input-mask fluid ariaLabel="Désactivé" mask="99/99/9999" value="31/12/2026" disabled />
+        <m-input-mask fluid ariaLabel="Empty" mask="99/99/9999" />
+        <m-input-mask fluid ariaLabel="Filled" mask="99/99/9999" value="31/12/2026" />
+        <m-input-mask fluid ariaLabel="Invalid" mask="99/99/9999" value="99/99/2026" invalid />
+        <m-input-mask fluid ariaLabel="Read only" mask="99/99/9999" value="31/12/2026" readonly />
+        <m-input-mask fluid ariaLabel="Disabled" mask="99/99/9999" value="31/12/2026" disabled />
       </div>`,
   }),
 };
@@ -108,11 +108,11 @@ export const Validation: Story = {
   render: () => ({
     props: { reference: '' },
     template: `
-      <label for="story-reference" style="display:block;margin-bottom:6px;font-size:14px">Référence</label>
+      <label for="story-reference" style="display:block;margin-bottom:6px;font-size:14px">Reference</label>
       <m-input-mask #field="ngModel" inputId="story-reference" mask="AA-9999" required
         describedBy="story-reference-error" [(ngModel)]="reference" />
       <p id="story-reference-error" role="status" style="margin-top:6px;font-size:13px;color:var(--m-red-600)">
-        {{ !field.touched ? '' : field.hasError('mask') ? 'Référence incomplète : 2 lettres et 4 chiffres.' : field.hasError('required') ? 'Entrez une référence.' : '' }}
+        {{ !field.touched ? '' : field.hasError('mask') ? 'Incomplete reference: 2 letters and 4 digits.' : field.hasError('required') ? 'Enter a reference.' : '' }}
       </p>`,
   }),
 };

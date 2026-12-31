@@ -21,7 +21,7 @@ const meta: Meta<DialogArgs> = {
   parameters: { docs: { story: { inline: false, height: '420px' } } },
   args: {
     open: false,
-    header: 'Partager le design',
+    header: 'Share the design',
     width: '480px',
     closable: true,
     dismissableMask: true,
@@ -29,12 +29,12 @@ const meta: Meta<DialogArgs> = {
   render: (args) => ({
     props: args,
     template: `
-      <m-button (click)="open = true">Ouvrir la fenêtre</m-button>
+      <m-button (click)="open = true">Open the dialog</m-button>
       <m-dialog [(open)]="open" [header]="header" [width]="width" [closable]="closable" [dismissableMask]="dismissableMask">
-        <p>Votre design sera visible par tous les visiteurs de la boutique.</p>
+        <p>Every visitor of the shop will see your design.</p>
         <div dialogFooter class="dialog-actions">
-          <m-button severity="secondary" variant="text" size="xs" (click)="open = false">Annuler</m-button>
-          <m-button size="xs" (click)="open = false">Partager</m-button>
+          <m-button severity="secondary" variant="text" size="xs" (click)="open = false">Cancel</m-button>
+          <m-button size="xs" (click)="open = false">Share</m-button>
         </div>
       </m-dialog>`,
   }),
@@ -47,36 +47,36 @@ export const Open: Story = { args: { open: true } };
 
 /** The select opens in the top layer, above the dialog. */
 export const WithForm: Story = {
-  args: { open: true, header: 'Modifier le design' },
+  args: { open: true, header: 'Edit the design' },
   render: (args) => ({
-    props: { ...args, name: 'Vintage car', category: null, categories: ['Anime', 'Musique', 'Voitures', 'Films'] },
+    props: { ...args, name: 'Vintage car', category: null, categories: ['Anime', 'Music', 'Cars', 'Movies'] },
     template: `
-      <m-button (click)="open = true">Modifier</m-button>
+      <m-button (click)="open = true">Edit</m-button>
       <m-dialog [(open)]="open" [header]="header" [width]="width" [closable]="closable" [dismissableMask]="dismissableMask">
         <div style="display:grid;gap:6px">
-          <label for="design-name">Nom</label>
+          <label for="design-name">Name</label>
           <m-input inputId="design-name" fluid [(ngModel)]="name" />
-          <label for="design-category" style="margin-top:8px">Catégorie</label>
-          <m-select inputId="design-category" [fluid]="true" [options]="categories" placeholder="Choisir une catégorie" [(ngModel)]="category" />
+          <label for="design-category" style="margin-top:8px">Category</label>
+          <m-select inputId="design-category" [fluid]="true" [options]="categories" placeholder="Choose a category" [(ngModel)]="category" />
         </div>
         <div dialogFooter class="dialog-actions">
-          <m-button severity="secondary" variant="text" size="xs" (click)="open = false">Annuler</m-button>
-          <m-button size="xs" (click)="open = false">Enregistrer</m-button>
+          <m-button severity="secondary" variant="text" size="xs" (click)="open = false">Cancel</m-button>
+          <m-button size="xs" (click)="open = false">Save</m-button>
         </div>
       </m-dialog>`,
   }),
 };
 
 export const LongContent: Story = {
-  args: { open: true, header: 'Conditions de vente' },
+  args: { open: true, header: 'Terms of sale' },
   render: (args) => ({
     props: { ...args, lines: Array.from({ length: 40 }, (_, i) => i + 1) },
     template: `
-      <m-button (click)="open = true">Ouvrir</m-button>
+      <m-button (click)="open = true">Open</m-button>
       <m-dialog [(open)]="open" [header]="header" [width]="width">
-        @for (line of lines; track line) { <p>Article {{ line }} : exemple de contenu qui défile.</p> }
+        @for (line of lines; track line) { <p>Section {{ line }}: sample content that scrolls.</p> }
         <div dialogFooter class="dialog-actions">
-          <m-button size="xs" (click)="open = false">J'ai compris</m-button>
+          <m-button size="xs" (click)="open = false">Got it</m-button>
         </div>
       </m-dialog>`,
   }),

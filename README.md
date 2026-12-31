@@ -5,6 +5,8 @@
 
 # Marauder UI
 
+**[Live demo and documentation](https://ahmedyounsii.github.io/marauder-ui/)** · [npm](https://www.npmjs.com/package/marauder-ui)
+
 Angular 22 UI components, with their Storybook 11 catalogue.
 
 ## Run

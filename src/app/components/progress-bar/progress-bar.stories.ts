@@ -38,7 +38,7 @@ const meta: Meta<ProgressBarArgs> = {
     value: 45,
     indeterminate: false,
     showValue: true,
-    label: 'Envoi de design.png',
+    label: 'Uploading design.png',
     showLabel: true,
     severity: 'primary',
     size: 'md',
@@ -54,7 +54,7 @@ export default meta;
 type Story = StoryObj<ProgressBarArgs>;
 
 export const Playground: Story = {};
-export const Indeterminate: Story = { args: { indeterminate: true, label: 'Chargement des commandes' } };
+export const Indeterminate: Story = { args: { indeterminate: true, label: 'Loading the orders' } };
 export const Bare: Story = { args: { showValue: false, showLabel: false, size: 'sm' } };
 
 export const Severities: Story = {

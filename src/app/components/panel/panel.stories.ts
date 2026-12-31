@@ -22,8 +22,8 @@ const meta: Meta<PanelArgs> = {
   decorators: [moduleMetadata({ imports: [PanelComponent, ButtonComponent, TagComponent] })],
   argTypes: { iconColor: { control: 'select', options: COLORS } },
   args: {
-    label: 'Livraison',
-    desc: 'Adresse et délais de votre commande',
+    label: 'Delivery',
+    desc: 'Address and delivery time of your order',
     icon: 'mi mi-delivery',
     iconColor: 'primary',
     collapsible: false,
@@ -35,7 +35,7 @@ const meta: Meta<PanelArgs> = {
     template: `
       <m-panel [label]="label" [desc]="desc" [icon]="icon" [iconColor]="iconColor" [collapsible]="collapsible" [(collapsed)]="collapsed"
         [headingLevel]="headingLevel">
-        La livraison prend 2 à 4 jours partout en Tunisie.
+        Delivery takes 2 to 4 days, anywhere in Tunisia.
       </m-panel>`,
   }),
 };
@@ -59,7 +59,7 @@ export const IconColors: Story = {
       <div style="display:grid;gap:12px">
         @for (color of colors; track color) {
           <m-panel [label]="color" icon="mi mi-delivery" [iconColor]="color" collapsible collapsed>
-            La livraison prend 2 à 4 jours partout en Tunisie.
+            Delivery takes 2 to 4 days, anywhere in Tunisia.
           </m-panel>
         }
       </div>`,
@@ -77,14 +77,14 @@ export const CustomHeader: Story = {
       <m-panel collapsible>
         <ng-template #header let-collapsed>
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
-            <strong style="font-size:14px">Commande CMD-1042</strong>
-            <m-tag display="dot" variant="warning">En attente</m-tag>
+            <strong style="font-size:14px">Order ORD-1042</strong>
+            <m-tag display="dot" variant="warning">Pending</m-tag>
             @if (!collapsed) {
-              <m-button size="xs" severity="secondary" variant="outlined" icon="mi mi-edit-1" style="margin-left:auto">Modifier</m-button>
+              <m-button size="xs" severity="secondary" variant="outlined" icon="mi mi-edit-1" style="margin-left:auto">Edit</m-button>
             }
           </div>
         </ng-template>
-        2 t-shirts vintage, taille M.
+        2 vintage T-shirts, size M.
       </m-panel>`,
   }),
 };

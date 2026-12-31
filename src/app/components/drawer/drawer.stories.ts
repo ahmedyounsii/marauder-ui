@@ -19,13 +19,13 @@ const meta: Meta<DrawerArgs> = {
   render: (args) => ({
     props: args,
     template: `
-      <m-button icon="mi mi-cart-1" (click)="open = true">Ouvrir le panier</m-button>
+      <m-button icon="mi mi-cart-1" (click)="open = true">Open the cart</m-button>
       @if (open) {
-        <m-drawer #drawer ariaLabel="Panier" [position]="position" [closeOnEscape]="closeOnEscape"
+        <m-drawer #drawer ariaLabel="Cart" [position]="position" [closeOnEscape]="closeOnEscape"
           [blockScroll]="blockScroll" (doClose)="open = false">
-          <strong drawerHeader>Mon panier</strong>
-          <p>2 t-shirts personnalisés</p>
-          <m-button drawerFooter block (click)="drawer.close()">Commander</m-button>
+          <strong drawerHeader>My cart</strong>
+          <p>2 custom T-shirts</p>
+          <m-button drawerFooter block (click)="drawer.close()">Order</m-button>
         </m-drawer>
       }`,
   }),

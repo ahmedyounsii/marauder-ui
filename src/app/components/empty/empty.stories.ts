@@ -6,10 +6,10 @@ const meta: Meta<EmptyComponent> = {
   title: 'Feedback/Empty',
   component: EmptyComponent,
   args: {
-    title: 'Aucun design',
-    description: 'Vos designs enregistrés apparaîtront ici.',
+    title: 'No designs',
+    description: 'Your saved designs will show up here.',
     icon: 'mi mi-search-1',
-    buttonLabel: 'Créer un design',
+    buttonLabel: 'Create a design',
     buttonIcon: 'mi mi-add',
     doAction: fn() as never,
   },

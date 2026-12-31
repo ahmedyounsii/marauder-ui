@@ -3,11 +3,11 @@ import { fn } from 'storybook/test';
 import { BreadcrumbComponent, type BreadcrumbItem } from './breadcrumb.component';
 
 const ITEMS: BreadcrumbItem[] = [
-  { label: 'Accueil', href: '#', icon: 'mi mi-home-1', iconOnly: true },
-  { label: 'Boutique', href: '#' },
-  { label: 'Vêtements', href: '#' },
-  { label: 'Sweats', href: '#' },
-  { label: 'Sweat à capuche bio' },
+  { label: 'Home', href: '#', icon: 'mi mi-home-1', iconOnly: true },
+  { label: 'Shop', href: '#' },
+  { label: 'Clothes', href: '#' },
+  { label: 'Hoodies', href: '#' },
+  { label: 'Organic hoodie' },
 ];
 
 type BreadcrumbArgs = { items: BreadcrumbItem[]; max: number; separator: string; itemClick: () => void };

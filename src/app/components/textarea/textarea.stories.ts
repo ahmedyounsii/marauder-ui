@@ -19,7 +19,7 @@ const meta: Meta<TextareaArgs> = {
   decorators: [moduleMetadata({ imports: [FormsModule, TextareaComponent] })],
   args: {
     value: '',
-    placeholder: 'Dites aux autres ce que vous en pensez',
+    placeholder: 'Tell others what you think',
     rows: 3,
     autoresize: false,
     disabled: false,
@@ -30,7 +30,7 @@ const meta: Meta<TextareaArgs> = {
   render: (args) => ({
     props: args,
     template: `
-      <label for="story-textarea" style="display:block;margin-bottom:6px;font-size:14px">Commentaire</label>
+      <label for="story-textarea" style="display:block;margin-bottom:6px;font-size:14px">Comment</label>
       <m-textarea inputId="story-textarea" [(value)]="value" [placeholder]="placeholder" [rows]="rows"
         [autoresize]="autoresize" [disabled]="disabled" [readonly]="readonly" [invalid]="invalid" [fluid]="fluid" />`,
   }),
@@ -42,7 +42,7 @@ export const Playground: Story = {};
 
 /** Grows as you type. */
 export const Autoresize: Story = {
-  args: { autoresize: true, value: 'Première ligne\nDeuxième ligne\nTroisième ligne\nQuatrième ligne' },
+  args: { autoresize: true, value: 'First line\nSecond line\nThird line\nFourth line' },
 };
 
 export const States: Story = {
@@ -50,9 +50,9 @@ export const States: Story = {
   render: () => ({
     template: `
       <div style="display:grid;gap:12px;max-width:320px">
-        <m-textarea fluid [rows]="2" ariaLabel="Invalide" value="Trop court" invalid />
-        <m-textarea fluid [rows]="2" ariaLabel="Lecture seule" value="Lecture seule" readonly />
-        <m-textarea fluid [rows]="2" ariaLabel="Désactivé" value="Désactivé" disabled />
+        <m-textarea fluid [rows]="2" ariaLabel="Invalid" value="Too short" invalid />
+        <m-textarea fluid [rows]="2" ariaLabel="Read only" value="Read only" readonly />
+        <m-textarea fluid [rows]="2" ariaLabel="Disabled" value="Disabled" disabled />
       </div>`,
   }),
 };
@@ -60,7 +60,7 @@ export const States: Story = {
 export const WithNgModel: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
-    props: { text: 'Bonjour' },
+    props: { text: 'Hello' },
     template: `
       <m-textarea fluid ariaLabel="Message" [maxlength]="200" [(ngModel)]="text" />
       <p style="margin-top:6px;font-size:13px">{{ text.length }} / 200</p>`,

@@ -21,36 +21,36 @@ const CUSTOMER: DynamicFormField[] = [
   {
     name: 'kind',
     type: 'radio',
-    label: 'Vous êtes',
+    label: 'You are',
     required: true,
     defaultValue: 'person',
     span: 2,
     options: [
-      { label: 'Un particulier', value: 'person' },
-      { label: 'Une entreprise', value: 'company' },
+      { label: 'A person', value: 'person' },
+      { label: 'A company', value: 'company' },
     ],
   },
-  { name: 'name', type: 'text', label: 'Nom', required: true, minLength: 2 },
-  { name: 'email', type: 'email', label: 'E-mail', icon: 'mi mi-mail', required: true },
+  { name: 'name', type: 'text', label: 'Name', required: true, minLength: 2 },
+  { name: 'email', type: 'email', label: 'Email', icon: 'mi mi-mail', required: true },
   {
     name: 'company',
     type: 'text',
-    label: 'Raison sociale',
+    label: 'Company name',
     required: true,
     visible: { field: 'kind', equals: 'company' },
   },
   {
     name: 'employees',
     type: 'number',
-    label: 'Salariés',
+    label: 'Employees',
     min: 1,
     visible: { field: 'kind', equals: 'company' },
   },
-  { name: 'delivery', type: 'switch', label: 'Livrer à domicile', span: 2 },
+  { name: 'delivery', type: 'switch', label: 'Deliver to my home', span: 2 },
   {
     name: 'address',
     type: 'textarea',
-    label: 'Adresse',
+    label: 'Address',
     required: true,
     span: 2,
     visible: { field: 'delivery' },
@@ -98,7 +98,7 @@ const meta: Meta<DynamicFormArgs> = {
 export default meta;
 type Story = StoryObj<DynamicFormArgs>;
 
-/** Pick "Une entreprise" or turn the delivery on: more fields show. */
+/** Pick "A company" or turn the delivery on: more fields show. */
 export const Playground: Story = {};
 
 /** One field per row, the label on the left. `--m-dynamic-form-label-width` sets its width. */
@@ -109,11 +109,11 @@ export const ConditionsOnData: Story = {
   args: {
     data: { user: { role: 'sales' } },
     fields: [
-      { name: 'product', type: 'text', label: 'Produit', required: true },
+      { name: 'product', type: 'text', label: 'Product', required: true },
       {
         name: 'price',
         type: 'number',
-        label: 'Prix',
+        label: 'Price',
         suffix: ' €',
         defaultValue: 120,
         disabled: { data: 'user.role', notIn: ['admin', 'sales'] },
@@ -121,8 +121,8 @@ export const ConditionsOnData: Story = {
       {
         name: 'discount',
         type: 'number',
-        label: 'Remise',
-        suffix: ' %',
+        label: 'Discount',
+        suffix: '%',
         min: 0,
         max: 50,
         visible: { data: 'user.role', in: ['admin', 'sales'] },
@@ -130,8 +130,8 @@ export const ConditionsOnData: Story = {
       {
         name: 'reason',
         type: 'text',
-        label: 'Motif de la remise',
-        hint: 'Obligatoire au-delà de 20 %',
+        label: 'Reason for the discount',
+        hint: 'Required above 20%',
         required: { field: 'discount', gt: 20 },
         visible: { field: 'discount', gt: 0 },
       },
@@ -141,8 +141,8 @@ export const ConditionsOnData: Story = {
     props: args,
     template: `
       <p style="display:flex;gap:8px;margin:0 0 16px">
-        <m-button size="sm" variant="outlined" (click)="data = { user: { role: 'sales' } }">Commercial</m-button>
-        <m-button size="sm" variant="outlined" (click)="data = { user: { role: 'guest' } }">Invité</m-button>
+        <m-button size="sm" variant="outlined" (click)="data = { user: { role: 'sales' } }">Sales</m-button>
+        <m-button size="sm" variant="outlined" (click)="data = { user: { role: 'guest' } }">Guest</m-button>
       </p>
       <m-dynamic-form style="max-width:720px" [fields]="fields" [data]="data" [(value)]="value"
         [columns]="columns" [layout]="layout" (formSubmit)="formSubmit($event)" />
@@ -154,12 +154,12 @@ export const ConditionsOnData: Story = {
 export const DependentFields: Story = {
   args: {
     fields: [
-      { name: 'country', type: 'country', label: 'Pays', codes: ['tn', 'fr'], required: true },
+      { name: 'country', type: 'country', label: 'Country', codes: ['tn', 'fr'], required: true },
       {
         name: 'city',
         type: 'select',
-        label: 'Ville',
-        placeholder: 'Choisir une ville',
+        label: 'City',
+        placeholder: 'Choose a city',
         required: true,
         disabled: { field: 'country', empty: true },
         options: (value) => CITIES[String(value['country'])] ?? [],
@@ -167,7 +167,7 @@ export const DependentFields: Story = {
       {
         name: 'password',
         type: 'password',
-        label: 'Mot de passe',
+        label: 'Password',
         feedback: true,
         required: true,
         minLength: 8,
@@ -175,11 +175,11 @@ export const DependentFields: Story = {
       {
         name: 'confirm',
         type: 'password',
-        label: 'Confirmer le mot de passe',
+        label: 'Confirm the password',
         autocomplete: 'new-password',
         required: true,
         validate: (value, form) =>
-          value === form['password'] ? null : 'Les mots de passe sont différents',
+          value === form['password'] ? null : "The passwords don't match",
       },
     ],
   },
@@ -250,8 +250,8 @@ export const OwnButtons: Story = {
       <m-dynamic-form #form style="max-width:720px" [fields]="fields" [(value)]="value" [columns]="columns" [layout]="layout"
         (formSubmit)="formSubmit($event)">
         <div formActions style="display:flex;gap:8px">
-          <m-button  severity="secondary" variant="outlined" (click)="form.reset()">Annuler</m-button>
-          <m-button  type="submit" icon="mi mi-tick">Créer le client</m-button>
+          <m-button  severity="secondary" variant="outlined" (click)="form.reset()">Cancel</m-button>
+          <m-button  type="submit" icon="mi mi-tick">Create the customer</m-button>
         </div>
       </m-dynamic-form>`,
   }),

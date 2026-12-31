@@ -58,6 +58,6 @@ export const WithNgModel: Story = {
     props: { number: '+33612345678' },
     template: `
       <m-phone-input [(ngModel)]="number" #field="ngModel" />
-      <p style="margin-top:12px">Valeur : {{ number ?? 'aucune' }} ({{ field.valid ? 'valide' : 'incomplet' }})</p>`,
+      <p style="margin-top:12px">Value: {{ number ?? 'none' }} ({{ field.valid ? 'valid' : 'incomplete' }})</p>`,
   }),
 };

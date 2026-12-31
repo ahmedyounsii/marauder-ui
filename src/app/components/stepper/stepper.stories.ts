@@ -6,28 +6,28 @@ import { StepComponent, StepperComponent } from './stepper.component';
 type StepperArgs = { value: number; linear: boolean; orientation: 'horizontal' | 'vertical' };
 
 const STEPS = `
-  <m-step label="Panier" description="3 articles">
-    <p style="margin:0">Vérifiez les articles de votre panier.</p>
+  <m-step label="Cart" description="3 items">
+    <p style="margin:0">Check the items in your cart.</p>
     <div stepActions>
-      <m-button (click)="stepper.next()">Continuer</m-button>
+      <m-button (click)="stepper.next()">Continue</m-button>
     </div>
   </m-step>
-  <m-step label="Livraison" description="Adresse et délais">
-    <m-input placeholder="Adresse" ariaLabel="Adresse" fluid />
+  <m-step label="Delivery" description="Address and delivery time">
+    <m-input placeholder="Address" ariaLabel="Address" fluid />
     <div stepActions>
-      <m-button severity="secondary" variant="outlined" (click)="stepper.previous()">Retour</m-button>
-      <m-button (click)="stepper.next()">Continuer</m-button>
+      <m-button severity="secondary" variant="outlined" (click)="stepper.previous()">Back</m-button>
+      <m-button (click)="stepper.next()">Continue</m-button>
     </div>
   </m-step>
-  <m-step label="Paiement" icon="mi mi-card-1">
-    <p style="margin:0">Paiement à la livraison ou par carte.</p>
+  <m-step label="Payment" icon="mi mi-card-1">
+    <p style="margin:0">Pay on delivery or by card.</p>
     <div stepActions>
-      <m-button severity="secondary" variant="outlined" (click)="stepper.previous()">Retour</m-button>
-      <m-button (click)="stepper.next()">Valider</m-button>
+      <m-button severity="secondary" variant="outlined" (click)="stepper.previous()">Back</m-button>
+      <m-button (click)="stepper.next()">Place the order</m-button>
     </div>
   </m-step>
   <m-step label="Confirmation">
-    <p style="margin:0">Merci ! Votre commande est en préparation.</p>
+    <p style="margin:0">Thank you! Your order is being prepared.</p>
   </m-step>`;
 
 const meta: Meta<StepperArgs> = {
@@ -48,7 +48,7 @@ const meta: Meta<StepperArgs> = {
   render: (args) => ({
     props: args,
     template: `
-      <m-stepper #stepper [(value)]="value" [linear]="linear" [orientation]="orientation" ariaLabel="Commande">
+      <m-stepper #stepper [(value)]="value" [linear]="linear" [orientation]="orientation" ariaLabel="Order">
         ${STEPS}
       </m-stepper>`,
   }),

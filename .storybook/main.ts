@@ -1,5 +1,7 @@
 // @ts-ignore: Node built-in, @types/node isn't installed
 import { readFileSync } from 'node:fs';
+// @ts-ignore
+import { fileURLToPath } from 'node:url';
 import type { StorybookConfig } from '@storybook/angular-vite';
 
 // The color tokens (plain CSS, despite the extension), for the theme built in theme.ts
@@ -33,6 +35,11 @@ const config: StorybookConfig = {
   staticDirs: ['../public'],
   managerHead: (head = '') => `${head}<style>${colors()}${selectedStory}</style>`,
   core: { disableTelemetry: true },
+  // Only the public API in the Controls
+  experimental_docgenProvider: (providers = []) => [
+    ...providers,
+    { moduleSpecifier: fileURLToPath(new URL('./public-api-docgen.mjs', import.meta.url)) },
+  ],
 };
 
 export default config;

@@ -12,8 +12,8 @@ const SIZES: CountrySize[] = ['xs', 'sm', 'md', 'lg'];
   selector: 'story-country-select',
   imports: [FormsModule, SelectComponent, CountryComponent],
   template: `
-    <m-select style="width:280px" [options]="countries()" optionLabel="name" optionValue="code" [filter]="true" ariaLabel="Pays"
-      placeholder="Choisir un pays" [(ngModel)]="country">
+    <m-select style="width:280px" [options]="countries()" optionLabel="name" optionValue="code" [filter]="true" ariaLabel="Country"
+      placeholder="Choose a country" [(ngModel)]="country">
       <ng-template #item let-option><m-country [code]="option.code" /></ng-template>
       <ng-template #selectedItem let-option><m-country [code]="option.code" /></ng-template>
     </m-select>

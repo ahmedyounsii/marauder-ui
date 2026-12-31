@@ -43,6 +43,6 @@ export const WithNgModel: Story = {
     props: { country: 'fr' },
     template: `
       <m-country-select [(ngModel)]="country" />
-      <p style="margin-top:12px">Valeur : {{ country ?? 'aucune' }}</p>`,
+      <p style="margin-top:12px">Value: {{ country ?? 'none' }}</p>`,
   }),
 };

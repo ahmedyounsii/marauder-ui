@@ -14,11 +14,11 @@ const meta: Meta<PopoverArgs> = {
   render: (args) => ({
     props: args,
     template: `
-      <m-button severity="secondary" variant="outlined" icon="mi mi-chevron-down" iconPos="right" (click)="menu.toggle($event)">Mon compte</m-button>
+      <m-button severity="secondary" variant="outlined" icon="mi mi-chevron-down" iconPos="right" (click)="menu.toggle($event)">My account</m-button>
       <m-popover #menu [offset]="offset" [matchWidth]="matchWidth" [autoFocus]="autoFocus">
         <div style="display:grid;gap:4px;justify-items:start">
-          <m-button severity="secondary" variant="text" size="sm" icon="mi mi-user-1" (click)="menu.hide()">Mon profil</m-button>
-          <m-button severity="secondary" variant="text" size="sm" icon="mi mi-bag-1" (click)="menu.hide()">Mes commandes</m-button>
+          <m-button severity="secondary" variant="text" size="sm" icon="mi mi-user-1" (click)="menu.hide()">My profile</m-button>
+          <m-button severity="secondary" variant="text" size="sm" icon="mi mi-bag-1" (click)="menu.hide()">My orders</m-button>
         </div>
       </m-popover>`,
   }),

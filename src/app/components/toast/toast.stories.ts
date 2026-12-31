@@ -5,10 +5,10 @@ import { ButtonComponent } from '../button/button.component';
 import { ToastComponent } from './toast.component';
 
 const TOASTS: AppToast[] = [
-  { type: 'success', title: 'Design enregistré', message: 'Vous le trouverez dans vos designs.' },
-  { type: 'info', title: 'Nouveau message', message: 'Un client vous a écrit.', icon: 'mi mi-mail', link: { commands: ['/messages'] } },
-  { type: 'warn', title: 'Stock faible', message: 'Il reste 2 t-shirts noirs.' },
-  { type: 'error', title: 'Envoi impossible', message: 'Vérifiez votre connexion.' },
+  { type: 'success', title: 'Design saved', message: 'You will find it in your designs.' },
+  { type: 'info', title: 'New message', message: 'A customer wrote to you.', icon: 'mi mi-mail', link: { commands: ['/messages'] } },
+  { type: 'warn', title: 'Low stock', message: '2 black T-shirts left.' },
+  { type: 'error', title: "Couldn't send", message: 'Check your connection.' },
 ];
 
 @Component({

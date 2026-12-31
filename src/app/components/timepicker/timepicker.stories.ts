@@ -30,7 +30,7 @@ const meta: Meta<TimepickerArgs> = {
   render: (args) => ({
     props: args,
     template: `
-      <m-timepicker ariaLabel="Heure de retrait" [hourFormat]="hourFormat" [step]="step" [min]="min" [max]="max"
+      <m-timepicker ariaLabel="Pickup time" [hourFormat]="hourFormat" [step]="step" [min]="min" [max]="max"
         [showClear]="showClear" [disabled]="disabled" [invalid]="invalid" [(ngModel)]="model" />
       <p style="margin-top:8px;font-size:13px;color:var(--m-surface-500)">value: {{ model }}</p>`,
   }),

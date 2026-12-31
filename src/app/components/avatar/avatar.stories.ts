@@ -75,7 +75,7 @@ export const Group: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
     template: `
-      <m-avatar-group aria-label="Équipe du projet" [extra]="4" extraLabel="4 autres personnes">
+      <m-avatar-group aria-label="Project team" [extra]="4" extraLabel="4 other people">
         <m-avatar name="Amira Ben Salah" />
         <m-avatar name="Karim Haddad" />
         <m-avatar name="Leila Trabelsi" />
