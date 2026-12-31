@@ -35,6 +35,7 @@ export * from './app/components/loader-mask/loader-mask.component';
 export * from './app/components/menu/menu-panel.component';
 export * from './app/components/menu/menu.component';
 export * from './app/components/message/message.component';
+export * from './app/components/meter-group/meter-group.component';
 export * from './app/components/nav-tabs/nav-tabs.component';
 export * from './app/components/paginator/paginator.component';
 export * from './app/components/panel/panel.component';

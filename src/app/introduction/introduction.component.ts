@@ -24,7 +24,7 @@ const COMPONENTS: Record<string, string> = {
   Feedback: 'Message Empty Skeleton ProgressBar',
   Navigation: 'Breadcrumb Stepper',
   Display:
-    'Table Paginator NavTabs Accordion Panel Card Carousel Tree Splitter Tag Badge Avatar Icon Country Currency',
+    'Table Paginator NavTabs Accordion Panel Card Carousel Tree Splitter MeterGroup Tag Badge Avatar Icon Country Currency',
 };
 
 const GROUPS = Object.entries(COMPONENTS).map(([name, items]) => ({
