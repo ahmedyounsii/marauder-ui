@@ -48,7 +48,7 @@ const meta: Meta<ButtonArgs> = {
     iconPos: { control: 'inline-radio', options: ['left', 'right'] },
   },
   args: {
-    label: 'Ajouter au panier',
+    label: 'Add to cart',
     severity: 'primary',
     variant: 'filled',
     size: 'md',
@@ -108,30 +108,30 @@ export const IconOnly: Story = {
   render: () => ({
     template: `
       <div style="display:flex;align-items:center;gap:12px">
-        <m-button icon="mi mi-add" iconOnly ariaLabel="Ajouter" />
-        <m-button icon="mi mi-edit-1" iconOnly size="sm" severity="secondary" variant="outlined" ariaLabel="Modifier" />
-        <m-button icon="mi mi-trash-1" iconOnly size="xs" severity="danger" variant="text" ariaLabel="Supprimer" />
+        <m-button icon="mi mi-add" iconOnly ariaLabel="Add" />
+        <m-button icon="mi mi-edit-1" iconOnly size="sm" severity="secondary" variant="outlined" ariaLabel="Edit" />
+        <m-button icon="mi mi-trash-1" iconOnly size="xs" severity="danger" variant="text" ariaLabel="Delete" />
       </div>`,
   }),
 };
 
-export const IconOnTheRight: Story = { args: { label: 'Continuer', icon: 'mi mi-arrow-right', iconPos: 'right' } };
+export const IconOnTheRight: Story = { args: { label: 'Continue', icon: 'mi mi-arrow-right', iconPos: 'right' } };
 
 export const WithBadge: Story = {
-  args: { label: 'Filtres', icon: 'mi mi-filter', badge: 3, severity: 'secondary', variant: 'outlined' },
+  args: { label: 'Filters', icon: 'mi mi-filter', badge: 3, severity: 'secondary', variant: 'outlined' },
 };
 
 /** Not clickable while `loading`. */
-export const Loading: Story = { args: { label: 'Enregistrement...', icon: 'mi mi-tick', loading: true } };
+export const Loading: Story = { args: { label: 'Saving...', icon: 'mi mi-tick', loading: true } };
 
 export const Disabled: Story = { args: { disabled: true } };
 
-export const Block: Story = { args: { label: 'Commander', icon: '', block: true } };
+export const Block: Story = { args: { label: 'Order', icon: '', block: true } };
 
 export const Link: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
-    template: `<m-button href="https://github.com/ahmedyounsii/marauder-ui" target="_blank" variant="outlined" icon="mi mi-arrow-right" iconPos="right">Voir sur GitHub</m-button>`,
+    template: `<m-button href="https://github.com/ahmedyounsii/marauder-ui" target="_blank" variant="outlined" icon="mi mi-arrow-right" iconPos="right">View on GitHub</m-button>`,
   }),
 };
 
@@ -142,9 +142,9 @@ export const SubmitForm: Story = {
     props: { email: '', sent: '' },
     template: `
       <form style="display:flex;flex-wrap:wrap;gap:8px" (ngSubmit)="sent = email">
-        <m-input type="email" name="email" ariaLabel="E-mail" placeholder="vous@exemple.com" [(ngModel)]="email" />
-        <m-button type="submit" [disabled]="!email">S'inscrire</m-button>
+        <m-input type="email" name="email" ariaLabel="Email" placeholder="you@example.com" [(ngModel)]="email" />
+        <m-button type="submit" [disabled]="!email">Sign up</m-button>
       </form>
-      @if (sent) { <p role="status" style="margin-top:12px">Envoyé : {{ sent }}</p> }`,
+      @if (sent) { <p role="status" style="margin-top:12px">Sent: {{ sent }}</p> }`,
   }),
 };

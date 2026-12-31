@@ -24,14 +24,14 @@ const meta: Meta<AccordionArgs> = {
     props: args,
     template: `
       <m-accordion [multiple]="multiple" [headingLevel]="headingLevel">
-        <m-accordion-item title="Quels sont les délais de livraison ?" open>
-          La livraison prend 2 à 4 jours partout en Tunisie.
+        <m-accordion-item title="How long does delivery take?" open>
+          Delivery takes 2 to 4 days, anywhere in Tunisia.
         </m-accordion-item>
-        <m-accordion-item title="Comment payer ma commande ?">
-          Vous payez en espèces, à la livraison.
+        <m-accordion-item title="How do I pay for my order?">
+          You pay in cash, on delivery.
         </m-accordion-item>
-        <m-accordion-item title="Puis-je échanger un t-shirt ?">
-          Oui, sous 7 jours, s'il n'a pas été porté.
+        <m-accordion-item title="Can I exchange a T-shirt?">
+          Yes, within 7 days, if it hasn't been worn.
         </m-accordion-item>
       </m-accordion>`,
   }),
@@ -49,9 +49,9 @@ export const WithIcons: Story = {
   render: () => ({
     template: `
       <m-accordion>
-        <m-accordion-item title="Livraison" icon="mi mi-delivery" open>2 à 4 jours partout en Tunisie.</m-accordion-item>
-        <m-accordion-item title="Paiement" icon="mi mi-money-bag" iconColor="warn">En espèces, à la livraison.</m-accordion-item>
-        <m-accordion-item title="Mon compte" icon="mi mi-user-1" iconColor="info">Modifiez votre adresse et votre mot de passe.</m-accordion-item>
+        <m-accordion-item title="Delivery" icon="mi mi-delivery" open>2 to 4 days, anywhere in Tunisia.</m-accordion-item>
+        <m-accordion-item title="Payment" icon="mi mi-money-bag" iconColor="warn">In cash, on delivery.</m-accordion-item>
+        <m-accordion-item title="My account" icon="mi mi-user-1" iconColor="info">Change your address and your password.</m-accordion-item>
       </m-accordion>`,
   }),
 };
@@ -62,13 +62,13 @@ export const WithTags: Story = {
   render: () => ({
     template: `
       <m-accordion>
-        <m-accordion-item title="CMD-1042" open>
-          <m-tag accordionExtra display="dot" variant="warning">En attente</m-tag>
-          2 t-shirts vintage, taille M.
+        <m-accordion-item title="ORD-1042" open>
+          <m-tag accordionExtra display="dot" variant="warning">Pending</m-tag>
+          2 vintage T-shirts, size M.
         </m-accordion-item>
-        <m-accordion-item title="CMD-1041">
-          <m-tag accordionExtra display="dot" variant="success">Livrée</m-tag>
-          1 sweat à capuche, taille L.
+        <m-accordion-item title="ORD-1041">
+          <m-tag accordionExtra display="dot" variant="success">Delivered</m-tag>
+          1 hoodie, size L.
         </m-accordion-item>
       </m-accordion>`,
   }),
@@ -79,8 +79,8 @@ export const Disabled: Story = {
   render: () => ({
     template: `
       <m-accordion>
-        <m-accordion-item title="Informations">Section disponible.</m-accordion-item>
-        <m-accordion-item title="Statistiques (bientôt)" disabled>Section à venir.</m-accordion-item>
+        <m-accordion-item title="Information">This section is available.</m-accordion-item>
+        <m-accordion-item title="Statistics (soon)" disabled>Coming later.</m-accordion-item>
       </m-accordion>`,
   }),
 };

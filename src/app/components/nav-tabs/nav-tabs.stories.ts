@@ -32,11 +32,11 @@ const meta: Meta<NavTabsArgs> = {
   render: (args) => ({
     props: args,
     template: `
-      <m-nav-tabs [(value)]="value" [fluid]="fluid" [contentBlock]="contentBlock" ariaLabel="Produit"
+      <m-nav-tabs [(value)]="value" [fluid]="fluid" [contentBlock]="contentBlock" ariaLabel="Product"
         [contentPadding]="contentPadding" [contentPaddingX]="contentPaddingX" [contentPaddingY]="contentPaddingY">
-        <m-nav-tab value="details" label="Détails">T-shirt vintage en coton, coupe droite.</m-nav-tab>
-        <m-nav-tab value="delivery" label="Livraison">2 à 4 jours partout en Tunisie.</m-nav-tab>
-        <m-nav-tab value="reviews" label="Avis">12 avis, 4,5 sur 5.</m-nav-tab>
+        <m-nav-tab value="details" label="Details">Vintage cotton T-shirt, straight cut.</m-nav-tab>
+        <m-nav-tab value="delivery" label="Delivery">2 to 4 days, anywhere in Tunisia.</m-nav-tab>
+        <m-nav-tab value="reviews" label="Reviews">12 reviews, 4.5 out of 5.</m-nav-tab>
       </m-nav-tabs>`,
   }),
 };
@@ -49,11 +49,11 @@ export const WithIcons: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
     template: `
-      <m-nav-tabs ariaLabel="Compte">
-        <m-nav-tab label="Profil" icon="mi mi-user-1">Nom, e-mail et téléphone.</m-nav-tab>
-        <m-nav-tab label="Commandes" icon="mi mi-cart-1" badge="3">3 commandes en cours.</m-nav-tab>
-        <m-nav-tab label="Adresses" icon="mi mi-delivery">Une adresse à Tunis.</m-nav-tab>
-        <m-nav-tab label="Statistiques" disabled>Bientôt.</m-nav-tab>
+      <m-nav-tabs ariaLabel="Account">
+        <m-nav-tab label="Profile" icon="mi mi-user-1">Name, email and phone.</m-nav-tab>
+        <m-nav-tab label="Orders" icon="mi mi-cart-1" badge="3">3 orders in progress.</m-nav-tab>
+        <m-nav-tab label="Addresses" icon="mi mi-delivery">One address in Tunis.</m-nav-tab>
+        <m-nav-tab label="Statistics" disabled>Soon.</m-nav-tab>
       </m-nav-tabs>`,
   }),
 };
@@ -71,11 +71,11 @@ export const ContentPadding: Story = { args: { contentPaddingX: 24, contentPaddi
 export const ManyTabs: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
-    props: { months: ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août'] },
+    props: { months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August'] },
     template: `
-      <m-nav-tabs value="Mai" ariaLabel="Mois" style="max-width:420px">
+      <m-nav-tabs value="May" ariaLabel="Month" style="max-width:420px">
         @for (month of months; track month) {
-          <m-nav-tab [label]="month">Ventes : {{ month }}.</m-nav-tab>
+          <m-nav-tab [label]="month">Sales: {{ month }}.</m-nav-tab>
         }
       </m-nav-tabs>`,
   }),
@@ -88,10 +88,10 @@ export const NavigationOnly: Story = {
     props: { page: 'home' },
     template: `
       <m-nav-tabs [(value)]="page" ariaLabel="Pages">
-        <m-nav-tab value="home" label="Accueil" />
-        <m-nav-tab value="shop" label="Boutique" />
+        <m-nav-tab value="home" label="Home" />
+        <m-nav-tab value="shop" label="Shop" />
         <m-nav-tab value="contact" label="Contact" />
       </m-nav-tabs>
-      <p style="margin-top:16px;font-size:14px">Page : {{ page }}</p>`,
+      <p style="margin-top:16px;font-size:14px">Page: {{ page }}</p>`,
   }),
 };

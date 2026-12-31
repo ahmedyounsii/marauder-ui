@@ -47,7 +47,7 @@ export const Range: Story = {
     props: { stay: ['2026-12-22', '2027-01-04'] },
     template: `
       <m-datepicker range dataType="string" [(ngModel)]="stay" />
-      <p style="margin-top:12px;font-size:14px">Valeur : {{ stay ? stay.join(' au ') : 'aucune' }}</p>`,
+      <p style="margin-top:12px;font-size:14px">Value: {{ stay ? stay.join(' to ') : 'none' }}</p>`,
   }),
 };
 
@@ -102,7 +102,7 @@ export const WithNgModel: Story = {
       <m-datepicker dataType="string" min="2026-12-01" [(ngModel)]="delivery" #control="ngModel"
         [invalid]="!!control.invalid && !!control.touched" />
       <p style="margin-top:12px;font-size:14px">
-        Valeur : {{ delivery ?? 'aucune' }} ({{ control.errors?.['date'] ? 'pas une date' : control.errors?.['dateRange'] ? 'hors limites' : 'valide' }})
+        Value: {{ delivery ?? 'none' }} ({{ control.errors?.['date'] ? 'not a date' : control.errors?.['dateRange'] ? 'out of range' : 'valid' }})
       </p>`,
   }),
 };

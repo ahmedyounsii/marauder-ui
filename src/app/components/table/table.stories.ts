@@ -23,9 +23,9 @@ const picture = (color: string) =>
 
 const ORDERS = [
   {
-    id: 'CMD-1042',
+    id: 'ORD-1042',
     image: picture('#10b981'),
-    product: 'T-shirt vintage',
+    product: 'Vintage T-shirt',
     customer: { name: 'Amine B.' },
     status: 'pending',
     quantity: 2,
@@ -34,9 +34,9 @@ const ORDERS = [
     paid: false,
   },
   {
-    id: 'CMD-1041',
+    id: 'ORD-1041',
     image: picture('#6366f1'),
-    product: 'Sweat à capuche',
+    product: 'Hoodie',
     customer: { name: 'Sarra K.' },
     status: 'printing',
     quantity: 1,
@@ -45,7 +45,7 @@ const ORDERS = [
     paid: true,
   },
   {
-    id: 'CMD-1040',
+    id: 'ORD-1040',
     image: picture('#f59e0b'),
     product: 'Tote bag',
     customer: { name: 'Youssef M.' },
@@ -56,9 +56,9 @@ const ORDERS = [
     paid: true,
   },
   {
-    id: 'CMD-1039',
+    id: 'ORD-1039',
     image: picture('#ef4444'),
-    product: 'Casquette',
+    product: 'Cap',
     customer: { name: 'Lina T.' },
     status: 'cancelled',
     quantity: 1,
@@ -68,8 +68,8 @@ const ORDERS = [
   },
 ];
 
-const PRODUCT: TableColumn = { field: 'product', title: 'Produit', icon: 'mi mi-bag-1' };
-const CUSTOMER: TableColumn = { field: 'customer.name', title: 'Client', icon: 'mi mi-user-1' };
+const PRODUCT: TableColumn = { field: 'product', title: 'Product', icon: 'mi mi-bag-1' };
+const CUSTOMER: TableColumn = { field: 'customer.name', title: 'Customer', icon: 'mi mi-user-1' };
 const TOTAL: TableColumn = {
   field: 'total',
   title: 'Total',
@@ -79,14 +79,14 @@ const TOTAL: TableColumn = {
 };
 const STATUS = {
   field: 'status',
-  title: 'Statut',
+  title: 'Status',
   icon: 'mi mi-info-circle',
   type: 'tag',
   tags: {
-    pending: { label: 'En attente', variant: 'warning' },
-    printing: { label: 'Impression', variant: 'info' },
-    delivered: { label: 'Livrée', variant: 'success' },
-    cancelled: { label: 'Annulée', variant: 'danger' },
+    pending: { label: 'Pending', variant: 'warning' },
+    printing: { label: 'Printing', variant: 'info' },
+    delivered: { label: 'Delivered', variant: 'success' },
+    cancelled: { label: 'Cancelled', variant: 'danger' },
   },
 } satisfies TableColumn;
 
@@ -142,14 +142,14 @@ type TableArgs = {
 };
 
 const WIDE: TableColumn[] = [
-  { field: 'id', title: 'Commande', icon: 'mi mi-cart-1' },
+  { field: 'id', title: 'Order', icon: 'mi mi-cart-1' },
   PRODUCT,
   CUSTOMER,
   STATUS,
-  { field: 'quantity', title: 'Quantité', type: 'number' },
+  { field: 'quantity', title: 'Quantity', type: 'number' },
   TOTAL,
   { field: 'date', title: 'Date', icon: 'mi mi-alarm', type: 'date' },
-  { field: 'paid', title: 'Payée', type: 'boolean', align: 'center' },
+  { field: 'paid', title: 'Paid', type: 'boolean', align: 'center' },
 ];
 
 const meta: Meta<TableArgs> = {
@@ -178,7 +178,7 @@ const meta: Meta<TableArgs> = {
   args: {
     config: [PRODUCT, CUSTOMER, STATUS, TOTAL],
     data: ORDERS,
-    ariaLabel: 'Commandes',
+    ariaLabel: 'Orders',
     rowKey: 'id',
     striped: false,
     loading: false,
@@ -190,7 +190,7 @@ const meta: Meta<TableArgs> = {
     rows: 10,
     emptyTitle: 'common.noResults',
     emptyIcon: 'mi mi-search-1',
-    locale: 'fr-TN',
+    locale: '',
   },
   render: (args) => ({
     props: args,
@@ -211,12 +211,12 @@ export const AllTypes: Story = {
   args: {
     config: [
       { field: 'image', title: 'Image', icon: 'mi mi-image-1', type: 'image', altField: 'product' },
-      { field: 'product', title: 'Texte', icon: 'mi mi-bag-1', type: 'text' },
+      { field: 'product', title: 'Text', icon: 'mi mi-bag-1', type: 'text' },
       { ...STATUS, title: 'Tag' },
-      { field: 'quantity', title: 'Nombre', icon: 'mi mi-cart-1', type: 'number' },
-      { ...TOTAL, title: 'Montant' },
+      { field: 'quantity', title: 'Number', icon: 'mi mi-cart-1', type: 'number' },
+      { ...TOTAL, title: 'Amount' },
       { field: 'date', title: 'Date', icon: 'mi mi-alarm', type: 'date' },
-      { field: 'paid', title: 'Booléen', icon: 'mi mi-tick-circle', type: 'boolean', align: 'center' },
+      { field: 'paid', title: 'Boolean', icon: 'mi mi-tick-circle', type: 'boolean', align: 'center' },
     ],
   },
 };
@@ -229,19 +229,19 @@ export const FirstLoading: Story = { args: { ...AllTypes.args, data: [], loading
 
 const MANY_ORDERS = Array.from({ length: 42 }, (_, i) => ({
   ...ORDERS[i % ORDERS.length],
-  id: `CMD-${1042 - i}`,
+  id: `ORD-${1042 - i}`,
 }));
 
 /** `paginator`: `true`, or its options. `[(first)]` and `[(rows)]` hold the page. */
 export const WithPagination: Story = {
   args: {
-    config: [{ field: 'id', title: 'Commande', icon: 'mi mi-cart-1' }, PRODUCT, CUSTOMER, STATUS, TOTAL],
+    config: [{ field: 'id', title: 'Order', icon: 'mi mi-cart-1' }, PRODUCT, CUSTOMER, STATUS, TOTAL],
     data: MANY_ORDERS,
     rows: 5,
     paginator: {
       rowsPerPageOptions: [5, 10, 20],
       showCurrentPageReport: true,
-      currentPageReportTemplate: '{first} à {last} sur {totalRecords}',
+      currentPageReportTemplate: '{first} to {last} of {totalRecords}',
     },
   },
 };
@@ -268,13 +268,13 @@ export const ServerPagination: Story = {
       props: { state: props },
       template: `
         <m-table [config]="state.config" [data]="state.data" [loading]="state.loading()" paginator [rows]="5"
-          [totalRecords]="state.total" (pageChange)="state.load($event)" ariaLabel="Commandes" locale="fr-TN" />`,
+          [totalRecords]="state.total" (pageChange)="state.load($event)" ariaLabel="Orders" />`,
     };
   },
 };
 
 const ORDER_COLUMNS: TableColumn[] = [
-  { field: 'id', title: 'Commande', icon: 'mi mi-cart-1' },
+  { field: 'id', title: 'Order', icon: 'mi mi-cart-1' },
   PRODUCT,
   CUSTOMER,
   STATUS,
@@ -288,12 +288,12 @@ const ORDER_COLUMNS: TableColumn[] = [
 export const ExpandableRows: Story = {
   args: { config: ORDER_COLUMNS },
   render: (args) => ({
-    props: { ...args, open: ['CMD-1041'] },
+    props: { ...args, open: ['ORD-1041'] },
     template: `
       <m-table [config]="config" [data]="data" [(expanded)]="open" [ariaLabel]="ariaLabel" [striped]="striped"
         [locale]="locale">
         <ng-template mTableExpand let-row>
-          <strong>{{ row.product }}</strong> x {{ row.quantity }}, pour {{ row.customer.name }}
+          <strong>{{ row.product }}</strong> x {{ row.quantity }}, for {{ row.customer.name }}
         </ng-template>
       </m-table>`,
   }),
@@ -307,7 +307,7 @@ export const MultipleSelection: Story = {
     template: `
       <m-table [config]="config" [data]="data" selectionMode="multiple" [(selection)]="selected"
         [ariaLabel]="ariaLabel" [striped]="striped" [loading]="loading" [locale]="locale" />
-      <p style="margin-top:12px;font-size:14px">Sélection : {{ selected.length }} ligne(s)</p>`,
+      <p style="margin-top:12px;font-size:14px">Selection: {{ selected.length }} row(s)</p>`,
   }),
 };
 
@@ -319,7 +319,7 @@ export const SingleSelection: Story = {
     template: `
       <m-table [config]="config" [data]="data" selectionMode="single" [(selection)]="selected"
         [ariaLabel]="ariaLabel" [striped]="striped" [loading]="loading" [locale]="locale" />
-      <p style="margin-top:12px;font-size:14px">Sélection : {{ selected?.id ?? 'aucune' }}</p>`,
+      <p style="margin-top:12px;font-size:14px">Selection: {{ selected?.id ?? 'none' }}</p>`,
   }),
 };
 
@@ -329,16 +329,16 @@ export const ClickableRows: Story = {
     config: [...ORDER_COLUMNS, { field: 'actions', title: 'Actions', align: 'right' }],
   },
   render: (args) => ({
-    props: { ...args, last: 'aucun' },
+    props: { ...args, last: 'none' },
     template: `
-      <m-table [config]="config" [data]="data" clickable (rowClick)="last = 'ligne ' + $event.row.id"
+      <m-table [config]="config" [data]="data" clickable (rowClick)="last = 'row ' + $event.row.id"
         [ariaLabel]="ariaLabel" [striped]="striped" [loading]="loading" [locale]="locale">
         <ng-template mTableCell="actions" let-row="row">
           <m-button severity="danger" variant="text" size="xs" iconOnly icon="mi mi-trash-1"
-            [ariaLabel]="'Supprimer ' + row.id" (click)="last = 'bouton ' + row.id" />
+            [ariaLabel]="'Delete ' + row.id" (click)="last = 'button ' + row.id" />
         </ng-template>
       </m-table>
-      <p style="margin-top:12px;font-size:14px">Dernier clic : {{ last }}</p>`,
+      <p style="margin-top:12px;font-size:14px">Last click: {{ last }}</p>`,
   }),
 };
 
@@ -349,13 +349,13 @@ export const ClickableRows: Story = {
 export const ReorderableRows: Story = {
   args: { config: ORDER_COLUMNS, reorderableRows: true },
   render: (args) => ({
-    props: { ...args, lastMove: 'aucun' },
+    props: { ...args, lastMove: 'none' },
     template: `
       <m-table [config]="config" [data]="data" [reorderableRows]="reorderableRows"
         [reorderableColumns]="reorderableColumns" [paginator]="paginator" [rows]="rows"
-        (rowReorder)="lastMove = $event.data[$event.dropIndex].id + ', de ' + ($event.dragIndex + 1) + ' à ' + ($event.dropIndex + 1)"
+        (rowReorder)="lastMove = $event.data[$event.dropIndex].id + ', from ' + ($event.dragIndex + 1) + ' to ' + ($event.dropIndex + 1)"
         [ariaLabel]="ariaLabel" [striped]="striped" [loading]="loading" [locale]="locale" />
-      <p style="margin-top:12px;font-size:14px">Dernier déplacement : {{ lastMove }}</p>`,
+      <p style="margin-top:12px;font-size:14px">Last move: {{ lastMove }}</p>`,
   }),
 };
 
@@ -368,14 +368,14 @@ export const ReorderableColumns: Story = {
   render: (args) => ({
     props: {
       ...args,
-      lastMove: 'aucun',
+      lastMove: 'none',
       titles: (columns: TableColumn[]) => columns.map((column) => column.title).join(', '),
     },
     template: `
       <m-table [config]="config" [data]="data" [reorderableRows]="reorderableRows"
         [reorderableColumns]="reorderableColumns" (columnReorder)="lastMove = titles($event.columns)"
         [ariaLabel]="ariaLabel" [striped]="striped" [loading]="loading" [locale]="locale" />
-      <p style="margin-top:12px;font-size:14px">Nouvel ordre : {{ lastMove }}</p>`,
+      <p style="margin-top:12px;font-size:14px">New order: {{ lastMove }}</p>`,
   }),
 };
 
@@ -387,13 +387,13 @@ export const ReorderableColumns: Story = {
 export const ResizableColumns: Story = {
   args: { config: ORDER_COLUMNS, resizableColumns: true },
   render: (args) => ({
-    props: { ...args, last: 'aucune' },
+    props: { ...args, last: 'none' },
     template: `
       <m-table [config]="config" [data]="data" [resizableColumns]="resizableColumns"
         [reorderableRows]="reorderableRows" [reorderableColumns]="reorderableColumns"
         (columnResize)="last = $event.field + ', ' + $event.width + ' px'"
         [ariaLabel]="ariaLabel" [striped]="striped" [loading]="loading" [locale]="locale" />
-      <p style="margin-top:12px;font-size:14px">Dernière largeur : {{ last }}</p>`,
+      <p style="margin-top:12px;font-size:14px">Last width: {{ last }}</p>`,
   }),
 };
 
@@ -407,8 +407,8 @@ export const CustomCell: Story = {
     template: `
       <m-table [config]="config" [data]="data" [ariaLabel]="ariaLabel" [locale]="locale">
         <ng-template mTableCell="actions" let-row="row">
-          <m-button severity="secondary" variant="text" size="xs" iconOnly icon="mi mi-edit-1" [ariaLabel]="'Modifier ' + row.id" />
-          <m-button severity="danger" variant="text" size="xs" iconOnly icon="mi mi-trash-1" [ariaLabel]="'Supprimer ' + row.id" />
+          <m-button severity="secondary" variant="text" size="xs" iconOnly icon="mi mi-edit-1" [ariaLabel]="'Edit ' + row.id" />
+          <m-button severity="danger" variant="text" size="xs" iconOnly icon="mi mi-trash-1" [ariaLabel]="'Delete ' + row.id" />
         </ng-template>
       </m-table>`,
   }),
@@ -426,8 +426,8 @@ export const CustomComponents: Story = {
     config: [
       PRODUCT,
       { field: 'quantity', title: 'Stock' },
-      { field: 'rating', title: 'Note' },
-      { field: 'paid', title: 'Payée' },
+      { field: 'rating', title: 'Rating' },
+      { field: 'paid', title: 'Paid' },
       { field: 'actions', title: 'Actions', align: 'right' },
     ],
   },
@@ -444,14 +444,14 @@ export const CustomComponents: Story = {
         <m-rating-stars [value]="row.paid ? 5 : 3" />
       </ng-template>
       <ng-template #paid let-value let-row="row">
-        <m-toggleswitch [checked]="value" [ariaLabel]="'Payée : ' + row.id"
-          (checkedChange)="last.set(row.id + ($event ? ' payée' : ' non payée'))" />
+        <m-toggleswitch [checked]="value" [ariaLabel]="'Paid: ' + row.id"
+          (checkedChange)="last.set(row.id + ($event ? ' paid' : ' not paid'))" />
       </ng-template>
       <ng-template #actions let-row="row">
-        <m-button severity="secondary" size="xs" (click)="last.set(row.id + ' ouverte')">{{ row.status === 'delivered' ? 'Facture' : 'Suivre' }}</m-button>
+        <m-button severity="secondary" size="xs" (click)="last.set(row.id + ' opened')">{{ row.status === 'delivered' ? 'Invoice' : 'Track' }}</m-button>
       </ng-template>
 
-      <p style="margin-top:12px">Dernière action : {{ last() }}</p>`,
+      <p style="margin-top:12px">Last action: {{ last() }}</p>`,
   }),
 };
 
@@ -493,7 +493,7 @@ export const FrozenActions: Story = {
 export const Striped: Story = { args: { striped: true } };
 
 export const Empty: Story = {
-  args: { data: [], emptyTitle: 'Aucune commande', emptyIcon: 'mi mi-bag-1' },
+  args: { data: [], emptyTitle: 'No orders', emptyIcon: 'mi mi-bag-1' },
 };
 
 const SORTABLE: TableColumn[] = WIDE.map((column) => ({
@@ -514,7 +514,7 @@ export const Sorting: Story = {
       <m-table [config]="config" [data]="data" [(sort)]="sort" paginator [rows]="5"
         [reorderableColumns]="reorderableColumns" [resizableColumns]="resizableColumns"
         [ariaLabel]="ariaLabel" [striped]="striped" [loading]="loading" [locale]="locale" />
-      <p style="margin-top:12px;font-size:14px">Tri : {{ sort | json }}</p>`,
+      <p style="margin-top:12px;font-size:14px">Sort: {{ sort | json }}</p>`,
   }),
 };
 
@@ -527,11 +527,11 @@ export const Filtering: Story = {
   render: (args) => ({
     props: { ...args, search: signal(''), filters: {} },
     template: `
-      <m-input icon="mi mi-search-1" placeholder="Rechercher..." ariaLabel="Rechercher"
+      <m-input icon="mi mi-search-1" placeholder="Search..." ariaLabel="Search"
         [value]="search()" (valueChange)="search.set($event)" style="margin-bottom:12px" />
       <m-table [config]="config" [data]="data" [(filters)]="filters" [search]="search()" paginator [rows]="5"
         selectionMode="multiple" [ariaLabel]="ariaLabel" [striped]="striped" [loading]="loading" [locale]="locale" />
-      <p style="margin-top:12px;font-size:14px">Filtres : {{ filters | json }}</p>`,
+      <p style="margin-top:12px;font-size:14px">Filters: {{ filters | json }}</p>`,
   }),
 };
 
@@ -552,8 +552,8 @@ export const ServerSortAndFilters: Story = {
       },
       template: `
         <m-table [config]="state.config" [data]="state.data" paginator [rows]="5" [totalRecords]="state.total"
-          (query)="state.load($event)" ariaLabel="Commandes" locale="fr-TN" />
-        <p style="margin-top:12px;font-size:14px">Demande : {{ state.asked() }}</p>`,
+          (query)="state.load($event)" ariaLabel="Orders" />
+        <p style="margin-top:12px;font-size:14px">Request: {{ state.asked() }}</p>`,
     };
   },
 };
@@ -577,7 +577,7 @@ export const VirtualScroll: Story = {
       ...args,
       data: Array.from({ length: 50_000 }, (_, i) => ({
         ...ORDERS[i % ORDERS.length],
-        id: `CMD-${i + 1}`,
+        id: `ORD-${i + 1}`,
         quantity: (i * 7919) % 1000,
       })),
     },

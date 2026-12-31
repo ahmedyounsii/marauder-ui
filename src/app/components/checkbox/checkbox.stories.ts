@@ -17,7 +17,7 @@ const meta: Meta<CheckboxComponent> = {
       <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer">
         <m-checkbox [checked]="checked" [indeterminate]="indeterminate" [disabled]="disabled"
           (checkedChange)="checked = $event; checkedChange($event)" />
-        J'accepte les conditions de vente
+        I accept the terms of sale
       </label>`,
   }),
 };

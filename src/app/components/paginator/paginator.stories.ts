@@ -59,7 +59,7 @@ export const RowsPerPage: Story = { args: { rowsPerPageOptions: [10, 20, 50] } }
 export const Report: Story = {
   args: {
     showCurrentPageReport: true,
-    currentPageReportTemplate: '{first} à {last} sur {totalRecords}',
+    currentPageReportTemplate: '{first} to {last} of {totalRecords}',
     rowsPerPageOptions: [10, 20, 50],
   },
 };
@@ -80,16 +80,16 @@ export const WithTable: Story = {
       position: 0,
       size: 5,
       config: [
-        { field: 'id', title: 'Commande', icon: 'mi mi-cart-1' },
+        { field: 'id', title: 'Order', icon: 'mi mi-cart-1' },
         { field: 'total', title: 'Total', type: 'currency', currency: 'TND' },
       ],
       orders: Array.from({ length: 42 }, (_, i) => ({
-        id: `CMD-${1042 - i}`,
+        id: `ORD-${1042 - i}`,
         total: 40 + ((i * 37) % 160),
       })),
     },
     template: `
-      <m-table [config]="config" [data]="orders.slice(position, position + size)" ariaLabel="Commandes" locale="fr-TN" />
+      <m-table [config]="config" [data]="orders.slice(position, position + size)" ariaLabel="Orders" />
       <m-paginator [(first)]="position" [(rows)]="size" [totalRecords]="orders.length" [rowsPerPageOptions]="[5, 10, 20]" />`,
   }),
 };

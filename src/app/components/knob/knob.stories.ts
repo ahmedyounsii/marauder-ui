@@ -61,16 +61,16 @@ type Story = StoryObj<KnobArgs>;
 export const Playground: Story = {};
 
 export const Percentage: Story = {
-  args: { value: 75, step: 5, suffix: '%', ariaLabel: 'Remise' },
+  args: { value: 75, step: 5, suffix: '%', ariaLabel: 'Discount' },
 };
 
 /** With a negative `min`, the colored arc starts at 0. */
 export const NegativeValues: Story = {
-  args: { value: -20, min: -50, max: 50, ariaLabel: 'Luminosité' },
+  args: { value: -20, min: -50, max: 50, ariaLabel: 'Brightness' },
 };
 
 export const DecimalSteps: Story = {
-  args: { value: 1.5, min: 0, max: 5, step: 0.1, ariaLabel: 'Épaisseur du contour' },
+  args: { value: 1.5, min: 0, max: 5, step: 0.1, ariaLabel: 'Outline width' },
 };
 
 export const Sizes: Story = {
@@ -78,9 +78,9 @@ export const Sizes: Story = {
   render: () => ({
     template: `
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px">
-        <m-knob [value]="30" [size]="60" ariaLabel="Petit" />
-        <m-knob [value]="50" [size]="100" ariaLabel="Moyen" />
-        <m-knob [value]="70" [size]="160" [strokeWidth]="6" ariaLabel="Grand, trait fin" />
+        <m-knob [value]="30" [size]="60" ariaLabel="Small" />
+        <m-knob [value]="50" [size]="100" ariaLabel="Medium" />
+        <m-knob [value]="70" [size]="160" [strokeWidth]="6" ariaLabel="Large, thin line" />
       </div>`,
   }),
 };
@@ -91,9 +91,9 @@ export const Colors: Story = {
   render: () => ({
     template: `
       <div style="display:flex;flex-wrap:wrap;gap:24px">
-        <m-knob [value]="80" ariaLabel="Vert" style="--m-knob-color: var(--m-green-500)" />
+        <m-knob [value]="80" ariaLabel="Green" style="--m-knob-color: var(--m-green-500)" />
         <m-knob [value]="50" ariaLabel="Orange" style="--m-knob-color: var(--m-amber-500)" />
-        <m-knob [value]="20" ariaLabel="Rouge"
+        <m-knob [value]="20" ariaLabel="Red"
           style="--m-knob-color: var(--m-red-500); --m-knob-track-bg: var(--m-red-100); --m-knob-text-color: var(--m-red-600)" />
       </div>`,
   }),
@@ -104,12 +104,12 @@ export const WithNgModel: Story = {
   render: () => ({
     props: { size: 24 },
     template: `
-      <m-knob [(ngModel)]="size" [min]="8" [max]="72" suffix="px" ariaLabel="Taille du texte" />
-      <p style="margin-top:12px" [style.font-size.px]="size">Votre texte</p>`,
+      <m-knob [(ngModel)]="size" [min]="8" [max]="72" suffix="px" ariaLabel="Text size" />
+      <p style="margin-top:12px" [style.font-size.px]="size">Your text</p>`,
   }),
 };
 
 /** Shows a value, as a gauge. */
-export const ReadOnly: Story = { args: { value: 64, suffix: '%', readonly: true, ariaLabel: 'Stock restant' } };
+export const ReadOnly: Story = { args: { value: 64, suffix: '%', readonly: true, ariaLabel: 'Stock left' } };
 
 export const Disabled: Story = { args: { disabled: true } };

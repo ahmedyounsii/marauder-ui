@@ -7,12 +7,12 @@ const meta: Meta<MessageArgs> = {
   title: 'Feedback/Message',
   component: MessageComponent,
   argTypes: { severity: { control: 'inline-radio', options: ['success', 'info', 'warn', 'error'] } },
-  args: { severity: 'info', text: 'La livraison prend 2 à 4 jours.' },
+  args: { severity: 'info', text: 'Delivery takes 2 to 4 days.' },
 };
 export default meta;
 type Story = StoryObj<MessageArgs>;
 
 export const Info: Story = {};
-export const Success: Story = { args: { severity: 'success', text: 'Votre commande est enregistrée.' } };
-export const Warning: Story = { args: { severity: 'warn', text: "L'image est petite, l'impression sera floue." } };
-export const Error: Story = { args: { severity: 'error', text: 'E-mail ou mot de passe incorrect.' } };
+export const Success: Story = { args: { severity: 'success', text: 'Your order is saved.' } };
+export const Warning: Story = { args: { severity: 'warn', text: "The image is small, so the print will be blurry." } };
+export const Error: Story = { args: { severity: 'error', text: 'Wrong email or password.' } };

@@ -18,13 +18,13 @@ const meta: Meta<TooltipArgs> = {
     },
   },
   argTypes: { position: { control: 'inline-radio', options: POSITIONS } },
-  args: { text: 'Ajouter au panier', position: 'top', delay: 300, off: false },
+  args: { text: 'Add to cart', position: 'top', delay: 300, off: false },
   render: (args) => ({
     props: args,
     template: `
       <div style="display:flex;justify-content:center;padding:60px">
         <m-button [mTooltip]="text" [tooltipPosition]="position" [tooltipDelay]="delay"
-          [tooltipDisabled]="off">Survolez-moi</m-button>
+          [tooltipDisabled]="off">Hover over me</m-button>
       </div>`,
   }),
 };
@@ -53,8 +53,8 @@ export const IconButtons: Story = {
   render: () => ({
     template: `
       <div style="display:flex;gap:8px;padding:60px">
-        <m-button severity="secondary" variant="text" iconOnly icon="mi mi-edit-1" ariaLabel="Modifier" mTooltip="Modifier" />
-        <m-button severity="danger" variant="text" iconOnly icon="mi mi-trash-1" ariaLabel="Supprimer" mTooltip="Supprimer" />
+        <m-button severity="secondary" variant="text" iconOnly icon="mi mi-edit-1" ariaLabel="Edit" mTooltip="Edit" />
+        <m-button severity="danger" variant="text" iconOnly icon="mi mi-trash-1" ariaLabel="Delete" mTooltip="Delete" />
       </div>`,
   }),
 };
@@ -65,10 +65,10 @@ export const WithTemplate: Story = {
   render: () => ({
     template: `
       <div style="padding:80px 120px">
-        <m-button severity="secondary" [mTooltip]="help" tooltipPosition="right">Livraison</m-button>
+        <m-button severity="secondary" [mTooltip]="help" tooltipPosition="right">Delivery</m-button>
         <ng-template #help>
-          <strong>2 à 4 jours</strong><br />
-          Partout en Tunisie, même le samedi.
+          <strong>2 to 4 days</strong><br />
+          Anywhere in Tunisia, even on Saturdays.
         </ng-template>
       </div>`,
   }),

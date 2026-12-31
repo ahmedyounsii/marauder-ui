@@ -4,8 +4,8 @@ import { SelectComponent } from './select.component';
 
 const PRODUCTS = [
   { id: 'tshirt', name: 'T-shirt', icon: 'mi mi-bag-1' },
-  { id: 'hoodie', name: 'Sweat à capuche', icon: 'mi mi-bag-2' },
-  { id: 'cap', name: 'Casquette', icon: 'mi mi-bag-3' },
+  { id: 'hoodie', name: 'Hoodie', icon: 'mi mi-bag-2' },
+  { id: 'cap', name: 'Cap', icon: 'mi mi-bag-3' },
   { id: 'totebag', name: 'Tote bag', icon: 'mi mi-bag-4' },
   { id: 'mug', name: 'Mug', icon: 'mi mi-bag-5' },
 ];
@@ -27,8 +27,8 @@ const meta: Meta<SelectArgs> = {
   decorators: [moduleMetadata({ imports: [FormsModule, SelectComponent] })],
   args: {
     model: null,
-    placeholder: 'Choisir un produit',
-    ariaLabel: 'Produit',
+    placeholder: 'Choose a product',
+    ariaLabel: 'Product',
     multiple: false,
     filter: false,
     showClear: false,
@@ -55,11 +55,11 @@ export const Lazy: Story = {
   render: (args) => ({
     props: {
       ...args,
-      options: Array.from({ length: 1000 }, (_, i) => ({ id: i + 1, name: `Commande CMD-${i + 1}` })),
+      options: Array.from({ length: 1000 }, (_, i) => ({ id: i + 1, name: `Order ORD-${i + 1}` })),
     },
     template: `
       <m-select lazy style="min-width:260px" [options]="options" optionLabel="name" optionValue="id"
-        ariaLabel="Commande" [filter]="filter" [(ngModel)]="model" />`,
+        ariaLabel="Order" [filter]="filter" [(ngModel)]="model" />`,
   }),
 };
 

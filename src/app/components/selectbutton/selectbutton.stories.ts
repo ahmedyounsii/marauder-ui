@@ -8,11 +8,11 @@ const meta: Meta<SelectButtonComponent> = {
   argTypes: { layout: { control: 'inline-radio', options: ['horizontal', 'vertical'] } },
   args: {
     options: [
-      { value: 'front', label: 'Devant' },
-      { value: 'back', label: 'Dos' },
+      { value: 'front', label: 'Front' },
+      { value: 'back', label: 'Back' },
     ],
     value: 'front',
-    ariaLabel: 'Face du t-shirt',
+    ariaLabel: 'Side of the T-shirt',
     layout: 'horizontal',
     fluid: false,
     disabled: false,
@@ -32,12 +32,12 @@ export const Playground: Story = {};
 
 export const WithIconsAndCounts: Story = {
   args: {
-    ariaLabel: 'Commandes',
+    ariaLabel: 'Orders',
     value: 'pending',
     options: [
-      { value: 'pending', label: 'En attente', icon: 'mi mi-alarm', count: 4 },
-      { value: 'delivery', label: 'En livraison', icon: 'mi mi-delivery', count: 2 },
-      { value: 'done', label: 'Livrées', icon: 'mi mi-tick-circle' },
+      { value: 'pending', label: 'Pending', icon: 'mi mi-alarm', count: 4 },
+      { value: 'delivery', label: 'Out for delivery', icon: 'mi mi-delivery', count: 2 },
+      { value: 'done', label: 'Delivered', icon: 'mi mi-tick-circle' },
     ],
   },
 };
@@ -48,9 +48,9 @@ export const Vertical: Story = {
     layout: 'vertical',
     value: 'light',
     options: [
-      { value: 'light', label: 'Clair', icon: 'mi mi-sun-1' },
-      { value: 'dark', label: 'Sombre', icon: 'mi mi-moon' },
-      { value: 'system', label: 'Système', icon: 'mi mi-monitor-1' },
+      { value: 'light', label: 'Light', icon: 'mi mi-sun-1' },
+      { value: 'dark', label: 'Dark', icon: 'mi mi-moon' },
+      { value: 'system', label: 'System', icon: 'mi mi-monitor-1' },
     ],
   },
 };

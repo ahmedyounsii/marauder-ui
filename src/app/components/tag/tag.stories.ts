@@ -24,7 +24,7 @@ const meta: Meta<TagArgs> = {
     display: { control: 'inline-radio', options: ['filled', 'dot'] },
     size: { control: 'inline-radio', options: SIZES },
   },
-  args: { label: 'Nouveau', variant: 'primary', display: 'filled', size: 'md', icon: 'mi mi-flash', uppercase: false },
+  args: { label: 'New', variant: 'primary', display: 'filled', size: 'md', icon: 'mi mi-flash', uppercase: false },
   render: (args) => ({
     props: args,
     template: `<m-tag [variant]="variant" [display]="display" [size]="size" [icon]="icon" [uppercase]="uppercase">{{ label }}</m-tag>`,
@@ -59,7 +59,7 @@ export const Sizes: Story = {
 
 /** A plain tag with a dot on its left, colored by the variant. */
 export const Dot: Story = {
-  args: { label: 'Livrée', variant: 'success', display: 'dot', icon: '' },
+  args: { label: 'Delivered', variant: 'success', display: 'dot', icon: '' },
 };
 
 export const DotVariants: Story = {
@@ -90,11 +90,11 @@ export const DotStatuses: Story = {
   render: () => ({
     template: `
       <div style="display:flex;flex-wrap:wrap;gap:8px">
-        <m-tag display="dot" variant="warning">En attente</m-tag>
-        <m-tag display="dot" variant="info">Impression</m-tag>
-        <m-tag display="dot" variant="help">En livraison</m-tag>
-        <m-tag display="dot" variant="success">Livrée</m-tag>
-        <m-tag display="dot" variant="danger">Annulée</m-tag>
+        <m-tag display="dot" variant="warning">Pending</m-tag>
+        <m-tag display="dot" variant="info">Printing</m-tag>
+        <m-tag display="dot" variant="help">Out for delivery</m-tag>
+        <m-tag display="dot" variant="success">Delivered</m-tag>
+        <m-tag display="dot" variant="danger">Cancelled</m-tag>
       </div>`,
   }),
 };
@@ -103,6 +103,6 @@ export const DotStatuses: Story = {
 export const DotCustomColor: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
-    template: `<m-tag display="dot" style="--m-tag-dot-color: #d946ef">Édition limitée</m-tag>`,
+    template: `<m-tag display="dot" style="--m-tag-dot-color: #d946ef">Limited edition</m-tag>`,
   }),
 };

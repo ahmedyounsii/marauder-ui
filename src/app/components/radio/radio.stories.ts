@@ -15,7 +15,7 @@ const meta: Meta<RadioArgs> = {
     props: args,
     template: `
       <label style="${LABEL}">
-        <m-radio [(checked)]="checked" [disabled]="disabled" /> Livraison à domicile
+        <m-radio [(checked)]="checked" [disabled]="disabled" /> Home delivery
       </label>`,
   }),
 };
@@ -32,7 +32,7 @@ export const Group: Story = {
   render: () => ({
     props: { size: 'm', sizes: ['s', 'm', 'l', 'xl'] },
     template: `
-      <div role="radiogroup" aria-label="Taille" style="display:flex;gap:20px">
+      <div role="radiogroup" aria-label="Size" style="display:flex;gap:20px">
         @for (option of sizes; track option) {
           <label style="${LABEL}">
             <m-radio name="size" [value]="option" [(ngModel)]="size" [disabled]="option === 'xl'" />
@@ -40,6 +40,6 @@ export const Group: Story = {
           </label>
         }
       </div>
-      <p style="margin-top:12px;font-size:14px">Taille : {{ size }}</p>`,
+      <p style="margin-top:12px;font-size:14px">Size: {{ size }}</p>`,
   }),
 };

@@ -23,7 +23,7 @@ const meta: Meta<BadgeArgs> = {
     docs: {
       description: {
         component:
-          'A counter or a dot pinned to the corner of its content. Give it an `ariaLabel` ("3 nouveaux messages"): screen readers read it instead of the bare number. For a counter inside a line of text, use `m-tag`.',
+          'A counter or a dot pinned to the corner of its content. Give it an `ariaLabel` ("3 new messages"): screen readers read it instead of the bare number. For a counter inside a line of text, use `m-tag`.',
       },
     },
   },
@@ -31,7 +31,7 @@ const meta: Meta<BadgeArgs> = {
     severity: { control: 'select', options: SEVERITIES },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
   },
-  args: { value: 3, max: 99, dot: false, showZero: false, severity: 'danger', size: 'md', ariaLabel: '3 nouvelles notifications' },
+  args: { value: 3, max: 99, dot: false, showZero: false, severity: 'danger', size: 'md', ariaLabel: '3 new notifications' },
   render: (args) => ({
     props: args,
     template: `
@@ -46,9 +46,9 @@ type Story = StoryObj<BadgeArgs>;
 export const Playground: Story = {};
 
 /** Above `max`, the badge shows "99+". */
-export const Max: Story = { args: { value: 240, ariaLabel: '240 messages non lus' } };
+export const Max: Story = { args: { value: 240, ariaLabel: '240 unread messages' } };
 
-export const Dot: Story = { args: { dot: true, severity: 'success', ariaLabel: 'Nouveautés' } };
+export const Dot: Story = { args: { dot: true, severity: 'success', ariaLabel: "What's new" } };
 
 export const Severities: Story = {
   parameters: { controls: { disable: true } },
@@ -71,7 +71,7 @@ export const OnAvatar: Story = {
   render: () => ({
     template: `
       <div style="display:flex;gap:24px">
-        <m-badge dot severity="success" ariaLabel="En ligne" style="--m-badge-top: 15%; --m-badge-end: 15%">
+        <m-badge dot severity="success" ariaLabel="Online" style="--m-badge-top: 15%; --m-badge-end: 15%">
           <m-avatar name="Amira Ben Salah" />
         </m-badge>
         <m-badge [value]="2" ariaLabel="2 messages" style="--m-badge-top: 15%; --m-badge-end: 15%">

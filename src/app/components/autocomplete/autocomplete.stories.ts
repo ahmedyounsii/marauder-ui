@@ -34,11 +34,11 @@ const meta: Meta<AutocompleteArgs> = {
       },
     },
   },
-  args: { model: null, placeholder: 'Ville', forceSelection: false, minLength: 1, disabled: false, invalid: false },
+  args: { model: null, placeholder: 'City', forceSelection: false, minLength: 1, disabled: false, invalid: false },
   render: (args) => ({
     props: { ...args, options: CITIES },
     template: `
-      <m-autocomplete ariaLabel="Ville de livraison" [options]="options" [placeholder]="placeholder"
+      <m-autocomplete ariaLabel="Delivery city" [options]="options" [placeholder]="placeholder"
         [forceSelection]="forceSelection" [minLength]="minLength" [disabled]="disabled" [invalid]="invalid" [(ngModel)]="model" />
       <p style="margin-top:8px;font-size:13px;color:var(--m-surface-500)">value: {{ model }}</p>`,
   }),
@@ -51,11 +51,11 @@ export const Playground: Story = {};
 export const ForceSelection: Story = { args: { forceSelection: true } };
 
 export const Objects: Story = {
-  args: { placeholder: 'Client', forceSelection: true },
+  args: { placeholder: 'Customer', forceSelection: true },
   render: (args) => ({
     props: { ...args, options: PEOPLE },
     template: `
-      <m-autocomplete ariaLabel="Client" [options]="options" optionLabel="name" icon="mi mi-user-1"
+      <m-autocomplete ariaLabel="Customer" [options]="options" optionLabel="name" icon="mi mi-user-1"
         [placeholder]="placeholder" [forceSelection]="forceSelection" [(ngModel)]="model">
         <ng-template #item let-person>
           <span style="display:flex;flex-direction:column">
@@ -86,7 +86,7 @@ export const Server: Story = {
       },
     },
     template: `
-      <m-autocomplete ariaLabel="Ville" placeholder="Ville" [filter]="false" [options]="options" [loading]="loading"
+      <m-autocomplete ariaLabel="City" placeholder="City" [filter]="false" [options]="options" [loading]="loading"
         (search)="search($event)" [(ngModel)]="model" />`,
   }),
 };

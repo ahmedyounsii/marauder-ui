@@ -6,22 +6,22 @@ import { TreeComponent, type TreeKey, type TreeNode, type TreeSelectionMode } fr
 const folder = { icon: 'mi mi-folder-1', expandedIcon: 'mi mi-folder-open' };
 const NODES: TreeNode[] = [
   {
-    key: 'clothes', label: 'Vêtements', ...folder,
+    key: 'clothes', label: 'Clothes', ...folder,
     children: [
       { key: 'tshirts', label: 'T-shirts', ...folder, children: [
-        { key: 'tshirt-white', label: 'T-shirt blanc', icon: 'mi mi-bag-1' },
-        { key: 'tshirt-black', label: 'T-shirt noir', icon: 'mi mi-bag-1' },
+        { key: 'tshirt-white', label: 'White T-shirt', icon: 'mi mi-bag-1' },
+        { key: 'tshirt-black', label: 'Black T-shirt', icon: 'mi mi-bag-1' },
       ] },
-      { key: 'hoodies', label: 'Sweats', ...folder, children: [
-        { key: 'hoodie-bio', label: 'Sweat à capuche bio', icon: 'mi mi-bag-2' },
-        { key: 'hoodie-zip', label: 'Sweat zippé', icon: 'mi mi-bag-2', disabled: true },
+      { key: 'hoodies', label: 'Hoodies', ...folder, children: [
+        { key: 'hoodie-bio', label: 'Organic hoodie', icon: 'mi mi-bag-2' },
+        { key: 'hoodie-zip', label: 'Zip hoodie', icon: 'mi mi-bag-2', disabled: true },
       ] },
     ],
   },
   {
-    key: 'accessories', label: 'Accessoires', ...folder,
+    key: 'accessories', label: 'Accessories', ...folder,
     children: [
-      { key: 'cap', label: 'Casquette', icon: 'mi mi-bag-3' },
+      { key: 'cap', label: 'Cap', icon: 'mi mi-bag-3' },
       { key: 'totebag', label: 'Tote bag', icon: 'mi mi-bag-4' },
     ],
   },
@@ -52,7 +52,7 @@ const meta: Meta<TreeArgs> = {
   render: (args) => ({
     props: { ...args, nodes: NODES },
     template: `
-      <m-tree style="max-width:320px" ariaLabel="Catalogue" [nodes]="nodes" [selectionMode]="selectionMode"
+      <m-tree style="max-width:320px" ariaLabel="Catalog" [nodes]="nodes" [selectionMode]="selectionMode"
         [(selection)]="selection" [(expandedKeys)]="expandedKeys" (nodeSelect)="nodeSelect()" />
       <p style="margin-top:8px;font-size:13px;color:var(--m-surface-500)">selection: {{ selection }}</p>`,
   }),
@@ -69,8 +69,8 @@ export const Lazy: Story = {
   parameters: { controls: { disable: true } },
   render: () => {
     const nodes: TreeNode[] = [
-      { key: 'a', label: 'Commandes 2025', ...folder, leaf: false },
-      { key: 'b', label: 'Commandes 2026', ...folder, leaf: false },
+      { key: 'a', label: 'Orders 2025', ...folder, leaf: false },
+      { key: 'b', label: 'Orders 2026', ...folder, leaf: false },
     ];
     return {
       props: {
@@ -79,7 +79,7 @@ export const Lazy: Story = {
         load(node: TreeNode) {
           if (node.children) return;
           setTimeout(() => {
-            node.children = [1, 2, 3].map((i) => ({ key: `${node.key}-${i}`, label: `CMD-${i}`, icon: 'mi mi-file-1' }));
+            node.children = [1, 2, 3].map((i) => ({ key: `${node.key}-${i}`, label: `ORD-${i}`, icon: 'mi mi-file-1' }));
             this['nodes'] = [...this['nodes']];
           }, 600);
         },
@@ -94,7 +94,7 @@ export const CustomNode: Story = {
   render: (args) => ({
     props: { ...args, nodes: NODES },
     template: `
-      <m-tree style="max-width:360px" ariaLabel="Catalogue" [nodes]="nodes" [(expandedKeys)]="expandedKeys">
+      <m-tree style="max-width:360px" ariaLabel="Catalog" [nodes]="nodes" [(expandedKeys)]="expandedKeys">
         <ng-template #node let-node>
           <i [class]="node.icon" aria-hidden="true"></i>
           <span style="flex:1">{{ node.label }}</span>

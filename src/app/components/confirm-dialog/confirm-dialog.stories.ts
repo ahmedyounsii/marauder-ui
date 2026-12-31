@@ -10,8 +10,8 @@ import { ConfirmDialogComponent } from './confirm-dialog.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div style="display:flex;flex-wrap:wrap;gap:12px">
-      <m-button (click)="ask()">Confirmer une commande</m-button>
-      <m-button severity="danger" variant="outlined" (click)="remove()">Supprimer un design</m-button>
+      <m-button (click)="ask()">Confirm an order</m-button>
+      <m-button severity="danger" variant="outlined" (click)="remove()">Delete a design</m-button>
     </div>
     <p role="status" style="margin-top:12px">{{ answer() }}</p>
     <m-confirm-dialog />
@@ -23,19 +23,19 @@ class ConfirmStory {
 
   async ask() {
     const accepted = await this.confirm.ask({
-      header: 'Confirmer la commande',
-      message: 'Vous paierez à la livraison.',
-      acceptLabel: 'Commander',
+      header: 'Confirm the order',
+      message: 'You will pay on delivery.',
+      acceptLabel: 'Order',
     });
     this.show(accepted);
   }
 
   async remove() {
-    this.show(await this.confirm.confirmDelete('Ce design sera supprimé définitivement.'));
+    this.show(await this.confirm.confirmDelete('This design will be deleted for good.'));
   }
 
   private show(accepted: boolean) {
-    this.answer.set(accepted ? 'Réponse : oui' : 'Réponse : non');
+    this.answer.set(accepted ? 'Answer: yes' : 'Answer: no');
   }
 }
 

@@ -18,13 +18,13 @@ const meta: Meta<BottomDrawerArgs> = {
   render: (args) => ({
     props: args,
     template: `
-      <m-button (click)="open = true">Ouvrir les filtres</m-button>
+      <m-button (click)="open = true">Open the filters</m-button>
       @if (open) {
-        <m-bottom-drawer #drawer ariaLabel="Filtres" [mobileOnly]="mobileOnly" [closeOnEscape]="closeOnEscape"
+        <m-bottom-drawer #drawer ariaLabel="Filters" [mobileOnly]="mobileOnly" [closeOnEscape]="closeOnEscape"
           [blockScroll]="blockScroll" (doClose)="open = false">
-          <strong drawerHeader style="display:block;padding-bottom:10px">Filtres</strong>
-          <p style="padding-bottom:16px">Glissez la poignée vers le bas pour fermer.</p>
-          <m-button drawerFooter block (click)="drawer.close()">Appliquer</m-button>
+          <strong drawerHeader style="display:block;padding-bottom:10px">Filters</strong>
+          <p style="padding-bottom:16px">Drag the handle down to close.</p>
+          <m-button drawerFooter block (click)="drawer.close()">Apply</m-button>
         </m-bottom-drawer>
       }`,
   }),

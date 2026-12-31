@@ -32,7 +32,7 @@ const meta: Meta<FileUploadArgs> = {
     maxFileSize: 2_000_000,
     maxFiles: 3,
     preview: true,
-    hint: 'Images ou PDF, 2 Mo au maximum, 3 fichiers',
+    hint: 'Images or PDF, up to 2 MB, 3 files',
     disabled: false,
     filesChange: fn() as never,
     rejected: fn() as never,
@@ -49,5 +49,5 @@ export default meta;
 type Story = StoryObj<FileUploadArgs>;
 
 export const Playground: Story = {};
-export const Single: Story = { args: { multiple: false, accept: '.pdf', hint: 'Votre facture, en PDF', preview: false } };
+export const Single: Story = { args: { multiple: false, accept: '.pdf', hint: 'Your invoice, as a PDF', preview: false } };
 export const Disabled: Story = { args: { disabled: true } };

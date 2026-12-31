@@ -33,7 +33,7 @@ const meta: Meta<InputNumberArgs> = {
     prefix: '',
     suffix: '',
     placeholder: '',
-    ariaLabel: 'Quantité',
+    ariaLabel: 'Quantity',
     showArrows: false,
     loop: false,
     fluid: false,
@@ -56,7 +56,7 @@ export const Arrows: Story = { args: { showArrows: true, max: 20 } };
 /** `loop`: after the max comes the min. */
 export const Loop: Story = { args: { showArrows: true, loop: true, model: 350, max: 359, step: 5, suffix: '°', ariaLabel: 'Angle' } };
 export const Price: Story = {
-  args: { model: 1290.5, max: 10000, step: 0.5, minFractionDigits: 3, maxFractionDigits: 3, suffix: ' DT', ariaLabel: 'Prix' },
+  args: { model: 1290.5, max: 10000, step: 0.5, minFractionDigits: 3, maxFractionDigits: 3, suffix: ' TND', ariaLabel: 'Price' },
 };
-export const Percentage: Story = { args: { model: 20, max: 100, step: 5, suffix: ' %', ariaLabel: 'Remise' } };
+export const Percentage: Story = { args: { model: 20, max: 100, step: 5, suffix: '%', ariaLabel: 'Discount' } };
 export const Disabled: Story = { args: { disabled: true } };

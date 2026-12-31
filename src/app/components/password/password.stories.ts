@@ -19,7 +19,7 @@ const meta: Meta<PasswordArgs> = {
   render: (args) => ({
     props: args,
     template: `
-      <label for="story-password" style="display:block;margin-bottom:6px;font-size:14px">Mot de passe</label>
+      <label for="story-password" style="display:block;margin-bottom:6px;font-size:14px">Password</label>
       <m-password inputId="story-password" autocomplete="new-password" [placeholder]="placeholder" [feedback]="feedback"
         [toggleMask]="toggleMask" [fluid]="fluid" [disabled]="disabled" [(ngModel)]="model" />`,
   }),
@@ -30,4 +30,4 @@ type Story = StoryObj<PasswordArgs>;
 export const Playground: Story = {};
 export const WeakPassword: Story = { args: { feedback: true, model: 'abc' } };
 export const MediumPassword: Story = { args: { feedback: true, model: 'abc123' } };
-export const StrongPassword: Story = { args: { feedback: true, model: 'Exemple2026' } };
+export const StrongPassword: Story = { args: { feedback: true, model: 'Example2026' } };

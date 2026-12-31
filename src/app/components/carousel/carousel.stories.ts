@@ -37,7 +37,7 @@ const meta: Meta<CarouselArgs> = {
     props: { ...args, slides: SLIDES },
     template: `
       <m-carousel style="max-width:560px" [numVisible]="numVisible" [numVisibleMobile]="numVisibleMobile" [loop]="loop"
-        [autoplay]="autoplay" [showIndicators]="showIndicators" [showNavigators]="showNavigators" ariaLabel="Nouvelles collections">
+        [autoplay]="autoplay" [showIndicators]="showIndicators" [showNavigators]="showNavigators" ariaLabel="New collections">
         @for (slide of slides; track slide.src) {
           <m-carousel-item><img [src]="slide.src" [alt]="slide.alt" style="display:block;width:100%" /></m-carousel-item>
         }
@@ -56,10 +56,10 @@ export const Cards: Story = {
   render: (args) => ({
     props: { ...args, slides: SLIDES },
     template: `
-      <m-carousel [numVisible]="numVisible" ariaLabel="Produits">
+      <m-carousel [numVisible]="numVisible" ariaLabel="Products">
         @for (slide of slides; track slide.src; let i = $index) {
           <m-carousel-item>
-            <m-card [title]="'Produit ' + (i + 1)" subtitle="À partir de 29 DT">
+            <m-card [title]="'Product ' + (i + 1)" subtitle="From 29 TND">
               <img cardMedia [src]="slide.src" alt="" style="height:120px" />
             </m-card>
           </m-carousel-item>

@@ -43,6 +43,6 @@ export const WithNgModel: Story = {
     props: { currency: 'EUR' },
     template: `
       <m-currency-select [(ngModel)]="currency" />
-      <p style="margin-top:12px">Valeur : {{ currency ?? 'aucune' }}</p>`,
+      <p style="margin-top:12px">Value: {{ currency ?? 'none' }}</p>`,
   }),
 };

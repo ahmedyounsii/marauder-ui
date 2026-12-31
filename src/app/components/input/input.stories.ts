@@ -32,7 +32,7 @@ const meta: Meta<InputArgs> = {
   args: {
     value: '',
     type: 'text',
-    placeholder: 'Nom du design...',
+    placeholder: 'Design name...',
     icon: '',
     disabled: false,
     readonly: false,
@@ -43,7 +43,7 @@ const meta: Meta<InputArgs> = {
   render: (args) => ({
     props: args,
     template: `
-      <label for="story-input" style="display:block;margin-bottom:6px;font-size:14px">Nom du design</label>
+      <label for="story-input" style="display:block;margin-bottom:6px;font-size:14px">Design name</label>
       <m-input inputId="story-input" [(value)]="value" [type]="type" [placeholder]="placeholder" [icon]="icon"
         [disabled]="disabled" [readonly]="readonly" [required]="required" [invalid]="invalid" [fluid]="fluid" />`,
   }),
@@ -58,28 +58,28 @@ export const States: Story = {
   render: () => ({
     template: `
       <div style="display:grid;gap:12px;max-width:320px">
-        <m-input fluid ariaLabel="Vide" placeholder="Vide" />
-        <m-input fluid ariaLabel="Rempli" value="T-shirt vintage" />
-        <m-input fluid ariaLabel="Invalide" value="adresse@" invalid />
-        <m-input fluid ariaLabel="Lecture seule" value="Lecture seule" readonly />
-        <m-input fluid ariaLabel="Désactivé" value="Désactivé" disabled />
+        <m-input fluid ariaLabel="Empty" placeholder="Empty" />
+        <m-input fluid ariaLabel="Filled" value="Vintage T-shirt" />
+        <m-input fluid ariaLabel="Invalid" value="address@" invalid />
+        <m-input fluid ariaLabel="Read only" value="Read only" readonly />
+        <m-input fluid ariaLabel="Disabled" value="Disabled" disabled />
       </div>`,
   }),
 };
 
-export const WithIcon: Story = { args: { type: 'email', icon: 'mi mi-mail', placeholder: 'vous@exemple.com' } };
+export const WithIcon: Story = { args: { type: 'email', icon: 'mi mi-mail', placeholder: 'you@example.com' } };
 
 /** Clear the field or type a wrong address: the border follows the Angular validators. */
 export const Validation: Story = {
   parameters: { controls: { disable: true } },
   render: () => ({
-    props: { email: 'vous@exemple.com' },
+    props: { email: 'you@example.com' },
     template: `
-      <label for="story-email" style="display:block;margin-bottom:6px;font-size:14px">E-mail</label>
+      <label for="story-email" style="display:block;margin-bottom:6px;font-size:14px">Email</label>
       <m-input #field="ngModel" inputId="story-email" type="email" required email describedBy="story-email-error"
         [invalid]="!!field.invalid && !!field.dirty" [(ngModel)]="email" />
       <p id="story-email-error" role="status" style="margin-top:6px;font-size:13px;color:var(--m-red-600)">
-        {{ field.invalid && field.dirty ? 'Entrez une adresse e-mail valide.' : '' }}
+        {{ field.invalid && field.dirty ? 'Enter a valid email address.' : '' }}
       </p>`,
   }),
 };
