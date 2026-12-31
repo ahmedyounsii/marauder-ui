@@ -4,6 +4,8 @@
   --m-knob-track-bg: var(--m-surface-200);
   --m-knob-text-color: var(--m-surface-700);
   --m-knob-focus-color: var(--m-primary-500);
+  /* Corners of the ends of the arc: 0px for straight ends */
+  --m-knob-radius: var(--m-input-radius);
   --m-knob-font-size: 20px;
   --m-knob-font-weight: 700;
 }
@@ -43,6 +45,27 @@ path {
 
 .range {
   stroke: var(--m-knob-color);
+}
+
+// Ends of the arc: they go past it by their radius, at most half of the line.
+// The svg is scaled: --m-knob-px is the length of a screen px in it, --m-knob-line the thickness of the line
+rect {
+  --m-knob-end: min(var(--m-knob-radius) * var(--m-knob-px), var(--m-knob-line) / 2);
+
+  x: calc(-1 * var(--m-knob-end));
+  y: calc(var(--m-knob-line) / -2);
+  width: calc(2 * var(--m-knob-end));
+  height: var(--m-knob-line);
+  rx: var(--m-knob-end);
+  ry: var(--m-knob-end);
+}
+
+.track-end {
+  fill: var(--m-knob-track-bg);
+}
+
+.range-end {
+  fill: var(--m-knob-color);
 }
 
 text {

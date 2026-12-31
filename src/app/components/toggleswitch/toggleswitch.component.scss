@@ -3,6 +3,9 @@
   --m-toggleswitch-width: 2.5rem;
   --m-toggleswitch-height: 1.5rem;
   --m-toggleswitch-gutter: 0.25rem;
+  --m-toggleswitch-radius: var(--m-input-radius);
+  /* Smaller than the track by the gutter: their corners stay parallel */
+  --m-toggleswitch-handle-radius: calc(var(--m-toggleswitch-radius) - var(--m-toggleswitch-gutter));
   --m-toggleswitch-off-bg: var(--m-surface-300);
   --m-toggleswitch-off-hover-bg: color-mix(in srgb, var(--m-toggleswitch-off-bg) 80%, var(--m-surface-950));
   --m-toggleswitch-on-bg: var(--m-primary-500);
@@ -26,7 +29,7 @@ input {
   height: var(--m-toggleswitch-height);
   margin: 0;
   border: none;
-  border-radius: var(--m-toggleswitch-height);
+  border-radius: var(--m-toggleswitch-radius);
   background: var(--m-toggleswitch-off-bg);
   cursor: pointer;
   appearance: none;
@@ -43,7 +46,7 @@ input {
     left: var(--m-toggleswitch-gutter);
     width: var(--m-handle-size);
     height: var(--m-handle-size);
-    border-radius: 50%;
+    border-radius: var(--m-toggleswitch-handle-radius);
     background: var(--m-toggleswitch-handle-bg);
     box-shadow: var(--m-toggleswitch-handle-shadow);
     transition: transform 0.2s;

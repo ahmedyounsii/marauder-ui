@@ -24,8 +24,18 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 @Component({
   selector: 'm-knob',
   template: `
-    <svg viewBox="0 0 100 100" [attr.width]="size()" [attr.height]="size()" aria-hidden="true">
+    <svg
+      viewBox="0 0 100 100"
+      [attr.width]="size()"
+      [attr.height]="size()"
+      [style.--m-knob-px]="100 / size()"
+      [style.--m-knob-line]="strokeWidth() + 'px'"
+      aria-hidden="true"
+    >
       <path class="track" [attr.d]="path()" [attr.stroke-width]="strokeWidth()" />
+      @for (end of trackEnds(); track $index) {
+        <rect class="track-end" [attr.transform]="end" />
+      }
       <path
         class="range"
         pathLength="1"
@@ -34,6 +44,9 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
         [attr.stroke-dasharray]="arc().length + ' 2'"
         [attr.stroke-dashoffset]="-arc().start"
       />
+      @for (end of rangeEnds(); track $index) {
+        <rect class="range-end" [attr.transform]="end" />
+      }
       @if (showValue()) {
         <text x="50" y="50" text-anchor="middle" dominant-baseline="central">{{ text() }}</text>
       }
@@ -112,6 +125,13 @@ export class KnobComponent implements ControlValueAccessor {
     return { start: Math.min(origin, share), length: Math.abs(share - origin) };
   });
 
+  // Rounded ends of the track and of the colored part (none when it is empty)
+  protected readonly trackEnds = computed(() => [this.endAt(0), this.endAt(1)]);
+  protected readonly rangeEnds = computed(() => {
+    const { start, length } = this.arc();
+    return length > 0 ? [this.endAt(start), this.endAt(start + length)] : [];
+  });
+
   // Where the pointer is on the dial while dragging (0 to 1)
   protected dragged: number | null = null;
 
@@ -150,6 +170,12 @@ export class KnobComponent implements ControlValueAccessor {
     if (next === undefined) return;
     event.preventDefault();
     this.pick(next);
+  }
+
+  // Puts a shape drawn around 0,0 on the line of the dial, turned along it
+  private endAt(share: number): string {
+    const degrees = START + share * SWEEP;
+    return `rotate(${degrees} 50 50) translate(${100 - this.strokeWidth() / 2} 50) rotate(90)`;
   }
 
   private toShare(value: number): number {

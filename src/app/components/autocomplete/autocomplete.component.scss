@@ -7,10 +7,10 @@
   --m-autocomplete-height: var(--m-input-height, 38px);
   --m-autocomplete-background: var(--m-surface-0);
   --m-autocomplete-color: var(--m-surface-700);
-  --m-autocomplete-border-color: var(--m-surface-200);
+  --m-autocomplete-border-color: var(--m-input-border-color);
   --m-autocomplete-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
   --m-autocomplete-placeholder-color: var(--m-surface-500);
-  --m-autocomplete-hover-border-color: var(--m-surface-400);
+  --m-autocomplete-hover-border-color: var(--m-input-hover-border-color);
   --m-autocomplete-focus-border-color: var(--m-primary-500);
   --m-autocomplete-invalid-color: var(--m-red-400);
   --m-autocomplete-disabled-background: var(--m-surface-200);
@@ -79,6 +79,8 @@ input {
 
 .select-popover {
   --m-popover-padding: var(--m-autocomplete-list-padding);
+  --m-popover-border: 1px solid var(--m-input-border-color);
+  --m-popover-radius: var(--m-input-radius);
 }
 
 .list {

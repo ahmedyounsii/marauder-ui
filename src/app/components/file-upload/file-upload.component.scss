@@ -2,8 +2,8 @@
 :where(:host) {
   --m-file-upload-padding: 24px 16px;
   --m-file-upload-gap: 6px;
-  --m-file-upload-border: 1px dashed var(--m-surface-300);
-  --m-file-upload-radius: var(--m-card-radius);
+  --m-file-upload-border: 1px dashed var(--m-input-border-color);
+  --m-file-upload-radius: var(--m-input-radius);
   --m-file-upload-background: var(--m-surface-50, var(--m-surface-0));
   --m-file-upload-dragging-background: color-mix(in srgb, var(--m-primary-500) 8%, var(--m-surface-0));
   --m-file-upload-dragging-border-color: var(--m-primary-500);

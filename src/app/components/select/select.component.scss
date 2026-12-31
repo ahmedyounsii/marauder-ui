@@ -3,14 +3,14 @@
   --m-select-height: var(--m-input-height, 38px);
   --m-select-padding: 0.375rem 0 0.375rem 0.75rem;
   --m-select-font-size: 14px;
-  --m-select-radius: var(--m-card-radius);
+  --m-select-radius: var(--m-input-radius);
   --m-select-background: var(--m-surface-0);
   --m-select-color: var(--m-surface-700);
-  --m-select-border-color: var(--m-surface-200);
-  --m-select-hover-border-color: var(--m-surface-400);
+  --m-select-border-color: var(--m-input-border-color);
+  --m-select-hover-border-color: var(--m-input-hover-border-color);
   --m-select-focus-border-color: var(--m-primary-500);
   --m-select-disabled-background: var(--m-surface-100);
-  --m-select-placeholder-color: var(--m-surface-700);
+  --m-select-placeholder-color: var(--m-surface-500);
   /* Chevron, clear and remove buttons */
   --m-select-icon-size: 0.75rem;
   --m-select-icon-color: var(--m-surface-500);
@@ -25,7 +25,6 @@
   --m-select-chip-color: var(--m-surface-700);
 
   /* List */
-  --m-select-list-padding: 4px;
   --m-select-list-width: auto;
   --m-select-list-max-height: 15rem;
   --m-select-search-height: 2.25rem;
@@ -112,7 +111,6 @@
   min-height: 1em;
   vertical-align: middle;
   color: var(--m-select-placeholder-color);
-  opacity: 0.5;
   cursor: default;
 }
 
@@ -172,7 +170,7 @@
 }
 
 .chevron {
-  padding: 0 0.5rem 0 0.5rem;
+  padding: 0 0.75rem 0 0.75rem;
   font-size: var(--m-select-icon-size);
   color: var(--m-select-icon-color);
   cursor: pointer;
@@ -190,12 +188,12 @@
 /* List, in the popover */
 
 .select-popover {
-  --m-popover-padding: var(--m-select-list-padding);
+  --m-popover-border: 1px solid var(--m-input-border-color);
+  --m-popover-radius: var(--m-input-radius);
 }
 
 .search {
   position: relative;
-  margin-bottom: 4px;
 
   i {
     position: absolute;
@@ -216,6 +214,11 @@
     color: inherit;
     font: inherit;
     font-size: var(--m-select-search-font-size);
+
+    &::placeholder {
+      color: var(--m-select-placeholder-color);
+      opacity: 1;
+    }
 
     &:focus {
       outline: none;
@@ -275,8 +278,8 @@
   place-items: center;
   width: 1.125rem;
   height: 1.125rem;
-  border: 1px solid var(--m-surface-300);
-  border-radius: var(--m-input-radius);
+  border: 1px solid var(--m-input-border-color);
+  border-radius: var(--m-radius-xs);
   background: var(--m-surface-0);
 
   i {

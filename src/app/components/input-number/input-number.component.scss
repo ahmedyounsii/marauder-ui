@@ -7,10 +7,10 @@
   --m-input-number-radius: var(--m-input-radius);
   --m-input-number-background: var(--m-surface-0);
   --m-input-number-color: var(--m-surface-700);
-  --m-input-number-border-color: var(--m-surface-200);
+  --m-input-number-border-color: var(--m-input-border-color);
   --m-input-number-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
   --m-input-number-placeholder-color: var(--m-surface-500);
-  --m-input-number-hover-border-color: var(--m-surface-400);
+  --m-input-number-hover-border-color: var(--m-input-hover-border-color);
   --m-input-number-focus-border-color: var(--m-primary-500);
   --m-input-number-invalid-color: var(--m-red-400);
   --m-input-number-disabled-background: var(--m-surface-200);
@@ -60,6 +60,11 @@ input {
   display: flex;
   flex-direction: column;
   width: var(--m-input-number-arrows-width);
+  // Follows the corners of the field, inside its 1px border: clips the hover background of the buttons
+  border-start-end-radius: calc(var(--m-input-number-radius) - 1px);
+  border-end-end-radius: calc(var(--m-input-number-radius) - 1px);
+  overflow: hidden;
+  border-inline-start: 1px solid var(--m-input-number-border-color);
 
   button {
     flex: 1;
@@ -68,13 +73,16 @@ input {
     min-height: 0;
     padding: 0;
     border: none;
-    background: none;
+    background: var(--m-surface-50);
     color: var(--m-input-number-arrows-color);
     font-size: var(--m-input-number-arrows-font-size);
     line-height: 1;
     cursor: pointer;
     touch-action: manipulation;
     user-select: none;
+    transition:
+      background 0.2s,
+      color 0.2s;
 
     &:hover:enabled {
       background: var(--m-input-number-arrows-hover-background);

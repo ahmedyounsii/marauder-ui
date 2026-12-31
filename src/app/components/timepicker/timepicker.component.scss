@@ -7,10 +7,10 @@
   --m-timepicker-height: var(--m-input-height, 38px);
   --m-timepicker-background: var(--m-surface-0);
   --m-timepicker-color: var(--m-surface-700);
-  --m-timepicker-border-color: var(--m-surface-200);
+  --m-timepicker-border-color: var(--m-input-border-color);
   --m-timepicker-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
   --m-timepicker-placeholder-color: var(--m-surface-500);
-  --m-timepicker-hover-border-color: var(--m-surface-400);
+  --m-timepicker-hover-border-color: var(--m-input-hover-border-color);
   --m-timepicker-focus-border-color: var(--m-primary-500);
   --m-timepicker-invalid-color: var(--m-red-400);
   --m-timepicker-disabled-background: var(--m-surface-200);
@@ -21,7 +21,7 @@
 
   /* Panel */
   /* Smallest width of the hours and of the minutes */
-  --m-timepicker-part-width: 4.25rem;
+  --m-timepicker-part-width: 5.5rem;
 }
 
 :host {
@@ -100,6 +100,11 @@ input {
 
 /* Panel, in the popover */
 
+m-popover {
+  --m-popover-border: 1px solid var(--m-input-border-color);
+  --m-popover-radius: var(--m-input-radius);
+}
+
 .parts {
   display: flex;
   align-items: center;
@@ -127,7 +132,7 @@ input {
   gap: 8px;
   margin-top: 8px;
   padding-top: 8px;
-  border-top: var(--m-global-border);
+  border-top: 1px solid var(--m-timepicker-border-color);
 }
 
 .text-button {

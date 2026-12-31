@@ -40,6 +40,11 @@ export class PopoverComponent {
   readonly matchWidth = input(false, { transform: booleanAttribute });
   // Focuses the first focusable element of the content when shown
   readonly autoFocus = input(true, { transform: booleanAttribute });
+  // Padding of the panel: 16, "16px", "1rem 2rem"... Not set: --m-popover-padding
+  readonly paddingContent = input<string | number | null>(null);
+  // Left and right only, and top and bottom only. They win over paddingContent
+  readonly paddingContentX = input<string | number | null>(null);
+  readonly paddingContentY = input<string | number | null>(null);
   readonly closed = output<void>();
 
   readonly open = signal(false);
@@ -86,6 +91,12 @@ export class PopoverComponent {
     this.panel().nativeElement.hidePopover?.();
     this.removeListeners();
     this.closed.emit();
+  }
+
+  // 16 is "16px". Null, when not set, leaves the padding of the styles
+  protected size(value: string | number | null, suffix = ''): string | null {
+    if (value === null || value === '') return null;
+    return (Number.isNaN(Number(value)) ? value : `${value}px`) + suffix;
   }
 
   // Below the trigger, aligned on its start; above when it doesn't fit below; kept inside the viewport

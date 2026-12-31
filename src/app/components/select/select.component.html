@@ -8,7 +8,9 @@
   [attr.aria-label]="ariaLabel() || null"
   [attr.aria-expanded]="popover().open()"
   [attr.aria-controls]="popover().open() ? listId : null"
-  [attr.aria-activedescendant]="popover().open() && !filter() && active() >= 0 ? optionId(active()) : null"
+  [attr.aria-activedescendant]="
+    popover().open() && !filter() && active() >= 0 ? optionId(active()) : null
+  "
   [disabled]="isDisabled()"
   (click)="toggle()"
   (keydown)="onKeydown($event)"
@@ -59,28 +61,31 @@
   [matchWidth]="true"
   [autoFocus]="filter()"
   [offset]="4"
+  paddingContent="0px"
   (closed)="onClosed()"
 >
   @if (filter()) {
-    <div class="search">
-      <i class="mi mi-search-1" aria-hidden="true"></i>
-      <input
-        type="text"
-        role="combobox"
-        aria-autocomplete="list"
-        aria-expanded="true"
-        [attr.aria-controls]="listId"
-        [attr.aria-activedescendant]="active() >= 0 ? optionId(active()) : null"
-        [placeholder]="'common.search' | mTranslate"
-        [attr.aria-label]="'common.search' | mTranslate"
-        [value]="query()"
-        (input)="onQuery($event)"
-        (keydown)="onKeydown($event)"
-      />
+    <div class="search-container p-2 bg-50">
+      <div class="search">
+        <i class="mi mi-search-1" aria-hidden="true"></i>
+        <input
+          type="text"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="true"
+          [attr.aria-controls]="listId"
+          [attr.aria-activedescendant]="active() >= 0 ? optionId(active()) : null"
+          [placeholder]="'common.search' | mTranslate"
+          [attr.aria-label]="'common.search' | mTranslate"
+          [value]="query()"
+          (input)="onQuery($event)"
+          (keydown)="onKeydown($event)"
+        />
+      </div>
     </div>
   }
   <ul
-    class="list"
+    class="list p-1"
     [class.lazy]="lazy()"
     role="listbox"
     [id]="listId"
@@ -111,7 +116,10 @@
         }
         <span class="option-label">
           @if (itemTpl(); as tpl) {
-            <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: option }" />
+            <ng-container
+              [ngTemplateOutlet]="tpl"
+              [ngTemplateOutletContext]="{ $implicit: option }"
+            />
           } @else {
             {{ labelOf(option) | mTranslate }}
           }
@@ -121,7 +129,7 @@
         }
       </li>
     } @empty {
-      <li class="empty" role="presentation">{{ "common.noResults" | mTranslate }}</li>
+      <li class="empty" role="presentation">{{ 'common.noResults' | mTranslate }}</li>
     }
   </ul>
 </m-popover>
