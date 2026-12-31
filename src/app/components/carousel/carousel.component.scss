@@ -1,9 +1,10 @@
 // Defaults of the variables. :where() keeps them weak: any rule on m-carousel overrides them
 :where(:host) {
   --m-carousel-gap: 16px;
-  --m-carousel-nav-size: 36px;
-  --m-carousel-nav-radius: 50%;
+  --m-carousel-nav-size: 30px;
+  --m-carousel-nav-radius: var(--m-button-radius);
   --m-carousel-nav-background: var(--m-surface-0);
+  --m-carousel-nav-hover-background: var(--m-surface-100);
   --m-carousel-nav-color: var(--m-surface-700);
   --m-carousel-nav-border: var(--m-global-border);
   --m-carousel-nav-shadow: var(--m-shadow-sm);
@@ -32,6 +33,20 @@
 
   &::-webkit-scrollbar {
     display: none;
+  }
+
+  &.draggable {
+    cursor: grab;
+  }
+
+  &.dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  // Follows the mouse freely, until the slide is lined up
+  &.no-snap {
+    scroll-snap-type: none;
   }
 
   &:focus-visible {
@@ -80,9 +95,104 @@
     font-size: 14px;
   }
 
+  &:hover:not(:disabled) {
+    background: var(--m-carousel-nav-hover-background);
+  }
+
   // The chevrons point the reading direction
   :host-context([dir='rtl']) & i {
     transform: scaleX(-1);
+  }
+}
+
+// One arrow on each side, outside the slides
+.beside {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .track {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .nav {
+    position: static;
+    flex-shrink: 0;
+    transform: none;
+
+    &:disabled {
+      opacity: 0.4;
+    }
+  }
+}
+
+// Both arrows in a row, above or below the slides, or over them with .on-slide
+.navigators {
+  display: flex;
+  gap: 8px;
+
+  &.top-left,
+  &.top-center,
+  &.top-right {
+    margin-bottom: 12px;
+  }
+
+  &.top-center {
+    justify-content: center;
+  }
+
+  &.top-right {
+    justify-content: flex-end;
+  }
+
+  // In the row of the dots
+  &.bottom-left {
+    grid-column: 1;
+  }
+
+  &.bottom-right {
+    grid-column: 3;
+    justify-content: flex-end;
+  }
+
+  &.on-slide {
+    position: absolute;
+    inset-inline: 8px;
+    z-index: 1;
+    margin-bottom: 0;
+    // The slides under the row can still be dragged and clicked
+    pointer-events: none;
+
+    &.top-left,
+    &.top-center,
+    &.top-right {
+      top: 8px;
+    }
+
+    &.bottom-left,
+    &.bottom-center,
+    &.bottom-right {
+      bottom: 8px;
+    }
+
+    &.bottom-center {
+      justify-content: center;
+    }
+
+    .nav:not(:disabled) {
+      pointer-events: auto;
+    }
+  }
+
+  .nav {
+    position: static;
+    transform: none;
+
+    // Stays in place, so that the other arrow doesn't look alone
+    &:disabled {
+      opacity: 0.4;
+    }
   }
 }
 
@@ -92,6 +202,20 @@
   justify-content: center;
   gap: 12px;
   margin-top: 12px;
+
+  // The dots stay in the middle, with the arrows at one end
+  &:has(> .bottom-left, > .bottom-right) {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, auto) 1fr;
+  }
+}
+
+.indicators {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
 }
 
 .dots {
@@ -105,11 +229,10 @@
 .dot {
   display: inline-grid;
   place-items: center;
-  width: 24px;
   height: 24px;
   padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--m-carousel-nav-radius);
   background: none;
   cursor: pointer;
 
@@ -117,7 +240,7 @@
     content: '';
     width: var(--m-carousel-dot-size);
     height: var(--m-carousel-dot-size);
-    border-radius: 999px;
+    border-radius: var(--m-carousel-nav-radius);
     background: var(--m-carousel-dot-color);
     transition:
       width 0.2s,
@@ -141,7 +264,7 @@
   height: 28px;
   padding: 0;
   border: var(--m-carousel-nav-border);
-  border-radius: 50%;
+  border-radius: var(--m-carousel-nav-radius);
   background: var(--m-carousel-nav-background);
   color: var(--m-carousel-nav-color);
   cursor: pointer;
