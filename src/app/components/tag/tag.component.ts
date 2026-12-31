@@ -9,15 +9,7 @@ import {
 // neutral: muted fill · primary: solid
 // contrast: dark fill · glass: translucent over images · success/info/warning/danger/help: tinted statuses
 export type TagVariant =
-  | 'neutral'
-  | 'primary'
-  | 'contrast'
-  | 'glass'
-  | 'success'
-  | 'info'
-  | 'warning'
-  | 'danger'
-  | 'help';
+  'neutral' | 'primary' | 'contrast' | 'glass' | 'success' | 'info' | 'warning' | 'danger' | 'help';
 
 export type TagSize = 'xs' | 'sm' | 'md' | 'lg';
 
@@ -43,7 +35,7 @@ export type TagDisplay = 'filled' | 'dot';
   styles: `
     /* Defaults of the variables. :where() keeps them weak: any rule on m-tag overrides them */
     :where(:host) {
-      --m-tag-padding: 3px 8px;
+      --m-tag-padding: 4px 10px;
       --m-tag-gap: 5px;
       --m-tag-font-size: 12px;
       --m-tag-font-weight: 600;
@@ -60,20 +52,20 @@ export type TagDisplay = 'filled' | 'dot';
 
     /* Sizes (sm: above) */
     :where(:host(.tag-xs)) {
-      --m-tag-padding: 1px 6px;
+      --m-tag-padding: 2px 6px;
       --m-tag-gap: 4px;
       --m-tag-font-size: 11px;
       --m-tag-font-weight: 700;
       --m-tag-dot-size: 6px;
     }
     :where(:host(.tag-md)) {
-      --m-tag-padding: 5px 12px;
+      --m-tag-padding: 6px 12px;
       --m-tag-gap: 6px;
     }
     :where(:host(.tag-lg)) {
-      --m-tag-padding: 6px 12px;
+      --m-tag-padding: 4px 12px;
       --m-tag-gap: 8px;
-      --m-tag-font-size: 14px;
+      --m-tag-font-size: 16px;
       --m-tag-dot-size: 8px;
     }
     :where(:host(.tag-icon-only)) {
