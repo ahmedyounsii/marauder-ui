@@ -75,6 +75,8 @@ const scrollSpeed = (at: number, start: number, end: number): number => {
 
 const otherSide = (side: PickListSide): PickListSide => (side === 'source' ? 'target' : 'source');
 
+let nextId = 0;
+
 // Two lists, to pick items from one into the other: drag them, or select them and use the buttons.
 // The items can also be dragged to another place of their list.
 // <m-pick-list [(source)]="people" [(target)]="team" sourceTitle="People" targetTitle="Team" />
@@ -115,6 +117,7 @@ export class PickListComponent<T = unknown> {
   // After any move, also inside a list
   readonly moved = output<PickListMove<T>>();
 
+  protected readonly id = `m-pick-list-${nextId++}`;
   protected readonly itemTpl = contentChild<TemplateRef<{ $implicit: T }>>('item');
   private readonly preview = viewChild<ElementRef<HTMLElement>>('preview');
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

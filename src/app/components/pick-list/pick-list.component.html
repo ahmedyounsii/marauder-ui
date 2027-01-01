@@ -1,10 +1,10 @@
 @for (list of lists(); track list.side) {
   <div class="panel" [class]="list.side" [class.over]="drag()?.to === list.side">
-    <div class="title">{{ list.title | mTranslate }}</div>
+    <div class="title" [id]="id + '-' + list.side">{{ list.title | mTranslate }}</div>
     <ul
       role="listbox"
       aria-multiselectable="true"
-      [attr.aria-label]="list.title | mTranslate"
+      [attr.aria-labelledby]="id + '-' + list.side"
       [attr.aria-disabled]="disabled() || null"
     >
       @for (row of list.rows; track row.key) {

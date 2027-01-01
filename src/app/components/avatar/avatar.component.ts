@@ -71,7 +71,7 @@ export function initialsOf(name: string): string {
     }
     :where(:host(.toned)) {
       --m-avatar-background: color-mix(in srgb, var(--m-avatar-tone) 16%, var(--m-surface-0));
-      --m-avatar-color: color-mix(in srgb, var(--m-avatar-tone) 80%, var(--m-surface-900));
+      --m-avatar-color: color-mix(in srgb, var(--m-avatar-tone) 45%, var(--m-surface-900));
     }
 
     :host {
