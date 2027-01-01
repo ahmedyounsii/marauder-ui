@@ -10,6 +10,9 @@ const METHODS = {
   DialogComponent: ['close'],
   DrawerComponent: ['close'],
   DynamicFormComponent: ['focus', 'reset', 'submit'],
+  EditableTableComponent: ['exportCsv', 'exportExcel', 'openColumns', 'resetState'],
+  FileUploadComponent: ['cancel', 'retry', 'upload'],
+  InputChipsComponent: ['focus'],
   InputComponent: ['focus'],
   InputMaskComponent: ['focus'],
   InputOtpComponent: ['focus'],
@@ -17,6 +20,7 @@ const METHODS = {
   PhoneInputComponent: ['focus'],
   PopoverComponent: ['hide', 'show', 'toggle'],
   StepperComponent: ['next', 'previous'],
+  TableComponent: ['exportCsv', 'exportExcel', 'openColumns', 'resetState'],
   TextareaComponent: ['focus'],
 };
 

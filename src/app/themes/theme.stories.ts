@@ -1,5 +1,9 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import type { Meta, StoryObj } from '@storybook/angular-vite';
+import { ButtonComponent } from '../components/button/button.component';
+import { ColorPickerComponent } from '../components/color-picker/color-picker.component';
+import { ThemeService } from '../services/theme.service';
+import { customColor } from './brand-color';
 import { SURFACE_COLORS } from './palettes';
 
 const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
@@ -47,6 +51,44 @@ class ColorsStory {
   readonly shades = input(SHADES);
 }
 
+@Component({
+  selector: 'story-brand-color',
+  imports: [ButtonComponent, ColorPickerComponent, ColorsStory],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="line">
+      <m-color-picker
+        ariaLabel="Brand color"
+        placeholder="Pick a color"
+        [presets]="presets"
+        [value]="color()"
+        (valueChange)="$event && theme.setPrimary($event)"
+      />
+      @if (color()) {
+        <m-button>Filled</m-button>
+        <m-button variant="outlined">Outlined</m-button>
+        <m-button severity="secondary" (click)="theme.setPrimary(theme.defaultPrimary)">
+          Default color
+        </m-button>
+      }
+    </div>
+    <story-colors [rows]="['primary']" />
+  `,
+  styles: `
+    .line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+  `,
+})
+class BrandColorStory {
+  protected readonly theme = inject(ThemeService);
+  protected readonly color = computed(() => customColor(this.theme.primary()));
+  protected readonly presets = ['#7c3aed', '#0369a1', '#be185d', '#fde047'];
+}
+
 const meta: Meta = { title: 'Theme', parameters: { controls: { disable: true } }, tags: ['!autodocs'] };
 export default meta;
 
@@ -75,5 +117,13 @@ export const Surface: StoryObj = {
     props: { rows: SURFACE_COLORS, shades: [0, ...SHADES] },
     template: `<story-colors [rows]="rows" [shades]="shades" />`,
     moduleMetadata: { imports: [ColorsStory] },
+  }),
+};
+
+/** Pick the color of your brand: `provideUi({ theme: { primary: '#7c3aed' } })`, or `ThemeService.setPrimary('#7c3aed')` at runtime. It is the shade 500, the others are made from it, and the texts on it are black or white, whichever can be read. */
+export const BrandColor: StoryObj = {
+  render: () => ({
+    template: '<story-brand-color />',
+    moduleMetadata: { imports: [BrandColorStory] },
   }),
 };

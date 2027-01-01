@@ -14,7 +14,8 @@
     "collapse": "Collapse",
     "no": "No",
     "results": "{{count}} results",
-    "oneResult": "1 result"
+    "oneResult": "1 result",
+    "remove": "Remove {{name}}"
   },
   "confirm": {
     "delete": "Delete"
@@ -95,7 +96,11 @@
     "edit": "Edit {{column}}",
     "editRow": "Edit row {{row}}",
     "saveRow": "Save row {{row}}",
-    "cancelRow": "Cancel the changes of row {{row}}"
+    "cancelRow": "Cancel the changes of row {{row}}",
+    "columns": "Columns",
+    "total": "Total",
+    "totalOf": "Total {{group}}",
+    "noGroup": "None"
   },
   "datepicker": {
     "label": "Date",
@@ -107,7 +112,14 @@
     "pickYear": "pick the year",
     "day": "dd",
     "month": "mm",
-    "year": "yyyy"
+    "year": "yyyy",
+    "hour": "hh",
+    "minute": "mm",
+    "time": "Time",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "done": "Done",
+    "selected": "{{count}} dates"
   },
   "theme": {
     "menu": "Appearance",
@@ -172,7 +184,16 @@
     "tooLarge": "{{name}} is larger than {{size}}",
     "wrongType": "{{name}}: this type of file is not accepted",
     "tooMany": "At most {{max}} files",
-    "added": "{{count}} files added"
+    "added": "{{count}} files added",
+    "upload": "Upload",
+    "cancel": "Cancel the upload of {{name}}",
+    "retry": "Retry the upload of {{name}}",
+    "done": "Uploaded",
+    "failed": "Upload failed",
+    "canceled": "Canceled",
+    "progress": "Upload of {{name}}",
+    "uploaded": "{{name}} uploaded",
+    "uploadFailed": "The upload of {{name}} failed"
   },
   "form": {
     "required": "This field is required",
@@ -237,5 +258,42 @@
   },
   "splitter": {
     "resize": "Resize the panels"
+  },
+  "tree": {
+    "filter": "Filter the tree",
+    "moved": "{{name}} moved to position {{position}} of {{total}}, level {{level}}",
+    "moveHint": "Alt and an arrow to move the item"
+  },
+  "chips": {
+    "label": "Values",
+    "added": "{{name}} added",
+    "removed": "{{name}} removed",
+    "duplicate": "{{name}} is already in the list",
+    "max": "At most {{max}} values"
+  },
+  "cascade": {
+    "level": "Level {{level}}"
+  },
+  "commandPalette": {
+    "label": "Command palette",
+    "placeholder": "Type a command or search...",
+    "results": "{{count}} commands",
+    "oneResult": "1 command"
+  },
+  "speedDial": {
+    "label": "Actions"
+  },
+  "image": {
+    "open": "Enlarge the image",
+    "preview": "Image preview",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "rotateLeft": "Rotate left",
+    "rotateRight": "Rotate right",
+    "download": "Download",
+    "previous": "Previous image",
+    "next": "Next image",
+    "thumbnail": "Image {{index}} of {{total}}",
+    "gallery": "Gallery"
   }
 }

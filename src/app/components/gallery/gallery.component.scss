@@ -1,0 +1,176 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-gallery overrides them
+:where(:host) {
+  --m-gallery-gap: 8px;
+  --m-gallery-radius: var(--m-card-radius);
+  --m-gallery-background: var(--m-surface-100);
+  --m-gallery-ratio: 4 / 3;
+  --m-gallery-fit: contain;
+  --m-gallery-thumb-size: 64px;
+  --m-gallery-thumb-opacity: 0.6;
+  --m-gallery-tile-min-width: 140px;
+  --m-gallery-current-color: var(--m-primary-500);
+  --m-gallery-button-size: 36px;
+  --m-gallery-button-background: rgba(0, 0, 0, 0.5);
+  --m-gallery-button-hover-background: rgba(0, 0, 0, 0.7);
+  --m-gallery-button-color: #fff;
+  --m-gallery-caption-background: rgba(0, 0, 0, 0.6);
+  --m-gallery-caption-color: #fff;
+}
+
+:host {
+  display: flex;
+  gap: var(--m-gallery-gap);
+  flex-direction: column;
+}
+
+:host(.top) {
+  flex-direction: column-reverse;
+}
+
+:host(.left) {
+  flex-direction: row-reverse;
+}
+
+:host(.right) {
+  flex-direction: row;
+}
+
+.main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: var(--m-gallery-ratio);
+  overflow: hidden;
+  border-radius: var(--m-gallery-radius);
+  background: var(--m-gallery-background);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: var(--m-gallery-fit);
+}
+
+// Over the image, under the arrows
+.enlarge {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--m-gallery-current-color);
+  outline-offset: -3px;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  display: inline-grid;
+  place-items: center;
+  width: var(--m-gallery-button-size);
+  height: var(--m-gallery-button-size);
+  border: none;
+  border-radius: 50%;
+  background: var(--m-gallery-button-background);
+  color: var(--m-gallery-button-color);
+  transform: translateY(-50%);
+
+  &:hover {
+    background: var(--m-gallery-button-hover-background);
+  }
+
+  &.previous {
+    inset-inline-start: 8px;
+  }
+
+  &.next {
+    inset-inline-end: 8px;
+  }
+
+  :host-context([dir='rtl']) & i {
+    transform: scaleX(-1);
+  }
+}
+
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 8px 12px;
+  background: var(--m-gallery-caption-background);
+  color: var(--m-gallery-caption-color);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.thumbs {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--m-gallery-gap);
+  overflow: auto;
+  scrollbar-width: thin;
+
+  :host(.left) &,
+  :host(.right) & {
+    flex-direction: column;
+    // As high as the image: it gives the height
+    height: 0;
+    min-height: 100%;
+  }
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: var(--m-gallery-thumb-size);
+  height: var(--m-gallery-thumb-size);
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: var(--m-gallery-radius);
+  background: var(--m-gallery-background);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: var(--m-gallery-thumb-opacity);
+    transition: opacity 0.15s;
+  }
+
+  &:hover img,
+  &.current img {
+    opacity: 1;
+  }
+
+  &.current {
+    border-color: var(--m-gallery-current-color);
+  }
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--m-gallery-tile-min-width), 1fr));
+  gap: var(--m-gallery-gap);
+  list-style: none;
+}
+
+.tile {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--m-gallery-ratio);
+  overflow: hidden;
+  border: none;
+  border-radius: var(--m-gallery-radius);
+  background: var(--m-gallery-background);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+button.tile {
+  cursor: zoom-in;
+}

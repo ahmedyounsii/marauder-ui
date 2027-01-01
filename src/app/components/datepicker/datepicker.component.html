@@ -4,6 +4,7 @@
   inputmode="numeric"
   autocomplete="off"
   dir="ltr"
+  [readOnly]="several()"
   [placeholder]="placeholder() || defaultPlaceholder()"
   [disabled]="isDisabled()"
   [attr.id]="inputId() || null"
@@ -89,7 +90,7 @@
         @case ('days') {
           <table
             role="grid"
-            [attr.aria-multiselectable]="range() || null"
+            [attr.aria-multiselectable]="range() || several() || null"
             (keydown)="onGridKeydown($event)"
             (mouseleave)="hovered.set(null)"
           >
@@ -168,10 +169,29 @@
       }
     </div>
 
+    @if (withTime()) {
+      <div class="time">
+        <span aria-hidden="true">{{ 'datepicker.time' | mTranslate }}</span>
+        <m-timepicker
+          [ariaLabel]="'datepicker.time' | mTranslate"
+          [step]="timeStep()"
+          [min]="minTime()"
+          [max]="maxTime()"
+          [value]="time()"
+          (valueChange)="pickTime($event)"
+        />
+      </div>
+    }
+
     <div class="footer">
-      <m-button size="xs" variant="text" [disabled]="!canPickToday()" (click)="pick(today())">{{
-        'datepicker.today' | mTranslate
+      <m-button size="xs" variant="text" [disabled]="!canPickToday()" (click)="pickToday()">{{
+        (withTime() ? 'timepicker.now' : 'datepicker.today') | mTranslate
       }}</m-button>
+      @if (withTime() || several()) {
+        <m-button size="xs" variant="text" (click)="done()">{{
+          'datepicker.done' | mTranslate
+        }}</m-button>
+      }
     </div>
   </div>
 </m-popover>

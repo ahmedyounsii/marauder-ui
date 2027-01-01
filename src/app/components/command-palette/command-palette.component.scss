@@ -1,0 +1,179 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-command-palette overrides them
+:where(:host) {
+  --m-command-palette-width: 600px;
+  --m-command-palette-top: 12vh;
+  --m-command-palette-list-max-height: 380px;
+  --m-command-palette-border: var(--m-global-border);
+  --m-command-palette-radius: var(--m-card-radius);
+  --m-command-palette-background: var(--m-surface-0);
+  --m-command-palette-color: var(--m-surface-700);
+  --m-command-palette-shadow: var(--m-shadow-lg);
+  --m-command-palette-backdrop: rgba(0, 0, 0, 0.4);
+  --m-command-palette-font-size: 14px;
+  --m-command-palette-search-height: 52px;
+  --m-command-palette-search-font-size: 16px;
+  --m-command-palette-placeholder-color: var(--m-surface-500);
+  --m-command-palette-icon-color: var(--m-surface-500);
+  --m-command-palette-group-color: var(--m-surface-600);
+  --m-command-palette-item-padding: 8px 12px;
+  --m-command-palette-item-radius: var(--m-input-radius);
+  --m-command-palette-active-background: var(--m-surface-100);
+  --m-command-palette-description-color: var(--m-surface-600);
+  --m-command-palette-key-background: var(--m-surface-50);
+  --m-command-palette-key-border: 1px solid var(--m-surface-200);
+}
+
+:host {
+  display: contents;
+}
+
+.dialog {
+  position: fixed;
+  inset: var(--m-command-palette-top) 0 auto;
+  width: min(var(--m-command-palette-width), calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - var(--m-command-palette-top) - 24px);
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border: var(--m-command-palette-border);
+  border-radius: var(--m-command-palette-radius);
+  background: var(--m-command-palette-background);
+  color: var(--m-command-palette-color);
+  font-size: var(--m-command-palette-font-size);
+  box-shadow: var(--m-command-palette-shadow);
+
+  &[open] {
+    display: flex;
+    animation: palette-in 0.15s ease-out;
+  }
+
+  &::backdrop {
+    background: var(--m-command-palette-backdrop, rgba(0, 0, 0, 0.4));
+  }
+}
+
+// Fills the <dialog>: a press outside of it is on the backdrop
+.panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  height: var(--m-command-palette-search-height);
+  padding: 0 16px;
+  border-bottom: var(--m-command-palette-border);
+
+  i {
+    color: var(--m-command-palette-icon-color);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: none;
+    color: inherit;
+    font-size: var(--m-command-palette-search-font-size);
+
+    &::placeholder {
+      color: var(--m-command-palette-placeholder-color);
+      opacity: 1;
+    }
+  }
+}
+
+.list {
+  max-height: var(--m-command-palette-list-max-height);
+  padding: 6px;
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  &:empty {
+    padding: 0;
+  }
+}
+
+.group {
+  padding: 8px 12px 4px;
+  color: var(--m-command-palette-group-color);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--m-command-palette-item-padding);
+  border-radius: var(--m-command-palette-item-radius);
+  cursor: pointer;
+
+  &.active {
+    background: var(--m-command-palette-active-background);
+  }
+
+  &.off {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+.icon {
+  color: var(--m-command-palette-icon-color);
+}
+
+.texts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.description {
+  color: var(--m-command-palette-description-color);
+  font-size: 12.5px;
+}
+
+.shortcut {
+  display: inline-flex;
+  gap: 4px;
+}
+
+kbd {
+  min-width: 22px;
+  padding: 2px 6px;
+  border: var(--m-command-palette-key-border);
+  border-radius: var(--m-radius-xs);
+  background: var(--m-command-palette-key-background);
+  font-family: inherit;
+  font-size: 11px;
+  text-align: center;
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--m-command-palette-description-color);
+}
+
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] {
+    animation: none;
+  }
+}

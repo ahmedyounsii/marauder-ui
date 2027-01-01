@@ -1,0 +1,61 @@
+// The rest comes from m-select
+:where(:host) {
+  // Darker than in m-select, to be readable in both modes
+  --m-select-placeholder-color: var(--m-surface-600);
+  --m-cascade-select-list-width: 170px;
+  --m-cascade-select-invalid-color: var(--m-red-400);
+  --m-cascade-select-focus-color: var(--m-primary-500);
+}
+
+:host(.invalid:not(.disabled)) {
+  border-color: var(--m-cascade-select-invalid-color);
+}
+
+.lists {
+  display: flex;
+  max-width: calc(100vw - 2rem);
+  overflow-x: auto;
+}
+
+.list {
+  flex: 1 0 var(--m-cascade-select-list-width);
+  padding: 4px;
+
+  + .list {
+    border-inline-start: 1px solid var(--m-select-border-color);
+  }
+}
+
+.option {
+  &:hover:not(.off, .selected) {
+    background: var(--m-select-option-active-background);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-cascade-select-focus-color);
+    outline-offset: -2px;
+  }
+
+  &.off {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+.next {
+  color: var(--m-select-icon-color);
+  font-size: 0.65rem;
+
+  :host-context([dir='rtl']) & {
+    transform: scaleX(-1);
+  }
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--m-select-option-padding);
+  color: var(--m-select-empty-color);
+  font-size: var(--m-select-option-font-size);
+}

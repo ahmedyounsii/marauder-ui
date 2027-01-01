@@ -18,6 +18,11 @@
   --m-file-upload-file-border: var(--m-global-border);
   --m-file-upload-thumb-size: 36px;
   --m-file-upload-focus-color: var(--m-primary-500);
+  --m-file-upload-progress-height: 4px;
+  --m-file-upload-progress-color: var(--m-primary-500);
+  --m-file-upload-progress-background: var(--m-surface-200);
+  --m-file-upload-done-color: var(--m-green-700);
+  --m-file-upload-failed-color: var(--m-red-600);
 }
 
 :host {
@@ -131,10 +136,54 @@
 .name {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
   color: var(--m-surface-700);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+
+  .text {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.progress {
+  display: block;
+  height: var(--m-file-upload-progress-height);
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--m-file-upload-progress-background);
+
+  .bar {
+    display: block;
+    height: 100%;
+    background: var(--m-file-upload-progress-color);
+    transition: width 0.2s;
+  }
+}
+
+.status {
+  flex-shrink: 0;
+  color: var(--m-file-upload-hint-color);
+  font-size: 12.5px;
+
+  [data-status='done'] & {
+    color: var(--m-file-upload-done-color);
+  }
+
+  [data-status='error'] & {
+    color: var(--m-file-upload-failed-color);
+  }
+}
+
+.send {
+  margin-top: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress .bar {
+    transition: none;
+  }
 }
 
 .size {
@@ -143,7 +192,8 @@
   font-size: 12.5px;
 }
 
-.remove {
+.remove,
+.action {
   display: inline-grid;
   place-items: center;
   width: 28px;

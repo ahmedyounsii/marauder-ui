@@ -124,6 +124,13 @@ const open = async (row: number, column: number) => {
   await expect.poll(() => cell(row, column).contains(document.activeElement)).toBe(true);
   await expect.poll(() => !!cell(row, column).querySelector('.editor')).toBe(true);
 };
+// Read by the screen readers, not shown
+const hiddenError = () =>
+  cell(0, 1).querySelector<HTMLElement>('.error.visually-hidden')?.innerText.trim();
+const starred = () =>
+  findAll('m-editable-table thead th')
+    .filter((header) => header.querySelector('.star'))
+    .map((header) => header.querySelector<HTMLElement>('.text')!.textContent!.replace('*', '').trim());
 const editors = () => findAll('.editor').length;
 const type = async (text: string) => {
   await userEvent.keyboard('{Control>}a{/Control}');
@@ -170,7 +177,7 @@ describe('EditableTableComponent', () => {
     const { componentInstance: host } = await render(HostComponent);
     await open(0, 1);
     await type('{Backspace}{Enter}');
-    await expect.poll(() => cell(0, 1).innerText).toContain('This field is required');
+    await expect.poll(hiddenError).toBe('This field is required');
     expect(cell(0, 1).contains(document.activeElement)).toBe(true);
     // Nor does another cell open
     await userEvent.click(cell(1, 2).querySelector('.display')!);
@@ -179,6 +186,38 @@ describe('EditableTableComponent', () => {
     await type('Hat{Enter}');
     await expect.poll(editors).toBe(0);
     expect(host.saved.map(({ changes }) => changes)).toEqual([{ name: 'Hat' }]);
+  });
+
+  it('shows the errors other than the required one', async () => {
+    const { componentInstance: host } = await render(HostComponent);
+    host.config.set([
+      { field: 'id', title: 'Id' },
+      { field: 'name', title: 'Name', editor: { type: 'text', required: true, minLength: 3 } },
+    ]);
+    await expect.poll(() => findAll('th').length).toBe(2);
+    await open(0, 1);
+    await type('a{Enter}');
+    await expect.poll(() => !!cell(0, 1).querySelector('.error:not(.visually-hidden)')).toBe(true);
+    await type('{Backspace}{Enter}');
+    await expect.poll(hiddenError).toBe('This field is required');
+  });
+
+  it('marks the required columns, and the conditional ones while a row needs them', async () => {
+    const { componentInstance: host } = await render(HostComponent);
+    expect(starred()).toEqual(['Name']);
+    host.config.set([
+      ...COLUMNS.slice(0, 2),
+      {
+        field: 'city',
+        title: 'City',
+        editor: { type: 'text', required: { data: 'status', equals: 'sold' } },
+      },
+    ]);
+    await expect.poll(() => findAll('th')[2]?.innerText.trim().toLowerCase()).toBe('city');
+    await open(0, 2);
+    expect(starred()).toEqual(['Name']);
+    await open(1, 2);
+    await expect.poll(starred).toEqual(['Name', 'City']);
   });
 
   it('saves when the cell is left: Tab, a press outside, or another cell', async () => {
@@ -253,7 +292,7 @@ describe('EditableTableComponent', () => {
     await open(0, 1);
     expect(find<HTMLInputElement>('test-code input').value).toBe('S1');
     await type('{Backspace}{Enter}');
-    await expect.poll(() => cell(0, 1).innerText).toContain('This field is required');
+    await expect.poll(hiddenError).toBe('This field is required');
     await type('Z9{Enter}');
     await expect.poll(() => host.data()[0].owner.code).toBe('Z9');
   });
@@ -271,7 +310,7 @@ describe('EditableTableComponent', () => {
     await userEvent.click(cell(0, 3).querySelector('input')!);
     await type('Lina');
     await userEvent.click(find('[aria-label="Save row 1"]'));
-    await expect.poll(() => cell(0, 1).innerText).toContain('This field is required');
+    await expect.poll(hiddenError).toBe('This field is required');
     expect(host.saved).toEqual([]);
     await userEvent.click(cell(0, 1).querySelector('input')!);
     await type('Hat{Enter}');

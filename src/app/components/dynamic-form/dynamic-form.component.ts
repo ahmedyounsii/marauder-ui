@@ -70,6 +70,21 @@ type FieldView = {
   inputs: Record<string, unknown>;
 };
 
+// Fields that don't turn red by themselves
+const NO_INVALID_LOOK: ReadonlySet<DynamicFormField['type']> = new Set([
+  'country',
+  'currency',
+  'file',
+  'checkbox',
+  'switch',
+  'radio',
+  'selectbutton',
+  'slider',
+  'knob',
+  'rating',
+  'component',
+] as const);
+
 let nextId = 0;
 
 // What a field is worth when nothing is given
@@ -174,6 +189,9 @@ export class DynamicFormComponent {
   readonly ariaLabel = input('');
   // Only the fields: no button, and the labels are only read by the screen readers. E.g. in a table
   readonly compact = input(false, { transform: booleanAttribute });
+  // An empty required field only turns red: its message is left to the screen readers. The other
+  // errors keep theirs
+  readonly hideRequiredError = input(false, { transform: booleanAttribute });
   // Sent when every visible field is valid; if not, the errors show and the first one gets the focus
   readonly formSubmit = output<DynamicFormValue>();
 
@@ -352,6 +370,17 @@ export class DynamicFormComponent {
     if (key === 'custom') return this.language.t(params);
     const message = field.messages?.[key as keyof typeof field.messages];
     return this.language.t(message ?? `form.${key}`, typeof params === 'object' ? params : {});
+  }
+
+  // Required and empty, with no other error to explain
+  protected isOnlyMissing(field: DynamicFormField): boolean {
+    this.state();
+    const errors = Object.keys(this.control(field.name).errors ?? {});
+    return errors.length === 1 && errors[0] === 'required';
+  }
+
+  protected hasNoInvalidLook(field: DynamicFormField): boolean {
+    return NO_INVALID_LOOK.has(field.type);
   }
 
   protected onSubmit(event: Event) {

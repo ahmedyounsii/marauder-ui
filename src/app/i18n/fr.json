@@ -14,7 +14,8 @@
     "collapse": "Replier",
     "no": "Non",
     "results": "{{count}} résultats",
-    "oneResult": "1 résultat"
+    "oneResult": "1 résultat",
+    "remove": "Retirer {{name}}"
   },
   "confirm": {
     "delete": "Supprimer"
@@ -95,7 +96,11 @@
     "edit": "Modifier {{column}}",
     "editRow": "Modifier la ligne {{row}}",
     "saveRow": "Enregistrer la ligne {{row}}",
-    "cancelRow": "Annuler les modifications de la ligne {{row}}"
+    "cancelRow": "Annuler les modifications de la ligne {{row}}",
+    "columns": "Colonnes",
+    "total": "Total",
+    "totalOf": "Total {{group}}",
+    "noGroup": "Aucun"
   },
   "datepicker": {
     "label": "Date",
@@ -107,7 +112,14 @@
     "pickYear": "choisir l'année",
     "day": "jj",
     "month": "mm",
-    "year": "aaaa"
+    "year": "aaaa",
+    "hour": "hh",
+    "minute": "mm",
+    "time": "Heure",
+    "hours": "Heures",
+    "minutes": "Minutes",
+    "done": "Terminé",
+    "selected": "{{count}} dates"
   },
   "theme": {
     "menu": "Apparence",
@@ -172,7 +184,16 @@
     "tooLarge": "{{name}} dépasse {{size}}",
     "wrongType": "{{name}} : ce type de fichier n'est pas accepté",
     "tooMany": "{{max}} fichiers au maximum",
-    "added": "{{count}} fichiers ajoutés"
+    "added": "{{count}} fichiers ajoutés",
+    "upload": "Envoyer",
+    "cancel": "Annuler l'envoi de {{name}}",
+    "retry": "Réessayer l'envoi de {{name}}",
+    "done": "Envoyé",
+    "failed": "Échec de l'envoi",
+    "canceled": "Annulé",
+    "progress": "Envoi de {{name}}",
+    "uploaded": "{{name}} envoyé",
+    "uploadFailed": "L'envoi de {{name}} a échoué"
   },
   "form": {
     "required": "Ce champ est obligatoire",
@@ -237,5 +258,42 @@
   },
   "splitter": {
     "resize": "Redimensionner les panneaux"
+  },
+  "tree": {
+    "filter": "Filtrer l'arborescence",
+    "moved": "{{name}} déplacé en position {{position}} sur {{total}}, niveau {{level}}",
+    "moveHint": "Alt et une flèche pour déplacer l'élément"
+  },
+  "chips": {
+    "label": "Valeurs",
+    "added": "{{name}} ajouté",
+    "removed": "{{name}} retiré",
+    "duplicate": "{{name}} est déjà dans la liste",
+    "max": "{{max}} valeurs au maximum"
+  },
+  "cascade": {
+    "level": "Niveau {{level}}"
+  },
+  "commandPalette": {
+    "label": "Palette de commandes",
+    "placeholder": "Tapez une commande ou cherchez...",
+    "results": "{{count}} commandes",
+    "oneResult": "1 commande"
+  },
+  "speedDial": {
+    "label": "Actions"
+  },
+  "image": {
+    "open": "Agrandir l'image",
+    "preview": "Aperçu de l'image",
+    "zoomIn": "Zoomer",
+    "zoomOut": "Dézoomer",
+    "rotateLeft": "Tourner à gauche",
+    "rotateRight": "Tourner à droite",
+    "download": "Télécharger",
+    "previous": "Image précédente",
+    "next": "Image suivante",
+    "thumbnail": "Image {{index}} sur {{total}}",
+    "gallery": "Galerie"
   }
 }

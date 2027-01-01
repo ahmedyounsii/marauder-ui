@@ -37,6 +37,10 @@
   --m-select-option-selected-background: var(--m-surface-100);
   --m-select-option-selected-color: var(--m-primary-500);
   --m-select-empty-color: var(--m-surface-500);
+  --m-select-group-padding: 0.5rem 0.75rem 0.25rem;
+  --m-select-group-font-size: 12px;
+  --m-select-group-font-weight: 600;
+  --m-select-group-color: var(--m-surface-600);
 }
 
 :host {
@@ -259,6 +263,33 @@
     background: var(--m-select-option-selected-background);
     color: var(--m-select-option-selected-color);
     font-weight: 600;
+  }
+}
+
+.group {
+  padding: var(--m-select-group-padding);
+  color: var(--m-select-group-color);
+  font-size: var(--m-select-group-font-size);
+  font-weight: var(--m-select-group-font-weight);
+}
+
+// [virtualScroll]: every line has the same height, whatever its content
+.virtual {
+  // The browser would move the list when the lines above change
+  overflow-anchor: none;
+
+  .option,
+  .group {
+    height: var(--option-height);
+    padding-block: 0;
+    overflow: hidden;
+    line-height: var(--option-height);
+    white-space: nowrap;
+  }
+
+  .option-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 

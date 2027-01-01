@@ -38,6 +38,10 @@
   --m-datepicker-width: 280px;
 }
 
+:where(:host(.with-time)) {
+  --m-datepicker-width: 230px;
+}
+
 :host {
   display: inline-flex;
   align-items: center;
@@ -295,6 +299,14 @@ button.title {
   &::first-letter {
     text-transform: uppercase;
   }
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
 }
 
 .footer {

@@ -1,0 +1,17 @@
+// The rest comes from m-select
+:where(:host) {
+  // Darker than in m-select, to be readable in both modes
+  --m-select-placeholder-color: var(--m-surface-600);
+  --m-tree-select-panel-max-height: 18rem;
+  --m-tree-select-invalid-color: var(--m-red-400);
+}
+
+:host(.invalid:not(.disabled)) {
+  border-color: var(--m-tree-select-invalid-color);
+}
+
+.tree-panel {
+  max-width: calc(100vw - 2rem);
+  max-height: var(--m-tree-select-panel-max-height);
+  overflow: auto;
+}

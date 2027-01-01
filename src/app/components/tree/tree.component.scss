@@ -13,6 +13,11 @@
   --m-tree-icon-color: var(--m-surface-500);
   --m-tree-toggler-color: var(--m-surface-500);
   --m-tree-focus-color: var(--m-primary-500);
+  --m-tree-drop-color: var(--m-primary-500);
+  --m-tree-moving-opacity: 0.5;
+  --m-tree-search-height: 2.25rem;
+  --m-tree-search-gap: 8px;
+  --m-tree-empty-color: var(--m-surface-500);
 }
 
 :host {
@@ -27,7 +32,55 @@
   list-style: none;
 }
 
+.search {
+  position: relative;
+  margin-bottom: var(--m-tree-search-gap);
+
+  i {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 10px;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: var(--m-tree-icon-color);
+  }
+
+  input {
+    width: 100%;
+    height: var(--m-tree-search-height);
+    padding-inline: 30px 10px;
+    border: 1px solid var(--m-input-border-color);
+    border-radius: var(--m-input-radius);
+    background: var(--m-surface-0);
+    color: inherit;
+
+    &::placeholder {
+      color: var(--m-surface-500);
+      opacity: 1;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--m-tree-focus-color);
+    }
+  }
+}
+
+.empty {
+  padding: 8px;
+  color: var(--m-tree-empty-color);
+}
+
+:host(.dragging) .row {
+  cursor: grabbing;
+
+  &:hover:not(.selected) {
+    background: none;
+  }
+}
+
 .row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--m-tree-row-gap);
@@ -55,6 +108,34 @@
   &:focus-visible {
     outline: 2px solid var(--m-tree-focus-color);
     outline-offset: -2px;
+  }
+
+  &.moving {
+    opacity: var(--m-tree-moving-opacity);
+  }
+
+  // Where the dragged node would go
+  &[data-drop='inside'] {
+    outline: 2px solid var(--m-tree-drop-color);
+    outline-offset: -2px;
+  }
+
+  &[data-drop='before']::after,
+  &[data-drop='after']::after {
+    content: '';
+    position: absolute;
+    inset-inline: calc(8px + var(--m-tree-level) * var(--m-tree-indent)) 0;
+    height: 2px;
+    background: var(--m-tree-drop-color);
+    pointer-events: none;
+  }
+
+  &[data-drop='before']::after {
+    top: -1px;
+  }
+
+  &[data-drop='after']::after {
+    bottom: -1px;
   }
 }
 

@@ -1,5 +1,6 @@
 import { moduleMetadata, type Meta, type StoryObj } from '@storybook/angular-vite';
 import { fn } from 'storybook/test';
+import type { FileUploader } from './file-upload-request';
 import { FileUploadComponent } from './file-upload.component';
 
 type FileUploadArgs = {
@@ -51,3 +52,29 @@ type Story = StoryObj<FileUploadArgs>;
 export const Playground: Story = {};
 export const Single: Story = { args: { multiple: false, accept: '.pdf', hint: 'Your invoice, as a PDF', preview: false } };
 export const Disabled: Story = { args: { disabled: true } };
+
+/** With `url` or `uploader`, it sends the files. This one pretends, and fails one time out of three. */
+export const Upload: Story = {
+  args: { accept: '', hint: 'Nothing leaves your computer here' },
+  render: (args) => {
+    let sent = 0;
+    const uploader: FileUploader = (_file, { signal, progress }) =>
+      new Promise((resolve, reject) => {
+        const fails = ++sent % 3 === 0;
+        let percent = 0;
+        const timer = setInterval(() => {
+          progress((percent += 5));
+          if (percent < 100 && !(fails && percent > 60)) return;
+          clearInterval(timer);
+          if (fails) reject(new Error('Refused'));
+          else resolve(null);
+        }, 120);
+        signal.addEventListener('abort', () => clearInterval(timer));
+      });
+    return {
+      props: { ...args, uploader },
+      template: `
+        <m-file-upload multiple style="max-width:480px" [uploader]="uploader" [preview]="preview" [hint]="hint" />`,
+    };
+  },
+};

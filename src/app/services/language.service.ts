@@ -3,13 +3,14 @@ import {
   EnvironmentProviders,
   inject,
   Injectable,
-  InjectionToken,
   makeEnvironmentProviders,
   provideAppInitializer,
   signal,
 } from '@angular/core';
 import en from '../i18n/en.json';
 import fr from '../i18n/fr.json';
+import { ThemeService } from './theme.service';
+import { UI_CONFIG, UiConfig } from './ui-config';
 
 export type Language = 'en' | 'fr';
 
@@ -27,22 +28,8 @@ export type UiTranslateParams = Record<string, unknown>;
 // built-in texts. To update the components when the language changes, read a signal in it.
 export type UiTranslateFn = (key: string, params?: UiTranslateParams) => string | null | undefined;
 
-export interface UiConfig {
-  // Language of the built-in texts, of the country and currency names and of the dates
-  lang?: Language | (string & {});
-  // More languages, or other texts for 'en' / 'fr': { ar: { common: { close: 'إغلاق' } } }
-  translations?: Record<string, UiTranslations>;
-  // The app's translation library (ngx-translate, Transloco...). Runs in an injection context.
-  translator?: () => UiTranslateFn;
-}
-
 // Texts built in the components, to merge into the app's own translation files
 export const UI_TRANSLATIONS: Record<Language, UiTranslations> = { en, fr };
-
-export const UI_CONFIG = new InjectionToken<UiConfig>('UI_CONFIG', {
-  providedIn: 'root',
-  factory: () => ({}),
-});
 
 // { common: { close: 'Close' } } to Map { 'common.close' => 'Close' }
 function flatten(texts: UiTranslations, into = new Map<string, string>(), prefix = '') {
@@ -107,6 +94,8 @@ export function provideUi(config: UiConfig = {}): EnvironmentProviders {
     provideAppInitializer(() => {
       const language = inject(LanguageService);
       language.use(language.current());
+      // Only when asked: an app may have its own way to pick the theme
+      if (config.theme) inject(ThemeService);
     }),
   ]);
 }

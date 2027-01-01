@@ -1,0 +1,63 @@
+<button
+  #trigger
+  type="button"
+  class="trigger"
+  role="combobox"
+  aria-haspopup="tree"
+  [attr.id]="inputId() || null"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-invalid]="invalid() || null"
+  [attr.aria-expanded]="popover().open()"
+  [attr.aria-controls]="popover().open() ? panelId : null"
+  [disabled]="isDisabled()"
+  (click)="toggle()"
+  (keydown)="onKeydown($event)"
+>
+  @if (!chosen().length) {
+    <span class="placeholder">{{ placeholder() }}</span>
+  } @else if (selectionMode() === 'single') {
+    <span class="value">{{ chosen()[0].label | mTranslate }}</span>
+  } @else {
+    <span class="chips">
+      @for (node of chosen(); track node.key) {
+        <span class="chip">
+          {{ node.label | mTranslate }}
+          <i class="mi mi-close chip-remove" aria-hidden="true" (click)="remove(node, $event)"></i>
+        </span>
+      }
+    </span>
+  }
+</button>
+@if (showClear() && chosen().length && !isDisabled()) {
+  <button
+    type="button"
+    class="clear"
+    [attr.aria-label]="'common.clear' | mTranslate"
+    (click)="clear($event)"
+  >
+    <i class="mi mi-close" aria-hidden="true"></i>
+  </button>
+}
+<i class="mi mi-chevron-down chevron" aria-hidden="true" (click)="toggle()"></i>
+
+<m-popover
+  class="select-popover"
+  matchWidth
+  [offset]="4"
+  paddingContent="6px"
+  (closed)="onClosed()"
+>
+  <div class="tree-panel" [id]="panelId">
+    <m-tree
+      [ariaLabel]="ariaLabel() || placeholder()"
+      [nodes]="nodes()"
+      [filter]="filter()"
+      [selectionMode]="selectionMode()"
+      [selection]="keys()"
+      [(expandedKeys)]="expandedKeys"
+      (selectionChange)="onSelection($event)"
+      (nodeSelect)="onPick($event)"
+      (expand)="expand.emit($event)"
+    />
+  </div>
+</m-popover>

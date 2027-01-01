@@ -24,7 +24,8 @@ export const cases = components
     );
   });
 
-export function start({ template, props, setup }, context, more = []) {
+// theme: the one of provideUi()
+export function start({ template, props, setup, theme }, context, more = []) {
   class App {
     constructor() {
       Object.assign(this, props);
@@ -32,6 +33,6 @@ export function start({ template, props, setup }, context, more = []) {
     }
   }
   Component({ selector: 'app-root', imports, template })(App);
-  const providers = [provideClientHydration(), ui.provideUi({ lang: 'en' }), ...more];
+  const providers = [provideClientHydration(), ui.provideUi({ lang: 'en', theme }), ...more];
   return bootstrapApplication(App, { providers }, context);
 }

@@ -5,6 +5,7 @@ import {
   Component,
   computed,
   DestroyRef,
+  effect,
   ElementRef,
   forwardRef,
   inject,
@@ -14,15 +15,35 @@ import {
   numberAttribute,
   output,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LanguageService } from '../../services/language.service';
 import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
+import { ButtonComponent } from '../button/button.component';
+import {
+  type FileUploader,
+  type FileUploadHeaders,
+  sendFile,
+  uploadTo,
+} from './file-upload-request';
 
 let nextId = 0;
 
 export type FileRejection = { file: File; reason: 'type' | 'size' | 'count'; message: string };
+
+// pending: not asked yet. waiting: behind the [maxParallel] ones being sent
+export type FileUploadStatus = 'pending' | 'waiting' | 'uploading' | 'done' | 'error' | 'canceled';
+
+// progress: 0 to 100
+export type FileUploadState = { status: FileUploadStatus; progress: number };
+
+export type FileUploaded = { file: File; response: unknown };
+// error: a FileUploadError for [url], or what the [uploader] threw
+export type FileUploadFailure = { file: File; error: unknown };
+
+const PENDING: FileUploadState = { status: 'pending', progress: 0 };
 
 // "photo.jpg" against accept=".png,image/*,application/pdf"
 export function acceptsFile(file: File, accept: string): boolean {
@@ -42,11 +63,14 @@ export function acceptsFile(file: File, accept: string): boolean {
 
 // Files to pick with the button or to drop on the zone, working with [(ngModel)] / forms or
 // [(files)]: the value is a File[]. [accept], [maxFileSize] (bytes) and [maxFiles] turn files
-// away, with a message and (rejected). Sending the files is the app's job, on (filesChange).
+// away, with a message and (rejected).
+// With [url] or [uploader], it sends them too: on its button, at once with [autoUpload], or with
+// upload(). Each file has its progress, and can be canceled or sent again. Without them, sending the
+// files is the app's job, on (filesChange).
 // [preview] shows a thumbnail of the pictures.
 @Component({
   selector: 'm-file-upload',
-  imports: [UiTranslatePipe],
+  imports: [UiTranslatePipe, ButtonComponent],
   templateUrl: './file-upload.component.html',
   styleUrls: ['../../shared/base.scss', './file-upload.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -77,6 +101,23 @@ export class FileUploadComponent implements ControlValueAccessor {
   readonly hint = input('');
   readonly inputId = input('');
   readonly disabled = input(false, { transform: booleanAttribute });
+  // Where to send each file, in a form (multipart/form-data) with the field [fieldName]
+  readonly url = input('');
+  readonly method = input<'POST' | 'PUT' | 'PATCH'>('POST');
+  readonly fieldName = input('file');
+  // e.g. { Authorization: 'Bearer ...' }, or a function of the file
+  readonly headers = input<FileUploadHeaders>({});
+  // Cookies, for another domain
+  readonly withCredentials = input(false, { transform: booleanAttribute });
+  // Sends a file in the way of the app, instead of [url]: with HttpClient and its interceptors, to a
+  // storage... Gives a Promise, or an Observable
+  readonly uploader = input<FileUploader | null>(null);
+  // As soon as the files are picked
+  readonly autoUpload = input(false, { transform: booleanAttribute });
+  // Files sent at the same time
+  readonly maxParallel = input(3, { transform: numberAttribute });
+  readonly uploaded = output<FileUploaded>();
+  readonly uploadFailed = output<FileUploadFailure>();
   // Files turned away, with the reason
   readonly rejected = output<FileRejection[]>();
 
@@ -90,6 +131,7 @@ export class FileUploadComponent implements ControlValueAccessor {
   protected readonly announcement = signal('');
   protected readonly hintId = `m-file-upload-hint-${nextId++}`;
   private readonly injector = inject(Injector);
+  private destroyed = false;
 
   // Thumbnails of the pictures, freed when they go
   private readonly urls = new Map<File, string>();
@@ -97,7 +139,114 @@ export class FileUploadComponent implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.urls.forEach((url) => URL.revokeObjectURL(url)));
+    inject(DestroyRef).onDestroy(() => {
+      this.urls.forEach((url) => URL.revokeObjectURL(url));
+      this.destroyed = true;
+      this.requests.forEach((request) => request.abort());
+    });
+    // Also the ones that the app takes out
+    effect(() => {
+      const files = new Set(this.files());
+      untracked(() => {
+        const gone = [...this.states().keys()].filter((file) => !files.has(file));
+        if (!gone.length) return;
+        this.states.update((states) => new Map([...states].filter(([file]) => files.has(file))));
+        for (const file of gone) this.requests.get(file)?.abort();
+      });
+    });
+  }
+
+  // ---- Upload
+
+  private readonly states = signal<ReadonlyMap<File, FileUploadState>>(new Map());
+  // The ones being sent
+  private readonly requests = new Map<File, AbortController>();
+  protected readonly canUpload = computed(() => !!this.url() || !!this.uploader());
+  protected readonly hasPending = computed(() =>
+    this.files().some((file) => this.stateOf(file).status === 'pending'),
+  );
+
+  stateOf(file: File): FileUploadState {
+    return this.states().get(file) ?? PENDING;
+  }
+
+  private setState(file: File, state: Partial<FileUploadState>) {
+    if (!this.files().includes(file)) return;
+    this.states.update((states) => new Map(states).set(file, { ...this.stateOf(file), ...state }));
+  }
+
+  // Sends the files that are not sent yet
+  upload() {
+    if (!this.canUpload()) return;
+    for (const file of this.files()) {
+      if (this.stateOf(file).status === 'pending') this.setState(file, { status: 'waiting' });
+    }
+    this.sendNext();
+  }
+
+  // Sends a file again, after an error or a cancel
+  retry(file: File) {
+    if (!['error', 'canceled'].includes(this.stateOf(file).status)) return;
+    this.setState(file, { status: 'waiting', progress: 0 });
+    this.sendNext();
+  }
+
+  cancel(file: File) {
+    if (!['waiting', 'uploading'].includes(this.stateOf(file).status)) return;
+    this.setState(file, { status: 'canceled', progress: 0 });
+    this.requests.get(file)?.abort();
+  }
+
+  private sendNext() {
+    for (const file of this.files()) {
+      if (this.requests.size >= Math.max(1, this.maxParallel())) return;
+      if (this.stateOf(file).status === 'waiting' && !this.requests.has(file)) this.send(file);
+    }
+  }
+
+  private async send(file: File) {
+    const request = new AbortController();
+    this.requests.set(file, request);
+    this.setState(file, { status: 'uploading', progress: 0 });
+    const uploader =
+      this.uploader() ??
+      uploadTo({
+        url: this.url(),
+        method: this.method(),
+        fieldName: this.fieldName(),
+        headers: this.headers(),
+        withCredentials: this.withCredentials(),
+      });
+    const progress = (percent: number) => {
+      if (!request.signal.aborted) {
+        this.setState(file, { progress: Math.min(100, Math.max(0, Math.round(percent))) });
+      }
+    };
+    try {
+      const response = await sendFile(uploader, file, { signal: request.signal, progress });
+      if (!request.signal.aborted) {
+        this.setState(file, { status: 'done', progress: 100 });
+        this.announcement.set(this.language.t('fileUpload.uploaded', { name: file.name }));
+        this.uploaded.emit({ file, response });
+      }
+    } catch (error) {
+      if (!request.signal.aborted) {
+        this.setState(file, { status: 'error' });
+        this.announcement.set(this.language.t('fileUpload.uploadFailed', { name: file.name }));
+        this.uploadFailed.emit({ file, error });
+      }
+    } finally {
+      this.requests.delete(file);
+      if (!this.destroyed) this.sendNext();
+    }
+  }
+
+  // The button that was pressed goes away: the focus goes to the one that takes its place
+  protected focusAfter(event: Event) {
+    const row = (event.currentTarget as HTMLElement).closest('li');
+    afterNextRender(() => row?.querySelector<HTMLElement>('.action, .remove')?.focus(), {
+      injector: this.injector,
+    });
   }
 
   protected open() {
@@ -162,6 +311,7 @@ export class FileUploadComponent implements ControlValueAccessor {
     const added = files.filter((file) => !this.files().includes(file)).length;
     if (added) this.announcement.set(t('fileUpload.added', { count: added }));
     this.emit(files);
+    if (this.autoUpload()) this.upload();
   }
 
   protected remove(index: number, event: Event) {

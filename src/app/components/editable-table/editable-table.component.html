@@ -2,6 +2,7 @@
   [config]="columns()"
   [data]="data()"
   [cells]="templates()"
+  [requiredFields]="requiredFields()"
   [rowKey]="rowKey()"
   [ariaLabel]="ariaLabel()"
   [striped]="striped()"
@@ -26,6 +27,14 @@
   [reorderableColumns]="reorderableColumns()"
   [resizableColumns]="resizableColumns()"
   [locale]="locale()"
+  [groupBy]="groupBy()"
+  [(collapsedGroups)]="collapsedGroups"
+  [groupTotals]="groupTotals()"
+  [totals]="totals()"
+  [(hiddenColumns)]="hiddenColumns"
+  [columnChooser]="columnChooser()"
+  [stateKey]="stateKey()"
+  [stateStorage]="stateStorage()"
   (pageChange)="pageChange.emit($event)"
   (query)="query.emit($event)"
   (rowClick)="rowClick.emit($event)"
@@ -38,6 +47,20 @@
       <ng-container
         [ngTemplateOutlet]="expand.template"
         [ngTemplateOutletContext]="{ $implicit: row }"
+      />
+    </ng-template>
+  }
+  @if (groupTemplate(); as group) {
+    <ng-template
+      mTableGroup
+      let-value
+      let-label="label"
+      let-rows="rows"
+      let-count="count"
+    >
+      <ng-container
+        [ngTemplateOutlet]="group.template"
+        [ngTemplateOutletContext]="{ $implicit: value, label, rows, count }"
       />
     </ng-template>
   }
@@ -58,6 +81,7 @@
     >
       <m-dynamic-form
         compact
+        hideRequiredError
         [fields]="fields"
         [value]="valueOf(draft, column.field)"
         [data]="$any(draft.current())"

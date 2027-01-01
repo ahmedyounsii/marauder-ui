@@ -72,6 +72,13 @@ m-slider {
   width: 100%;
 }
 
+// Without a message, for the fields that don't turn red
+.outlined {
+  outline: 1px solid var(--m-dynamic-form-invalid-color);
+  outline-offset: 2px;
+  border-radius: var(--m-input-radius);
+}
+
 // The select has no [invalid]
 .invalid m-select {
   --m-select-border-color: var(--m-dynamic-form-invalid-color);

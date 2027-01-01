@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import type { ComponentFixture } from '@angular/core/testing';
+import { userEvent } from 'vitest/browser';
 import { accessibilityProblems, byText, find, findAll, render } from '../../../testing/render';
 import { SidebarComponent, type SidebarItem } from './sidebar.component';
 
@@ -88,6 +89,9 @@ const type = async (fixture: ComponentFixture<unknown>, text: string) => {
 };
 
 describe('SidebarComponent', () => {
+  // The mouse stays where the spec before left it, and would open a sidebar drawn under it
+  beforeEach(() => userEvent.hover(document.documentElement, { position: { x: 1190, y: 790 } }));
+
   it('has the button on the right of the logo, and only keeps the button when collapsed', async () => {
     const fixture = await render(Host);
     expect(toggle().getBoundingClientRect().left).toBeGreaterThan(

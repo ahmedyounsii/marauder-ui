@@ -270,11 +270,28 @@ m-theme-panel {
 }
 
 /* Components */
+.search {
+  display: block;
+  max-width: 360px;
+  margin-top: 24px;
+}
+
+// Always there, so that the list doesn't move and the screen readers read its changes
+.found {
+  min-height: 1.5em;
+  margin-top: 8px;
+  font-size: 0.875rem;
+}
+
 .group {
   display: grid;
   grid-template-columns: 160px minmax(0, 1fr);
   gap: 24px;
   margin-top: 40px;
+
+  .found + & {
+    margin-top: 16px;
+  }
 
   h3 {
     padding-top: 10px;

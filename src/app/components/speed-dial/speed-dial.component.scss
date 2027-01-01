@@ -1,0 +1,181 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-speed-dial overrides them
+:where(:host) {
+  --m-speed-dial-size: 52px;
+  --m-speed-dial-radius: 50%;
+  --m-speed-dial-background: var(--m-primary-500);
+  --m-speed-dial-hover-background: var(--m-primary-600);
+  --m-speed-dial-color: var(--m-primary-contrast-color);
+  --m-speed-dial-icon-size: 20px;
+  --m-speed-dial-shadow: var(--m-shadow-lg);
+  --m-speed-dial-gap: 12px;
+  --m-speed-dial-focus-color: var(--m-primary-500);
+  --m-speed-dial-action-size: 40px;
+  --m-speed-dial-action-background: var(--m-surface-0);
+  --m-speed-dial-action-hover-background: var(--m-surface-100);
+  --m-speed-dial-action-color: var(--m-surface-700);
+  --m-speed-dial-action-border: var(--m-global-border);
+  --m-speed-dial-action-icon-size: 16px;
+  --m-speed-dial-label-background: var(--m-surface-800);
+  --m-speed-dial-label-color: var(--m-surface-0);
+  --m-speed-dial-label-font-size: 12.5px;
+  // Over the page
+  --m-speed-dial-z-index: 100;
+}
+
+// Weak too: the page puts it in a corner with position: fixed
+:where(:host) {
+  position: relative;
+  display: inline-flex;
+  z-index: var(--m-speed-dial-z-index);
+}
+
+.trigger,
+.action {
+  display: inline-grid;
+  place-items: center;
+  border: none;
+  border-radius: var(--m-speed-dial-radius);
+  box-shadow: var(--m-speed-dial-shadow);
+  transition: background 0.15s;
+
+  &:focus-visible {
+    outline: 2px solid var(--m-speed-dial-focus-color);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.trigger {
+  width: var(--m-speed-dial-size);
+  height: var(--m-speed-dial-size);
+  background: var(--m-speed-dial-background);
+  color: var(--m-speed-dial-color);
+
+  &:hover:enabled {
+    background: var(--m-speed-dial-hover-background);
+  }
+
+  i {
+    font-size: var(--m-speed-dial-icon-size);
+    transition: transform 0.2s;
+  }
+
+  .turned {
+    transform: rotate(45deg);
+  }
+}
+
+.actions {
+  position: absolute;
+  display: flex;
+  gap: var(--m-speed-dial-gap);
+  list-style: none;
+
+  li {
+    display: flex;
+    animation: action-in 0.18s ease-out backwards;
+    animation-delay: calc(var(--i) * 25ms);
+  }
+}
+
+.action {
+  position: relative;
+  width: var(--m-speed-dial-action-size);
+  height: var(--m-speed-dial-action-size);
+  border: var(--m-speed-dial-action-border);
+  background: var(--m-speed-dial-action-background);
+  color: var(--m-speed-dial-action-color);
+
+  &:hover:enabled {
+    background: var(--m-speed-dial-action-hover-background);
+  }
+
+  i {
+    font-size: var(--m-speed-dial-action-icon-size);
+  }
+}
+
+// On the left of the actions: a speed dial is often on the right of the page
+.label {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  padding: 4px 8px;
+  border-radius: var(--m-radius-sm);
+  background: var(--m-speed-dial-label-background);
+  color: var(--m-speed-dial-label-color);
+  font-size: var(--m-speed-dial-label-font-size);
+  white-space: nowrap;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+:host(.up) .actions,
+:host(.down) .actions {
+  left: 50%;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+:host(.up) .actions {
+  bottom: calc(100% + var(--m-speed-dial-gap));
+  flex-direction: column-reverse;
+}
+
+:host(.down) .actions {
+  top: calc(100% + var(--m-speed-dial-gap));
+  flex-direction: column;
+}
+
+:host(.left) .actions,
+:host(.right) .actions {
+  top: 50%;
+  align-items: center;
+  transform: translateY(-50%);
+}
+
+:host(.left) .actions {
+  right: calc(100% + var(--m-speed-dial-gap));
+  flex-direction: row-reverse;
+}
+
+:host(.right) .actions {
+  left: calc(100% + var(--m-speed-dial-gap));
+}
+
+// On a row, the labels go above, for the action under the pointer or focused
+:host(.left) .label,
+:host(.right) .label {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  opacity: 0;
+  transform: translateX(-50%);
+}
+
+.action:hover .label,
+.action:focus-visible .label {
+  opacity: 1 !important;
+}
+
+@keyframes action-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .actions li {
+    animation: none;
+  }
+
+  .trigger i {
+    transition: none;
+  }
+}

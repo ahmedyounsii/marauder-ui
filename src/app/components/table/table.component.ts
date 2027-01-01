@@ -28,6 +28,7 @@ import {
 import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
 import { searchable } from '../../shared/text/searchable';
 import { LanguageService } from '../../services/language.service';
+import { ButtonComponent } from '../button/button.component';
 import { CheckboxComponent } from '../checkbox/checkbox.component';
 import { EmptyComponent } from '../empty/empty.component';
 import { type PageChange, PaginatorComponent } from '../paginator/paginator.component';
@@ -36,6 +37,14 @@ import { RadioComponent } from '../radio/radio.component';
 import { SkeletonComponent } from '../skeleton/skeleton.component';
 import { TagComponent, type TagDisplay, type TagSize, type TagVariant } from '../tag/tag.component';
 import { TableFilterComponent } from './table-filter.component';
+import {
+  downloadFile,
+  type TableExportCell,
+  type TableExportColumn,
+  toCsv,
+  toXlsx,
+} from './table-export';
+import { columnFormatter, columnTotal, type TableTotal, totalText } from './table-format';
 import {
   filterTest,
   isFilterEmpty,
@@ -76,6 +85,15 @@ type TableColumnBase = {
   compare?: (a: any, b: any) => number;
   // Button in its header to filter it, with the fields of its type. Not for the images
   filterable?: boolean;
+  // Under the column, for all the rows found: 'sum', 'average', 'min', 'max', 'count', or a function
+  // of the rows. [groupTotals] shows it under each group too
+  total?: TableTotal;
+  // false: always shown, not in the list of [columnChooser]
+  hideable?: boolean;
+  // false: not in the exported files
+  exportable?: boolean;
+  // What the exported files have instead of the value, e.g. for a custom cell
+  exportValue?: (row: any) => string | number | Date | null;
 };
 
 export type TableColumn = TableColumnBase &
@@ -160,6 +178,48 @@ export class TableExpandDirective {
   }
 }
 
+// Group of rows given to mTableGroup: let-value (what they share), let-label="label" (its text),
+// let-rows="rows" (all its rows, also the ones on other pages), let-count="count"
+export type TableGroupContext = { $implicit: any; label: string; rows: any[]; count: number };
+
+// Title of the groups of [groupBy], after their arrow:
+// <ng-template mTableGroup let-label="label" let-count="count">...</ng-template>
+@Directive({ selector: 'ng-template[mTableGroup]' })
+export class TableGroupDirective {
+  readonly template = inject<TemplateRef<TableGroupContext>>(TemplateRef);
+
+  static ngTemplateContextGuard(
+    _directive: TableGroupDirective,
+    context: unknown,
+  ): context is TableGroupContext {
+    return true;
+  }
+}
+
+// rows: every row found (default), the ones of the page, or the selected ones
+export type TableExportOptions = {
+  // Without its extension
+  filename?: string;
+  rows?: 'all' | 'page' | 'selected';
+  // Also the columns hidden by the user
+  hiddenColumns?: boolean;
+};
+
+// separator: ',' by default. ';' for the Excel of the countries that write 1,5
+export type TableCsvOptions = TableExportOptions & { separator?: string };
+export type TableExcelOptions = TableExportOptions & { sheetName?: string };
+
+// What [stateKey] keeps. order: fields of the columns. widths: px, by field
+export type TableState = {
+  sort: TableSort[];
+  filters: TableFilters;
+  rows: number;
+  hidden: string[];
+  collapsed: unknown[];
+  order: string[] | null;
+  widths: Record<string, number> | null;
+};
+
 // index: place of the row in the whole list
 export type TableRowClick = { row: any; index: number; event: Event };
 
@@ -193,6 +253,28 @@ type Row = {
   cells: Cell[];
   // Empty row of a first loading
   placeholder?: boolean;
+  // With [groupBy]: the group that starts with this row on the page, and the one that ends with it
+  starts?: Group;
+  ends?: Group;
+  // Its group is closed
+  hidden?: boolean;
+};
+
+type Group = {
+  key: unknown;
+  label: string;
+  items: { row: unknown; index: number }[];
+  context: TableGroupContext;
+};
+
+// The columns in a saved order. The new ones, not in it, go last
+const arrange = (columns: TableColumn[], order: string[] | null): TableColumn[] => {
+  if (!order) return columns;
+  const place = ({ field }: TableColumn) => {
+    const index = order.indexOf(field);
+    return index < 0 ? order.length : index;
+  };
+  return [...columns].sort((a, b) => place(a) - place(b));
 };
 
 // Place of a frozen column: distance to its side, and whether it borders the scrolling ones
@@ -221,6 +303,8 @@ const SCROLL_SPEED = 12;
 // Narrowest width of a resized column, and step of the arrows (px)
 const MIN_WIDTH = 56;
 const WIDTH_STEP = 10;
+// A column shown once the others have a fixed width
+const NEW_WIDTH = 150;
 // Speed of a column that grows at the end of the table, under a still pointer (px per frame)
 const GROW_SPEED = 4;
 // Widths of the handle, arrow and checkbox columns until they are measured
@@ -255,6 +339,7 @@ const QUERY_DELAY = 300;
   imports: [
     NgTemplateOutlet,
     UiTranslatePipe,
+    ButtonComponent,
     CheckboxComponent,
     EmptyComponent,
     PaginatorComponent,
@@ -275,6 +360,8 @@ export class TableComponent {
   // <m-table [cells]="{ stock: stockCell }" ... />
   // <ng-template #stockCell let-value let-row="row"><app-stock [value]="value" /></ng-template>
   readonly cells = input<TableCells>({});
+  // Columns with an asterisk after their title, by field. m-editable-table gives its required ones
+  readonly requiredFields = input<readonly string[]>([]);
   // Field identifying a row, so that its elements are kept when the data changes
   readonly rowKey = input('id');
   // Accessible name of the table
@@ -341,17 +428,44 @@ export class TableComponent {
   // scrolls when it gets too wide, and its last column takes the room left
   readonly resizableColumns = input(false, { transform: booleanAttribute });
   readonly columnResize = output<TableColumnResize>();
+  // Puts together the rows with the same value of this field, under a title that opens and closes them.
+  // The groups come in the order of their first row: [sort] moves them. Not with [virtualScroll]
+  readonly groupBy = input('');
+  // Values of the closed groups
+  readonly collapsedGroups = model<readonly unknown[]>([]);
+  // The [config] totals under each group too
+  readonly groupTotals = input(false, { transform: booleanAttribute });
+  // Totals of the whole list by field, when [data] only has a page of it
+  readonly totals = input<Record<string, unknown> | null>(null);
+  // Fields of the columns not shown
+  readonly hiddenColumns = model<readonly string[]>([]);
+  // Button above the table to pick the columns. See also openColumns()
+  readonly columnChooser = input(false, { transform: booleanAttribute });
+  // Keeps the sort, the filters, the rows per page, the closed groups, and the order, the widths and
+  // the choice of the columns in the browser, under this name. Another one for each table
+  readonly stateKey = input('');
+  // 'session': until the tab is closed
+  readonly stateStorage = input<'local' | 'session'>('local');
   // Locale of the numbers and dates (e.g. 'fr-TN'), the app's language by default
   readonly locale = input('');
 
   // [data] and [config], in the order given by the user
   private readonly orderedData = linkedSignal(() => this.data());
-  protected readonly columns = linkedSignal(() => this.config());
+  private readonly savedOrder = signal<string[] | null>(null);
+  private readonly savedWidths = signal<Record<string, number> | null>(null);
+  private readonly allColumns = linkedSignal(() => arrange(this.config(), this.savedOrder()));
+  // The ones shown, one at least
+  protected readonly columns = computed(() => {
+    const all = this.allColumns();
+    const shown = all.filter((column) => !this.isHidden(column));
+    return shown.length === all.length ? all : shown.length ? shown : all.slice(0, 1);
+  });
 
   private readonly injector = inject(Injector);
   private readonly language = inject(LanguageService);
   private readonly customCells = contentChildren(TableCellDirective);
   private readonly expand = contentChild(TableExpandDirective);
+  protected readonly groupTemplate = contentChild(TableGroupDirective);
   protected readonly details = computed(() => (this.virtualScroll() ? undefined : this.expand()));
   // Column of the handles
   protected readonly handles = computed(() => this.reorderableRows() && !this.virtualScroll());
@@ -429,6 +543,19 @@ export class TableComponent {
       this.reorderableColumns();
       untracked(() => this.drag.set(null));
     });
+    // Once in the browser: the server doesn't know the saved state
+    afterNextRender(() => this.restoreState());
+    effect(() => {
+      const state = this.state();
+      const key = this.stateKey();
+      if (!key || !this.restored()) return;
+      try {
+        this.storage()?.setItem(key, JSON.stringify(state));
+      } catch {
+        // Full, or forbidden by the browser: the table works without
+      }
+    });
+
     inject(DestroyRef).onDestroy(() => {
       this.destroyed = true;
       clearTimeout(this.queryTimer);
@@ -480,32 +607,10 @@ export class TableComponent {
 
   // One formatter per column (they are slow to create), null for the columns without
   private readonly formatters = computed(() => {
-    const locale = this.locale() || this.language.current();
-    return this.columns().map((column): ((value: any) => string) | null => {
-      switch (column.type) {
-        case 'number': {
-          const format = new Intl.NumberFormat(locale, column.format);
-          return (value) => (Number.isFinite(+value) ? format.format(+value) : '');
-        }
-        case 'currency': {
-          const format = new Intl.NumberFormat(locale, {
-            style: 'currency',
-            currency: column.currency,
-          });
-          return (value) => (Number.isFinite(+value) ? format.format(+value) : '');
-        }
-        case 'date': {
-          const format = new Intl.DateTimeFormat(locale, column.format ?? { dateStyle: 'medium' });
-          return (value) => {
-            const date = new Date(value);
-            return Number.isNaN(date.getTime()) ? '' : format.format(date);
-          };
-        }
-        default:
-          return null;
-      }
-    });
+    const locale = this.usedLocale();
+    return this.columns().map((column) => columnFormatter(column, locale));
   });
+  private readonly usedLocale = computed(() => this.locale() || this.language.current());
 
   private destroyed = false;
   private readonly translate = (key: string) => this.language.t(key);
@@ -516,7 +621,7 @@ export class TableComponent {
   // Filters that keep some rows out, with their column
   private readonly activeFilters = computed(() => {
     const filters = this.filters();
-    return this.columns().filter(({ field }) => !isFilterEmpty(filters[field]));
+    return this.allColumns().filter(({ field }) => !isFilterEmpty(filters[field]));
   });
 
   // Text of each row for [search]: what its cells show, and the numbers as they are.
@@ -543,7 +648,7 @@ export class TableComponent {
 
   // Rows that go through the search and the filters, in the order of the sort, with their place
   // in [data]
-  private readonly found = computed((): { row: unknown; index: number }[] => {
+  private readonly sorted = computed((): { row: unknown; index: number }[] => {
     let items = (this.orderedData() ?? []).map((row, index) => ({ row, index }));
     if (this.remote()) return items;
     const words = searchable(this.search()).split(/\s+/).filter(Boolean);
@@ -558,16 +663,255 @@ export class TableComponent {
     }
     const sort = this.sort();
     if (!sort.length) return items;
-    const locale = this.locale() || this.language.current();
-    return sortRows(items, sort, this.columns(), locale, this.translate);
+    return sortRows(items, sort, this.allColumns(), this.usedLocale(), this.translate);
   });
+
+  // By value, in the order of their first row. Null without [groupBy]
+  private readonly groups = computed((): Map<unknown, Group> | null => {
+    const field = this.virtualScroll() ? '' : this.groupBy();
+    if (!field) return null;
+    const column = this.allColumns().find((other) => other.field === field);
+    const format = column ? columnFormatter(column, this.usedLocale()) : null;
+    const groups = new Map<unknown, Group>();
+    for (const item of this.sorted()) {
+      const value = read(item.row, field) ?? null;
+      const key = this.groupKey(value);
+      let group = groups.get(key);
+      if (!group) {
+        const label = this.groupLabel(value, column, format);
+        const context = { $implicit: value, label, rows: [], count: 0 };
+        groups.set(key, (group = { key, label, items: [], context }));
+      }
+      group.items.push(item);
+      group.context.rows.push(item.row);
+      group.context.count++;
+    }
+    return groups;
+  });
+
+  // A date or a list is another object in each row: compared by its text
+  private groupKey(value: unknown): unknown {
+    if (value === '') return null;
+    return value instanceof Date ? value.toISOString() : Array.isArray(value) ? value.join() : value;
+  }
+
+  private groupLabel(
+    value: unknown,
+    column: TableColumn | undefined,
+    format: ((value: unknown) => string) | null,
+  ): string {
+    if (this.groupKey(value) === null) return this.translate('table.noGroup');
+    if (column?.type === 'tag') return tagLabels(value, column, this.translate).join(', ');
+    if (typeof value === 'boolean') return this.translate(value ? 'common.yes' : 'common.no');
+    return (format?.(value) || this.translate(String(value))) ?? '';
+  }
+
+  private readonly found = computed(() => {
+    const groups = this.groups();
+    return groups ? [...groups.values()].flatMap(({ items }) => items) : this.sorted();
+  });
+
+  protected isGroupOpen({ key }: Group): boolean {
+    return !this.collapsedGroups().includes(key);
+  }
+
+  protected toggleGroup(group: Group) {
+    const { key } = group;
+    const closed = this.collapsedGroups();
+    this.collapsedGroups.set(
+      this.isGroupOpen(group) ? [...closed, key] : closed.filter((other) => other !== key),
+    );
+  }
+
+  // ---- Totals
+
+  // Text of each column, null when none has a total
+  protected readonly footer = computed(() => {
+    const totals = this.totals();
+    const columns = this.columns();
+    if (!columns.some(({ total, field }) => total || totals?.[field] !== undefined)) return null;
+    return this.totalTexts(
+      this.found().map(({ row }) => row),
+      totals,
+    );
+  });
+
+  protected totalTexts(rows: unknown[], given: Record<string, unknown> | null = null): string[] {
+    const formatters = this.formatters();
+    return this.columns().map((column, i) => {
+      const value = given?.[column.field] ?? columnTotal(column, rows);
+      return totalText(column, value, formatters[i], this.usedLocale());
+    });
+  }
+
+  protected readonly showGroupTotals = computed(
+    () => this.groupTotals() && this.columns().some(({ total }) => total),
+  );
+
+  // ---- Choice of the columns
+
+  private isHidden({ field, hideable }: TableColumn): boolean {
+    return hideable !== false && this.hiddenColumns().includes(field);
+  }
+
+  protected readonly choices = computed(() => {
+    const shown = this.columns();
+    return this.allColumns()
+      .filter(({ hideable }) => hideable !== false)
+      .map((column) => {
+        const on = shown.includes(column);
+        return { column, shown: on, locked: on && shown.length === 1 };
+      });
+  });
+
+  // List of the columns to show, under the element of the event: for a button of the page
+  openColumns(event: Event) {
+    this.columnsPopover().toggle(event);
+  }
+
+  protected toggleColumn({ field }: TableColumn, shown: boolean) {
+    const others = this.hiddenColumns().filter((other) => other !== field);
+    this.hiddenColumns.set(shown ? others : [...others, field]);
+  }
+
+  // ---- Export
+
+  exportCsv({ separator, ...options }: TableCsvOptions = {}) {
+    const { columns, rows } = this.exported(options);
+    // The mark at the start tells Excel that the accents are in UTF-8
+    const text = `\ufeff${toCsv(columns, rows, separator)}`;
+    this.download(options, 'csv', text, 'text/csv;charset=utf-8');
+  }
+
+  // An .xlsx workbook: numbers and dates keep their type
+  exportExcel({ sheetName, ...options }: TableExcelOptions = {}) {
+    const { columns, rows } = this.exported(options);
+    this.download(
+      options,
+      'xlsx',
+      toXlsx(columns, rows, sheetName),
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    );
+  }
+
+  private download(options: TableExportOptions, extension: string, file: BlobPart, type: string) {
+    const name = options.filename || this.ariaLabel() || 'table';
+    const page = this.scroller().nativeElement.ownerDocument;
+    downloadFile(page, `${name.replace(/[\\/:*?"<>|]/g, ' ')}.${extension}`, file, type);
+  }
+
+  private exported({ rows = 'all', hiddenColumns }: TableExportOptions) {
+    const columns = (hiddenColumns ? this.allColumns() : this.columns()).filter(
+      ({ exportable }) => exportable !== false,
+    );
+    const selection = this.selection() ?? [];
+    const items: unknown[] =
+      rows === 'selected'
+        ? Array.isArray(selection)
+          ? selection
+          : [selection]
+        : (rows === 'page' ? this.page() : this.found()).map(({ row }) => row);
+    return {
+      columns: columns.map(
+        (column): TableExportColumn => ({
+          title: this.translate(column.title) || column.field,
+          currency: column.type === 'currency' ? column.currency : undefined,
+        }),
+      ),
+      rows: items.map((row) => columns.map((column) => this.exportedCell(row, column))),
+    };
+  }
+
+  private exportedCell(row: unknown, column: TableColumn): TableExportCell {
+    if (column.exportValue) return column.exportValue(row);
+    const value = read(row, column.field);
+    if (value === null || value === undefined || value === '') return null;
+    switch (column.type) {
+      case 'number':
+      case 'currency':
+        return Number.isFinite(Number(value)) ? Number(value) : String(value);
+      case 'date': {
+        const date = new Date(value as string);
+        return Number.isNaN(date.getTime()) ? String(value) : date;
+      }
+      case 'boolean':
+        return this.translate(value ? 'common.yes' : 'common.no');
+      case 'tag':
+        return tagLabels(value, column, this.translate).join(', ');
+      default:
+        return typeof value === 'number' || value instanceof Date ? value : String(value);
+    }
+  }
+
+  // ---- Saved state
+
+  private readonly restored = signal(false);
+  private initialState?: TableState;
+
+  private readonly state = computed((): TableState => ({
+    sort: this.sort(),
+    filters: this.filters(),
+    rows: this.rows(),
+    hidden: [...this.hiddenColumns()],
+    collapsed: [...this.collapsedGroups()],
+    order: this.savedOrder(),
+    widths:
+      this.resized() && this.sizes()
+        ? Object.fromEntries(this.allColumns().map((column) => [column.field, this.sizeOf(column)]))
+        : this.savedWidths(),
+  }));
+
+  private storage(): Storage | undefined {
+    const view = this.scroller().nativeElement.ownerDocument.defaultView;
+    return this.stateStorage() === 'session' ? view?.sessionStorage : view?.localStorage;
+  }
+
+  private restoreState() {
+    if (!this.stateKey()) return;
+    this.initialState = this.state();
+    try {
+      const saved = JSON.parse(this.storage()?.getItem(this.stateKey()) ?? 'null');
+      if (saved && typeof saved === 'object') this.applyState({ ...this.initialState, ...saved });
+    } catch {
+      // Not readable, or forbidden by the browser: starts without
+    }
+    this.restored.set(true);
+  }
+
+  private applyState(state: TableState) {
+    const asked = JSON.stringify([this.sort(), this.filters(), this.rows()]);
+    if (Array.isArray(state.sort)) this.sort.set(state.sort);
+    if (state.filters && typeof state.filters === 'object') this.filters.set(state.filters);
+    if (this.paginator() && state.rows > 0) this.rows.set(state.rows);
+    if (Array.isArray(state.hidden)) this.hiddenColumns.set(state.hidden);
+    if (Array.isArray(state.collapsed)) this.collapsedGroups.set(state.collapsed);
+    this.savedOrder.set(Array.isArray(state.order) ? state.order : null);
+    this.savedWidths.set(state.widths ?? null);
+    this.sizes.set(this.givenSizes());
+    this.resized.set(false);
+    // The page that the app loaded is not the one of this state
+    if (JSON.stringify([this.sort(), this.filters(), this.rows()]) !== asked) this.ask();
+  }
+
+  // Back to the sort, the filters and the columns that the page gives
+  resetState() {
+    if (!this.initialState) return;
+    this.first.set(0);
+    this.applyState({ ...this.initialState, order: null, widths: null });
+    this.allColumns.set(this.config());
+  }
 
   protected readonly filtering = computed(
     () => !!this.activeFilters().length || !!this.search().trim(),
   );
   // A row can't be put somewhere in an order that is not the one of [data]
   protected readonly canMoveRows = computed(
-    () => this.handles() && !this.loading() && !this.sort().length && !this.filtering(),
+    () =>
+      this.handles() &&
+      !this.loading() &&
+      !this.sort().length &&
+      !this.filtering() &&
+      !this.groups(),
   );
 
   protected sortOf(column: TableColumn): 'asc' | 'desc' | null {
@@ -601,7 +945,8 @@ export class TableComponent {
   protected readonly filterColumn = computed(() =>
     this.columns().find(({ field }) => field === this.filterField()),
   );
-  private readonly filterPopover = viewChild.required(PopoverComponent);
+  private readonly filterPopover = viewChild.required<PopoverComponent>('filterPopover');
+  private readonly columnsPopover = viewChild.required<PopoverComponent>('columnsPopover');
 
   protected canFilter(column: TableColumn): boolean {
     return !!column.filterable && column.type !== 'image';
@@ -717,13 +1062,24 @@ export class TableComponent {
     const formatters = this.formatters();
     const { start, end } = this.range();
     const before = this.pageStart() + start;
-    return this.page().slice(start, end).map(({ row, index }, i) => ({
-      row,
-      index,
-      position: before + i,
-      key: read(row, this.rowKey()) ?? index,
-      cells: columns.map((column, i) => this.cell(row, column, formatters[i])),
-    }));
+    const groups = this.groups();
+    const groupOf = (item: { row: unknown } | undefined) =>
+      item && groups?.get(this.groupKey(read(item.row, this.groupBy()) ?? null));
+    return this.page().slice(start, end).map((item, i, page) => {
+      const { row, index } = item;
+      const group = groupOf(item);
+      return {
+        row,
+        index,
+        position: before + i,
+        key: read(row, this.rowKey()) ?? index,
+        cells: columns.map((column, i) => this.cell(row, column, formatters[i])),
+        // Again at the top of the next page
+        starts: group && groupOf(page[i - 1]) !== group ? group : undefined,
+        ends: group?.items.at(-1) === item ? group : undefined,
+        hidden: !!group && !this.isGroupOpen(group),
+      };
+    });
   });
 
   // While loading, the rows stay even if [data] is emptied
@@ -770,14 +1126,11 @@ export class TableComponent {
     return { width: `${Math.round(40 + random(row, index) * 40)}px` };
   }
 
-  // With the ones of the handles, of the arrows, and of the checkboxes or radios
-  protected readonly columnCount = computed(
-    () =>
-      this.columns().length +
-      (this.handles() ? 1 : 0) +
-      (this.details() ? 1 : 0) +
-      (this.selectionMode() ? 1 : 0),
+  // The ones of the handles, of the arrows, and of the checkboxes or radios
+  protected readonly toolCount = computed(
+    () => (this.handles() ? 1 : 0) + (this.details() ? 1 : 0) + (this.selectionMode() ? 1 : 0),
   );
+  protected readonly columnCount = computed(() => this.columns().length + this.toolCount());
 
   protected readonly pressable = computed(() => this.clickable() || !!this.selectionMode());
 
@@ -862,16 +1215,29 @@ export class TableComponent {
         .map(({ field, width }) => `${field}:${width ?? ''}`)
         .sort()
         .join('|'),
-    computation: () => {
-      const columns = untracked(this.config);
-      // Widths kept from (columnResize)
-      return columns.length && columns.every(({ width }) => /^[\d.]+px$/.test(width ?? ''))
-        ? Object.fromEntries(columns.map(({ field, width }) => [field, parseFloat(width!)]))
-        : null;
-    },
+    computation: () => untracked(() => this.givenSizes()),
   });
   // They come from [virtualScroll], not from the user
   private autoSized = false;
+  // They come from the user
+  private readonly resized = signal(false);
+
+  // The ones of [stateKey], unless the columns are not the same any more, or of [config]
+  private givenSizes(): Record<string, number> | null {
+    const saved = this.savedWidths();
+    const columns = this.config();
+    if (saved && columns.every(({ field }) => Number(saved[field]) > 0)) return saved;
+    // Widths kept from (columnResize)
+    return columns.length && columns.every(({ width }) => /^[\d.]+px$/.test(width ?? ''))
+      ? Object.fromEntries(columns.map(({ field, width }) => [field, parseFloat(width!)]))
+      : null;
+  }
+
+  // One shown after the others were resized has no size yet
+  private sizeOf({ field, width }: TableColumn): number {
+    const size = this.sizes()?.[field];
+    return size ?? (/^[\d.]+px$/.test(width ?? '') ? parseFloat(width!) : NEW_WIDTH);
+  }
   private readonly toolWidths = signal<Record<string, number>>({});
   // Index of the column being resized
   protected readonly resizing = signal<number | null>(null);
@@ -898,14 +1264,14 @@ export class TableComponent {
       this.selectionMode() && 'selection',
     ].filter((name) => !!name) as string[];
     return Math.floor(
-      this.columns().reduce((sum, { field }) => sum + (sizes[field] ?? MIN_WIDTH), 0) +
+      this.columns().reduce((sum, column) => sum + this.sizeOf(column), 0) +
         tools.reduce((sum, name) => sum + this.toolWidth(name)!, 0),
     );
   });
 
   protected widthOf(column: TableColumn, index: number): string | null {
     if (!this.fixed()) return column.width ?? null;
-    return index === this.filler() ? null : `${this.sizes()?.[column.field] ?? MIN_WIDTH}px`;
+    return index === this.filler() ? null : `${this.sizeOf(column)}px`;
   }
 
   protected toolWidth(name: string): number | null {
@@ -937,6 +1303,7 @@ export class TableComponent {
 
   private resizeTo(field: string, width: number) {
     this.autoSized = false;
+    this.resized.set(true);
     this.sizes.update((sizes) => ({ ...sizes, [field]: Math.max(MIN_WIDTH, Math.round(width)) }));
   }
 
@@ -945,9 +1312,9 @@ export class TableComponent {
     this.columnResize.emit({
       field,
       width: sizes[field],
-      columns: this.columns().map((column) => ({
+      columns: this.allColumns().map((column) => ({
         ...column,
-        width: `${Math.round(sizes[column.field] * 100) / 100}px`,
+        width: `${Math.round(this.sizeOf(column) * 100) / 100}px`,
       })),
     });
   }
@@ -1320,9 +1687,14 @@ export class TableComponent {
       this.orderedData.set(data);
       this.rowReorder.emit({ dragIndex, dropIndex: position, data: [...data] });
     } else {
-      const columns = moveItem(this.columns(), from, to);
-      this.columns.set(columns);
-      this.columnReorder.emit({ dragIndex: from, dropIndex: to, columns: [...columns] });
+      // Their places with the hidden ones
+      const all = this.allColumns();
+      const dragIndex = all.indexOf(this.columns()[from]);
+      const dropIndex = all.indexOf(this.columns()[to]);
+      const columns = moveItem(all, dragIndex, dropIndex);
+      if (this.stateKey()) this.savedOrder.set(columns.map(({ field }) => field));
+      this.allColumns.set(columns);
+      this.columnReorder.emit({ dragIndex, dropIndex, columns: [...columns] });
     }
     const column = this.columns()[to];
     this.lastMoved.set({

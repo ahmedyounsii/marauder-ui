@@ -1,4 +1,5 @@
 import { create } from 'storybook/theming/create';
+import { applyPrimary, parsePrimary } from '../src/app/themes/brand-color';
 import { DEFAULT_PRIMARY_COLOR, DEFAULT_SURFACE_COLOR } from '../src/app/themes/palettes';
 
 // Storybook theme built from the --m-* tokens of themes/colors.scss, for the globals picked in the
@@ -12,7 +13,7 @@ export const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 export function createTheme({ mode, primary, surface }: Globals) {
   const dark = mode === 'system' ? systemDark.matches : mode === 'dark';
   root.classList.toggle('m-dark', dark);
-  root.setAttribute('data-primary', primary ?? DEFAULT_PRIMARY_COLOR);
+  applyPrimary(document, parsePrimary(primary) ?? DEFAULT_PRIMARY_COLOR);
   root.setAttribute('data-surface', surface ?? DEFAULT_SURFACE_COLOR);
 
   const styles = getComputedStyle(root);

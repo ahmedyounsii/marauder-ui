@@ -103,3 +103,30 @@ export const CustomNode: Story = {
       </m-tree>`,
   }),
 };
+
+/** `filter` keeps the nodes found, with their parents. */
+export const Filter: Story = {
+  args: { selectionMode: 'checkbox', selection: [], expandedKeys: [] },
+  render: (args) => ({
+    props: { ...args, nodes: NODES },
+    template: `
+      <m-tree filter style="max-width:320px" ariaLabel="Catalog" [nodes]="nodes" [selectionMode]="selectionMode"
+        [(selection)]="selection" [(expandedKeys)]="expandedKeys" />`,
+  }),
+};
+
+/** `reorderable`: by drag and drop, or with Alt and the arrows. `canDrop` says no to some places. */
+export const Reorderable: Story = {
+  args: { selectionMode: 'single', expandedKeys: ['clothes', 'accessories'] },
+  render: (args) => ({
+    props: {
+      ...args,
+      nodes: NODES,
+      // Only in the folders
+      canDrop: (_: TreeNode, parent: TreeNode | null) => !parent || !!parent.children,
+    },
+    template: `
+      <m-tree reorderable style="max-width:320px" ariaLabel="Catalog" [(nodes)]="nodes" [canDrop]="canDrop"
+        [(expandedKeys)]="expandedKeys" />`,
+  }),
+};

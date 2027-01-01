@@ -1,0 +1,162 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-image-viewer overrides them.
+// Dark in both modes: the image is what shows
+:where(:host) {
+  --m-image-viewer-background: rgba(0, 0, 0, 0.88);
+  --m-image-viewer-color: #fff;
+  --m-image-viewer-button-size: 40px;
+  --m-image-viewer-button-background: rgba(0, 0, 0, 0.5);
+  --m-image-viewer-button-hover-background: rgba(255, 255, 255, 0.2);
+  --m-image-viewer-icon-size: 18px;
+  --m-image-viewer-padding: 64px;
+}
+
+:host {
+  display: contents;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  background: var(--m-image-viewer-background);
+  color: var(--m-image-viewer-color);
+
+  &[open] {
+    animation: viewer-in 0.15s ease-out;
+  }
+
+  &::backdrop {
+    background: none;
+  }
+}
+
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+  // The clicks between the buttons are for what is under
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.count {
+  flex: 1;
+  padding-inline-start: 8px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+a {
+  display: inline-grid;
+  place-items: center;
+  width: var(--m-image-viewer-button-size);
+  height: var(--m-image-viewer-button-size);
+  border: none;
+  border-radius: 50%;
+  background: var(--m-image-viewer-button-background);
+  color: inherit;
+  text-decoration: none;
+
+  i {
+    font-size: var(--m-image-viewer-icon-size);
+  }
+
+  &:hover:not([aria-disabled='true']) {
+    background: var(--m-image-viewer-button-hover-background);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-image-viewer-color);
+    outline-offset: -2px;
+  }
+
+  &[aria-disabled='true'] {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: var(--m-image-viewer-padding);
+}
+
+img {
+  max-width: 100%;
+  max-height: calc(100dvh - 2 * var(--m-image-viewer-padding));
+  object-fit: contain;
+  transition: transform 0.15s;
+  user-select: none;
+
+  &.zoomed {
+    // The finger moves the image
+    touch-action: none;
+    cursor: grab;
+    transition: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  &.previous {
+    inset-inline-start: 12px;
+  }
+
+  &.next {
+    inset-inline-end: 12px;
+  }
+
+  :host-context([dir='rtl']) & i {
+    transform: scaleX(-1);
+  }
+}
+
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 16px 64px;
+  text-align: center;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open] {
+    animation: none;
+  }
+
+  img {
+    transition: none;
+  }
+}

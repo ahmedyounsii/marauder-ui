@@ -4,6 +4,36 @@ What changes for the apps that use `marauder-ui`. The versions follow [Semantic 
 
 ## Unreleased
 
+### Breaking
+
+- `ThemeService.primary()` is a `ThemePrimary`: a `PrimaryColor`, or the brand color of the app. Only the types of an app that stores it as a `PrimaryColor` change.
+
+### Added
+
+- Brand color: `provideUi({ theme: { primary: '#7c3aed' } })` and `ThemeService.setPrimary('#7c3aed')` make every shade from one color, or take your own shades. `theme` also sets the default `surface` and `mode`.
+- The documentation lists the CSS variables of every component, with a search.
+- Editable table: an asterisk in the header of the required columns.
+- Table: `requiredFields` puts that asterisk on the columns given, and `--m-table-required-color` sets its color.
+- New components:
+  - Forms: `m-tree-select`, `m-cascade-select` and `m-input-chips`.
+  - Data: `m-tree-table`, `m-image`, `m-image-viewer` and `m-gallery`.
+  - Navigation and actions: `m-command-palette` and `m-speed-dial`.
+- Table and editable table:
+  - `exportCsv()` and `exportExcel()` download the rows, without another library.
+  - `groupBy` puts the rows together, with `[(collapsedGroups)]` and `mTableGroup` for their title.
+  - `total` in a column adds it up at the bottom, and `groupTotals` under each group.
+  - `columnChooser` and `[(hiddenColumns)]` show and hide the columns.
+  - `stateKey` keeps the sort, the filters, the rows per page and the columns after a reload.
+- Select: `optionGroup` groups the options, and `virtualScroll` is for the long lists.
+- Tree: `filter` searches in the nodes, and `reorderable` moves them by drag and drop or with Alt and the arrows.
+- Datepicker: `showTime` adds the time to the date, and `multiple` picks several dates.
+- File upload: `url` or `uploader` sends the files, with their progress, a cancel and a retry.
+- Dynamic form: `hideRequiredError` leaves the message of an empty required field to the screen readers.
+
+### Changed
+
+- Editable table: an empty required field turns red, without the message under it.
+
 ## 0.2.0 - 2026-12-31
 
 ### Breaking

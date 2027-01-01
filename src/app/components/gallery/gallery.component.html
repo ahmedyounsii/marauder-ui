@@ -1,0 +1,94 @@
+@if (layout() === 'grid') {
+  <ul class="tiles" [attr.aria-label]="ariaLabel() | mTranslate">
+    @for (image of images(); track $index; let i = $index) {
+      <li>
+        @if (preview()) {
+          <button
+            type="button"
+            class="tile"
+            aria-haspopup="dialog"
+            [attr.aria-label]="('image.open' | mTranslate) + ': ' + image.alt"
+            (click)="openAt(i)"
+          >
+            <img [src]="image.thumbnail || image.src" alt="" loading="lazy" />
+          </button>
+        } @else {
+          <span class="tile">
+            <img [src]="image.thumbnail || image.src" [alt]="image.alt" loading="lazy" />
+          </span>
+        }
+      </li>
+    }
+  </ul>
+} @else if (current(); as image) {
+  <div class="main" role="group" [attr.aria-label]="ariaLabel() | mTranslate">
+    <img class="image" [src]="image.src" [alt]="image.alt" />
+    @if (preview()) {
+      <button
+        type="button"
+        class="enlarge"
+        aria-haspopup="dialog"
+        [attr.aria-label]="('image.open' | mTranslate) + ': ' + image.alt"
+        (click)="openAt(place())"
+      ></button>
+    }
+    @if (images().length > 1) {
+      <button
+        type="button"
+        class="nav previous"
+        [attr.aria-label]="'image.previous' | mTranslate"
+        (click)="go(-1)"
+      >
+        <i class="mi mi-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        class="nav next"
+        [attr.aria-label]="'image.next' | mTranslate"
+        (click)="go(1)"
+      >
+        <i class="mi mi-chevron-right" aria-hidden="true"></i>
+      </button>
+    }
+    @if (image.caption) {
+      <p class="caption">{{ image.caption }}</p>
+    }
+    <span class="visually-hidden" aria-live="polite">{{
+      'image.thumbnail' | mTranslate: { index: place() + 1, total: images().length }
+    }}</span>
+  </div>
+  @if (thumbnails() !== 'none' && images().length > 1) {
+    <div
+      class="thumbs"
+      role="group"
+      [attr.aria-label]="ariaLabel() | mTranslate"
+      (keydown)="onKeydown($event)"
+    >
+      @for (other of images(); track $index; let i = $index) {
+        <button
+          type="button"
+          class="thumb"
+          [class.current]="i === place()"
+          [attr.tabindex]="i === place() ? 0 : -1"
+          [attr.aria-current]="i === place() || null"
+          [attr.aria-label]="
+            ('image.thumbnail' | mTranslate: { index: i + 1, total: images().length }) +
+            ', ' +
+            other.alt
+          "
+          (click)="pick(i)"
+        >
+          <img [src]="other.thumbnail || other.src" alt="" loading="lazy" />
+        </button>
+      }
+    </div>
+  }
+}
+@if (preview()) {
+  <m-image-viewer
+    [(open)]="opened"
+    [(index)]="index"
+    [images]="images()"
+    [downloadable]="downloadable()"
+  />
+}

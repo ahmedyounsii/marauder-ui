@@ -587,3 +587,43 @@ export const VirtualScroll: Story = {
         [loading]="loading" [locale]="locale" />`,
   }),
 };
+
+/** `groupBy` puts the rows together, `total` in a column adds them up, and `groupTotals` does it for each group. */
+export const GroupsAndTotals: Story = {
+  args: {
+    config: SORTABLE.map((c) => (c.field === 'total' ? { ...c, total: 'sum' } : c)),
+    data: MANY_ORDERS.slice(0, 12),
+  },
+  render: (args) => ({
+    props: args,
+    template: `
+      <m-table [config]="config" [data]="data" groupBy="status" groupTotals [ariaLabel]="ariaLabel"
+        [striped]="striped" [loading]="loading" [locale]="locale" />`,
+  }),
+};
+
+/** `exportCsv()` and `exportExcel()` download the rows found, in their order, with the columns shown. */
+export const Export: Story = {
+  args: { config: SORTABLE, data: MANY_ORDERS },
+  render: (args) => ({
+    props: args,
+    template: `
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <m-button size="sm" severity="secondary" variant="outlined" icon="mi mi-download-1" (click)="table.exportExcel({ filename: 'orders' })">Excel</m-button>
+        <m-button size="sm" severity="secondary" variant="outlined" icon="mi mi-download-1" (click)="table.exportCsv({ filename: 'orders' })">CSV</m-button>
+      </div>
+      <m-table #table [config]="config" [data]="data" paginator [rows]="5" [ariaLabel]="ariaLabel" [locale]="locale" />`,
+  }),
+};
+
+/** `columnChooser` picks the columns. With `stateKey`, the sort, the filters and the columns are still there after a reload. */
+export const ColumnsAndSavedState: Story = {
+  args: { config: SORTABLE, data: MANY_ORDERS },
+  render: (args) => ({
+    props: args,
+    template: `
+      <m-button size="sm" severity="secondary" variant="text" (click)="table.resetState()" style="margin-bottom:12px">Reset</m-button>
+      <m-table #table [config]="config" [data]="data" paginator [rows]="5" columnChooser stateKey="story-orders"
+        reorderableColumns resizableColumns [ariaLabel]="ariaLabel" [locale]="locale" />`,
+  }),
+};

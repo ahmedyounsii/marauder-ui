@@ -45,7 +45,10 @@ import {
   type TableColumnReorder,
   type TableColumnResize,
   TableComponent,
+  type TableCsvOptions,
+  type TableExcelOptions,
   TableExpandDirective,
+  TableGroupDirective,
   type TablePaginator,
   type TableRowClick,
   type TableRowReorder,
@@ -172,11 +175,21 @@ export class EditableTableComponent {
   readonly resizableColumns = input(false, { transform: booleanAttribute });
   readonly columnResize = output<TableColumnResize>();
   readonly locale = input('');
+  readonly groupBy = input('');
+  readonly collapsedGroups = model<readonly unknown[]>([]);
+  readonly groupTotals = input(false, { transform: booleanAttribute });
+  readonly totals = input<Record<string, unknown> | null>(null);
+  readonly hiddenColumns = model<readonly string[]>([]);
+  readonly columnChooser = input(false, { transform: booleanAttribute });
+  readonly stateKey = input('');
+  readonly stateStorage = input<'local' | 'session'>('local');
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
   private readonly customCells = contentChildren(TableCellDirective);
   protected readonly expand = contentChild(TableExpandDirective);
+  protected readonly groupTemplate = contentChild(TableGroupDirective);
+  private readonly table = viewChild.required(TableComponent);
   private readonly forms = viewChildren(DynamicFormComponent);
   private readonly cellTemplate = viewChild.required<TemplateRef<unknown>>('cell');
   private readonly actionsTemplate = viewChild.required<TemplateRef<unknown>>('actions');
@@ -191,9 +204,32 @@ export class EditableTableComponent {
     if (this.editMode() !== 'row') return columns;
     return [
       ...columns,
-      { field: ACTIONS, title: 'table.actions', frozen: 'right', width: this.actionsWidth },
+      {
+        field: ACTIONS,
+        title: 'table.actions',
+        frozen: 'right',
+        width: this.actionsWidth,
+        hideable: false,
+        exportable: false,
+      },
     ];
   });
+
+  // Asterisk in the header. With a condition, while a row being edited meets it
+  protected readonly requiredFields = computed((): string[] =>
+    this.config()
+      .filter(({ editor, field }) => {
+        if (!editor || editor === true || !editor.required || editor.disabled === true) return false;
+        const { required } = editor;
+        if (required === true) return true;
+        return [...this.drafts().values()].some((draft) => {
+          if (draft.field !== null && draft.field !== field) return false;
+          const row = draft.current() as DynamicFormValue;
+          return checkFormCondition(required, { [nameOf(field)]: read(row, field) }, row);
+        });
+      })
+      .map(({ field }) => field),
+  );
 
   // Custom cells of the app
   protected readonly displays = computed(
@@ -253,6 +289,23 @@ export class EditableTableComponent {
   }
 
   private pressedOutside = false;
+
+  // The same as m-table
+  exportCsv(options?: TableCsvOptions) {
+    this.table().exportCsv(options);
+  }
+
+  exportExcel(options?: TableExcelOptions) {
+    this.table().exportExcel(options);
+  }
+
+  openColumns(event: Event) {
+    this.table().openColumns(event);
+  }
+
+  resetState() {
+    this.table().resetState();
+  }
 
   // Edits a row, e.g. one just added to [data], or one of its cells with [editMode] 'cell' (the
   // first one by default)

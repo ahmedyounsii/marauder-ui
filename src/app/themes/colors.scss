@@ -1066,6 +1066,7 @@
 
   /* 0 is the palette's own 0 shade (lighter than 50 in light mode, darker in dark mode), not a fixed white */
   --m-surface-0: var(--m-surface-palette-0);
+
   --m-surface-50: var(--m-surface-palette-50);
   --m-surface-100: var(--m-surface-palette-100);
   --m-surface-200: var(--m-surface-palette-200);

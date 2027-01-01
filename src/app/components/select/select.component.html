@@ -86,23 +86,35 @@
   }
   <ul
     class="list p-1"
-    [class.lazy]="lazy()"
+    [class.lazy]="lazy() || virtualScroll()"
+    [class.virtual]="virtualScroll()"
+    [style.--option-height.px]="virtualScroll() ? optionHeight() : null"
     role="listbox"
     [id]="listId"
     [attr.aria-multiselectable]="multiple() || null"
     [attr.aria-label]="ariaLabel() || placeholder() || null"
     (scroll)="onScroll($event)"
   >
-    @for (option of drawnOptions(); track $index; let i = $index) {
+    @if (gaps().top) {
+      <li role="presentation" class="gap" [style.height.px]="gaps().top"></li>
+    }
+    @for (line of shownLines(); track 'option' in line ? line.index : line.id) {
+      @if ('group' in line) {
+        <!-- Read with each of its options -->
+        <li class="group" role="presentation" [id]="line.id">{{ line.group | mTranslate }}</li>
+      } @else {
+      @let option = line.option;
+      @let i = line.index;
       <li
         role="option"
+        [attr.aria-describedby]="line.groupId"
         class="option"
         [id]="optionId(i)"
         [class.active]="i === active()"
         [class.selected]="isSelected(option)"
         [attr.aria-selected]="isSelected(option)"
-        [attr.aria-setsize]="lazy() ? visibleOptions().length : null"
-        [attr.aria-posinset]="lazy() ? i + 1 : null"
+        [attr.aria-setsize]="lazy() || virtualScroll() ? visibleOptions().length : null"
+        [attr.aria-posinset]="lazy() || virtualScroll() ? i + 1 : null"
         (mousedown)="$event.preventDefault()"
         (mousemove)="active.set(i)"
         (click)="select(option)"
@@ -128,8 +140,12 @@
           <i class="mi mi-tick selected-mark" aria-hidden="true"></i>
         }
       </li>
+      }
     } @empty {
       <li class="empty" role="presentation">{{ 'common.noResults' | mTranslate }}</li>
+    }
+    @if (gaps().bottom) {
+      <li role="presentation" class="gap" [style.height.px]="gaps().bottom"></li>
     }
   </ul>
 </m-popover>

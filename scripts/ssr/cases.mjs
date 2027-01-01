@@ -15,7 +15,7 @@ const OPTIONS = [
 ];
 const COLUMNS = [
   { field: 'name', title: 'Name', sortable: true, filterable: true, editor: true },
-  { field: 'price', title: 'Price', type: 'currency', currency: 'EUR', editor: true },
+  { field: 'price', title: 'Price', type: 'currency', currency: 'EUR', editor: true, total: 'sum' },
   { field: 'day', title: 'Day', type: 'date', filterable: true },
   { field: 'paid', title: 'Paid', type: 'boolean' },
   { field: 'state', title: 'State', type: 'tag', tags: { new: { label: 'New' } } },
@@ -41,6 +41,11 @@ const FIELDS = [
     label: type,
     options: ['One', 'Two'],
   })),
+];
+
+const IMAGES = [
+  { src: '/one.jpg', alt: 'One', caption: 'First' },
+  { src: '/two.jpg', alt: 'Two' },
 ];
 
 const one = (template, props = {}) => [{ template, props }];
@@ -73,7 +78,13 @@ export const CASES = {
   CarouselComponent: one(
     '<m-carousel ariaLabel="News" [numVisible]="2" [autoplay]="3000" loop><m-carousel-item>1</m-carousel-item><m-carousel-item>2</m-carousel-item><m-carousel-item>3</m-carousel-item></m-carousel>',
   ),
+  CascadeSelectComponent: one('<m-cascade-select [options]="options" value="b" showClear />', {
+    options: [{ value: 'a', label: 'A', children: [{ value: 'b', label: 'B' }] }],
+  }),
   ColorPickerComponent: one('<m-color-picker value="#1e90ff" alpha showClear />'),
+  CommandPaletteComponent: one('<m-command-palette [items]="items" [open]="true" />', {
+    items: [{ label: 'Orders', group: 'Pages', shortcut: 'Ctrl+O' }, { label: 'Export' }],
+  }),
   ConfirmDialogComponent: [
     {
       template: '<m-confirm-dialog />',
@@ -85,7 +96,7 @@ export const CASES = {
   CurrencyComponent: one('<m-currency code="TND" showCode />'),
   CurrencySelectComponent: one('<m-currency-select value="TND" />'),
   DatepickerComponent: one(
-    '<m-datepicker value="2026-12-31" /><m-datepicker range min="2026-12-01" />',
+    '<m-datepicker value="2026-12-31" /><m-datepicker range min="2026-12-01" /><m-datepicker showTime value="2026-12-31T14:30" /><m-datepicker multiple />',
   ),
   DialogComponent: one(
     '<m-dialog header="Title" [open]="true"><p>Content</p><p dialogFooter>Footer</p></m-dialog>',
@@ -97,8 +108,18 @@ export const CASES = {
     { columns: COLUMNS, rows: ROWS },
   ),
   EmptyComponent: one('<m-empty title="Nothing" description="Yet" buttonLabel="Add" />'),
+  FileUploadComponent: one('<m-file-upload multiple url="/files" />'),
+  GalleryComponent: one(
+    '<m-gallery [images]="images" /><m-gallery [images]="images" layout="grid" />',
+    { images: IMAGES },
+  ),
   HeaderNavComponent: one('<m-header-nav [items]="items" active="Home" />', { items: LINKS }),
   IconComponent: one('<m-icon icon="mi mi-tick" severity="success" />'),
+  ImageComponent: one('<m-image src="/one.jpg" alt="One" caption="First" preview />'),
+  ImageViewerComponent: one('<m-image-viewer [images]="images" [open]="true" />', {
+    images: IMAGES,
+  }),
+  InputChipsComponent: one('<m-input-chips [value]="[\'one\', \'two\']" ariaLabel="Tags" />'),
   InputMaskComponent: one('<m-input-mask mask="99/99/9999" value="31/12/2026" />'),
   InputNumberComponent: one('<m-input-number prefix="$" showArrows [min]="0" />'),
   LoaderMaskComponent: [
@@ -138,13 +159,16 @@ export const CASES = {
     options: OPTIONS,
   }),
   SelectComponent: one(
-    '<m-select [options]="options" optionLabel="label" optionValue="value" filter /><m-select multiple [options]="options" optionLabel="label" />',
+    '<m-select [options]="options" optionLabel="label" optionValue="value" filter /><m-select multiple [options]="options" optionLabel="label" /><m-select virtualScroll optionGroup="value" [options]="options" optionLabel="label" />',
     { options: OPTIONS },
   ),
   SidebarComponent: one(
     '<m-sidebar [items]="items" showSearch iconTile /><m-sidebar [items]="items" collapsed />',
     { items: LINKS },
   ),
+  SpeedDialComponent: one('<m-speed-dial [items]="items" [open]="true" />', {
+    items: [{ label: 'Add', icon: 'mi mi-add' }],
+  }),
   SplitterComponent: one(
     '<m-splitter><m-splitter-panel [size]="30">A</m-splitter-panel><m-splitter-panel>B</m-splitter-panel></m-splitter>',
   ),
@@ -154,9 +178,15 @@ export const CASES = {
   TableComponent: one(
     `<m-table [config]="columns" [data]="rows" paginator selectionMode="multiple" resizableColumns reorderableRows reorderableColumns />
      <m-table [config]="columns" [data]="rows" scrollHeight="200px" virtualScroll />
+     <m-table [config]="columns" [data]="rows" groupBy="state" groupTotals [totals]="{ price: 90 }" columnChooser stateKey="ssr" />
      <m-table [config]="columns" [data]="[]" loading />`,
     { columns: COLUMNS, rows: ROWS },
   ),
+  ThemePanelComponent: [
+    { template: '<m-theme-panel />', theme: { primary: '#7c3aed', mode: 'dark' } },
+    { template: '<m-theme-panel />' },
+    { template: '<m-theme-panel />', theme: { primary: '#0ea5e9', surface: 'slate' } },
+  ],
   TimelineComponent: one('<m-timeline [items]="items" align="alternate" />', {
     items: [{ title: 'Ordered', date: 'Monday' }, { title: 'Sent' }],
   }),
@@ -169,8 +199,19 @@ export const CASES = {
     },
   ],
   TooltipComponent: one('<m-button mTooltip="Help">Hover</m-button><m-tooltip content="Help" />'),
+  TreeSelectComponent: one(
+    '<m-tree-select [nodes]="nodes" value="b" /><m-tree-select [nodes]="nodes" selectionMode="checkbox" [value]="[\'c\']" filter />',
+    { nodes: TREE },
+  ),
+  TreeTableComponent: one(
+    '<m-tree-table [config]="columns" [nodes]="nodes" [expandedKeys]="[\'a\']" selectionMode="checkbox" />',
+    {
+      columns: COLUMNS,
+      nodes: [{ key: 'a', data: ROWS[0], children: [{ key: 'b', data: ROWS[1] }] }],
+    },
+  ),
   TreeComponent: one(
-    '<m-tree [nodes]="nodes" [expandedKeys]="[\'a\']" selectionMode="checkbox" />',
+    '<m-tree [nodes]="nodes" [expandedKeys]="[\'a\']" selectionMode="checkbox" filter reorderable />',
     {
       nodes: TREE,
     },
