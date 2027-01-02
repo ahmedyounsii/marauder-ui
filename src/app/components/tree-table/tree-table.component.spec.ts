@@ -88,6 +88,16 @@ describe('TreeTableComponent', () => {
     expect(host.opened).toEqual(['docs', 'cloud']);
   });
 
+  it('follows keys pressed faster than it renders', async () => {
+    await render(HostComponent);
+    const documents = row('Documents');
+    documents.focus();
+    for (let i = 0; i < 2; i++) {
+      documents.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    }
+    await expect.poll(() => document.activeElement?.textContent).toContain('Budget');
+  });
+
   it('keeps the rows found with their parents', async () => {
     const { componentInstance: host } = await render(HostComponent);
     host.search.set('budg');

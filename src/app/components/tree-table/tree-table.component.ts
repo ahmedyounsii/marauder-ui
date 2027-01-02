@@ -292,11 +292,14 @@ export class TreeTableComponent {
     this.nodeSelect.emit(node);
   }
 
-  protected onKeydown(event: KeyboardEvent, row: Row) {
+  protected onKeydown(event: KeyboardEvent, { node: { key } }: Row) {
     // Not from what is inside the row
     if (event.target !== event.currentTarget || event.altKey) return;
     const rows = this.rows();
-    const index = rows.indexOf(row);
+    // By key: the row of the template is an old one when a key comes before the next render
+    const index = rows.findIndex(({ node }) => node.key === key);
+    const row = rows[index];
+    if (!row) return;
     const rtl = getComputedStyle(this.host.nativeElement).direction === 'rtl';
     let target: Row | null | undefined;
     switch (event.key) {
@@ -332,8 +335,7 @@ export class TreeTableComponent {
     }
     event.preventDefault();
     if (!target) return;
-    const { key } = target.node;
-    this.focusedKey.set(key);
+    this.focusedKey.set(target.node.key);
     afterNextRender(
       () => this.host.nativeElement.querySelector<HTMLElement>('tbody tr[tabindex="0"]')?.focus(),
       { injector: this.injector },
