@@ -60,7 +60,8 @@ The Storybook toolbar switches light / dark mode, the primary and surface palett
 | Overlays    | Dialog, ConfirmDialog, Drawer, BottomDrawer, Popover, Menu (submenus and right click), Tooltip, Toast, LoaderMask |
 | Feedback    | Message, Empty, Skeleton, ProgressBar |
 | Navigation  | Breadcrumb, Stepper, Sidebar, HeaderNav, CommandPalette |
-| Display     | Table, EditableTable, TreeTable, Paginator, NavTabs, Accordion, Panel, Card, Carousel, Image, Gallery, Tree, Organization, Timeline, PickList, Splitter, Divider, MeterGroup, Tag, Badge, Avatar, Icon, Country, Currency |
+| Charts      | BarChart, LineChart, PieChart |
+| Display     | ScreenDisplay, Table, EditableTable, TreeTable, Paginator, NavTabs, Accordion, Panel, Card, Carousel, Image, Gallery, Tree, Organization, Timeline, PickList, Splitter, Divider, MeterGroup, Tag, Badge, Avatar, Icon, Country, Currency |
 
 Files keep the same paths as in the original app (`src/app/components`, `src/app/shared/ui`, `src/app/themes`), so a component can be compared or copied between the two projects. Each story sits next to its component (`*.stories.ts`).
 

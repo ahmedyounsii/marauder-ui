@@ -295,5 +295,40 @@
     "next": "Image suivante",
     "thumbnail": "Image {{index}} sur {{total}}",
     "gallery": "Galerie"
+  },
+  "chart": {
+    "empty": "Aucune donnée",
+    "label": "Graphique",
+    "category": "Catégorie",
+    "value": "Valeur",
+    "share": "Part",
+    "total": "Total"
+  },
+  "screenDisplay": {
+    "modify": "Modifier",
+    "title": "Modifier l'affichage",
+    "hint": "Glissez un widget pour le déplacer, ou son bord pour changer sa largeur. Au clavier : les flèches sur son premier bouton.",
+    "size": "Taille de l'écran",
+    "current": "Cet écran",
+    "lg": "Grand",
+    "md": "Moyen",
+    "sm": "Petit",
+    "row": "Ligne {{index}}",
+    "newRow": "Nouvelle ligne",
+    "addRow": "Ajouter une ligne",
+    "deleteRow": "Supprimer : {{row}}",
+    "rowUp": "Monter : {{row}}",
+    "rowDown": "Descendre : {{row}}",
+    "rowMoved": "Ligne déplacée en position {{position}} sur {{total}}",
+    "widget": "Widget {{index}}",
+    "move": "Déplacer {{name}}",
+    "narrower": "Réduire la largeur de {{name}}",
+    "wider": "Augmenter la largeur de {{name}}",
+    "empty": "Glissez des widgets ici",
+    "drop": "Déposer ici",
+    "moved": "{{name}} déplacé à la ligne {{row}}, position {{position}} sur {{total}}",
+    "resized": "{{name}} : {{count}} colonnes sur 12",
+    "reset": "Réinitialiser",
+    "resetDone": "La disposition de départ est de retour"
   }
 }

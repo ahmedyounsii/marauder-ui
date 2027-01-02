@@ -1,0 +1,67 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-screen-display overrides them
+:where(:host) {
+  /* Between the widgets, and between the rows */
+  --m-screen-display-gap: 16px;
+
+  /* In the dialog */
+  --m-screen-display-tile-height: 170px;
+  --m-screen-display-tile-background: var(--m-surface-0);
+  --m-screen-display-row-border: 1px solid var(--m-global-border-color);
+  --m-screen-display-row-background: var(--m-surface-50);
+  --m-screen-display-editor-row-gap: 24px;
+  /* Columns behind the widgets while the width changes */
+  --m-screen-display-column-color: color-mix(in srgb, var(--m-primary-500) 10%, transparent);
+  /* Where the widget would drop, and the focus */
+  --m-screen-display-active-color: var(--m-primary-500);
+}
+
+// The widths follow the display rather than the screen: next to a sidebar, it has less space
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--m-screen-display-gap);
+  width: 100%;
+  container: m-screen-display / inline-size;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.modify {
+  margin-inline-start: auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--m-screen-display-gap);
+}
+
+// A grid, so that a card is as tall as the other ones of its line
+.widget {
+  display: grid;
+  grid-column: span var(--cols-lg);
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+// The same widths are in screen-layouts.ts. A row with its own breakpoints has the same columns in the
+// three variables, set by the component
+@container m-screen-display (width < 992px) {
+  .widget {
+    grid-column: span var(--cols-md);
+  }
+}
+
+@container m-screen-display (width < 640px) {
+  .widget {
+    grid-column: span var(--cols-sm);
+  }
+}

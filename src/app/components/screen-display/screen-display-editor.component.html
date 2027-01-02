@@ -1,0 +1,193 @@
+<m-dialog
+  width="1200px"
+  [header]="'screenDisplay.title' | mTranslate"
+  [dismissableMask]="false"
+  [(open)]="open"
+>
+  @if (open()) {
+    <div class="bar">
+      <p class="hint" [id]="id + '-hint'">{{ 'screenDisplay.hint' | mTranslate }}</p>
+      <m-selectbutton
+        [options]="sizes()"
+        [value]="size()"
+        [ariaLabel]="'screenDisplay.size' | mTranslate"
+        (valueChange)="setSize($event)"
+      />
+    </div>
+
+    <div
+      #stage
+      class="stage"
+      [class]="size()"
+      [class.dragging]="!!drag()"
+      [style.max-width.px]="pageWidth()"
+      [style.--scale]="scale()"
+    >
+      @for (row of rows(); track row.id) {
+        <div
+          class="row"
+          role="group"
+          [class.new]="row.isNew"
+          [class.over]="row.isOver"
+          [attr.data-id]="row.id"
+          [attr.aria-label]="row.name"
+        >
+          <div class="row-header">
+            <span class="row-name">
+              {{ row.name }}
+              @if (row.size) {
+                <span class="row-size">{{ row.size | mTranslate }}</span>
+                <span class="row-range">{{ row.range }}</span>
+              }
+            </span>
+            @if (!row.isNew) {
+              @if (!row.tiles.length) {
+                <button
+                  type="button"
+                  class="tool"
+                  [attr.aria-label]="'screenDisplay.deleteRow' | mTranslate: { row: row.name }"
+                  (click)="deleteRow(row.id)"
+                >
+                  <i class="mi mi-trash-2" aria-hidden="true"></i>
+                </button>
+              }
+              <button
+                type="button"
+                class="tool up"
+                [disabled]="$first"
+                [attr.aria-label]="'screenDisplay.rowUp' | mTranslate: { row: row.name }"
+                (click)="moveRow(row.id, -1)"
+              >
+                <i class="mi mi-chevron-up" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="tool down"
+                [disabled]="$last"
+                [attr.aria-label]="'screenDisplay.rowDown' | mTranslate: { row: row.name }"
+                (click)="moveRow(row.id, 1)"
+              >
+                <i class="mi mi-chevron-down" aria-hidden="true"></i>
+              </button>
+            }
+          </div>
+
+          <div class="tiles" [class.resizing]="row.isResizing">
+            @for (tile of row.tiles; track tile.key) {
+              @if (tile.gap) {
+                <ng-container
+                  [ngTemplateOutlet]="placeholder"
+                  [ngTemplateOutletContext]="{ span: row.gapSpan }"
+                />
+              }
+              <div
+                class="tile"
+                role="group"
+                [class.dragged]="tile.dragged"
+                [class.resized]="tile.key === resizing()"
+                [attr.data-key]="tile.key"
+                [attr.aria-label]="tile.name"
+                [style.grid-column]="'span ' + tile.span"
+                (pointerdown)="startDrag($event, tile)"
+              >
+                <ng-container [ngTemplateOutlet]="content" [ngTemplateOutletContext]="{ tile }" />
+                <span class="handle" (pointerdown)="startResize($event, tile)"></span>
+              </div>
+            }
+            @if (row.gapAtEnd) {
+              <ng-container
+                [ngTemplateOutlet]="placeholder"
+                [ngTemplateOutletContext]="{ span: row.gapSpan }"
+              />
+            }
+            @if (row.isEmpty) {
+              <div class="empty">{{ 'screenDisplay.empty' | mTranslate }}</div>
+            }
+          </div>
+        </div>
+      }
+      <m-button
+        class="add"
+        severity="secondary"
+        variant="outlined"
+        size="sm"
+        icon="mi mi-add"
+        (click)="addRow()"
+        >{{ 'screenDisplay.addRow' | mTranslate }}</m-button
+      >
+    </div>
+    <div class="visually-hidden" aria-live="polite">{{ announcement() }}</div>
+
+    @if (drag(); as drag) {
+      <div
+        #preview
+        class="tile preview"
+        popover="manual"
+        aria-hidden="true"
+        [style.--scale]="scale()"
+        [style.width.px]="drag.width"
+        [style.height.px]="drag.height"
+      >
+        <ng-container
+          [ngTemplateOutlet]="content"
+          [ngTemplateOutletContext]="{ tile: drag.tile }"
+        />
+      </div>
+    }
+  }
+
+  <div class="dialog-actions" dialogFooter>
+    <m-button class="reset" severity="secondary" variant="text" (click)="reset()">{{
+      'screenDisplay.reset' | mTranslate
+    }}</m-button>
+    <m-button severity="secondary" variant="outlined" (click)="open.set(false)">{{
+      'common.cancel' | mTranslate
+    }}</m-button>
+    <m-button (click)="save()">{{ 'common.save' | mTranslate }}</m-button>
+  </div>
+</m-dialog>
+
+<ng-template #placeholder let-span="span">
+  <div class="placeholder" aria-hidden="true" [style.grid-column]="'span ' + span">
+    {{ 'screenDisplay.drop' | mTranslate }}
+  </div>
+</ng-template>
+
+<ng-template #content let-tile="tile">
+  <div class="tile-header">
+    <button
+      type="button"
+      class="tool grip"
+      [attr.aria-label]="'screenDisplay.move' | mTranslate: { name: tile.name }"
+      [attr.aria-describedby]="id + '-hint'"
+      (keydown)="onGripKeydown($event, tile.key)"
+    >
+      <i class="mi mi-menu-lines-1" aria-hidden="true"></i>
+    </button>
+    <span class="tile-name">{{ tile.name }}</span>
+    <span class="width">
+      <button
+        type="button"
+        class="tool"
+        [disabled]="tile.span <= tile.min"
+        [attr.aria-label]="'screenDisplay.narrower' | mTranslate: { name: tile.name }"
+        (click)="resize(tile, -1)"
+      >
+        <i class="mi mi-minus" aria-hidden="true"></i>
+      </button>
+      <span class="count">{{ tile.span }}<span class="total">/12</span></span>
+      <button
+        type="button"
+        class="tool"
+        [disabled]="tile.span >= 12"
+        [attr.aria-label]="'screenDisplay.wider' | mTranslate: { name: tile.name }"
+        (click)="resize(tile, 1)"
+      >
+        <i class="mi mi-add" aria-hidden="true"></i>
+      </button>
+    </span>
+  </div>
+  <div class="window" inert aria-hidden="true">
+    <div #picture class="picture" [attr.data-key]="tile.key"></div>
+  </div>
+</ng-template>

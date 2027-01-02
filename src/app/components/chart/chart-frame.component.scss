@@ -1,0 +1,130 @@
+:host {
+  display: block;
+}
+
+figcaption {
+  margin-bottom: 12px;
+  color: var(--m-chart-title-color);
+  font-size: var(--m-chart-title-font-size);
+  font-weight: var(--m-chart-title-font-weight);
+  line-height: 1.4;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.plot {
+  position: relative;
+  margin-inline: auto;
+}
+
+// On the side of the value that has more room
+.tooltip {
+  position: absolute;
+  z-index: 1;
+  width: max-content;
+  max-width: min(240px, 50% - 8px);
+  margin-inline: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--m-chart-tooltip-border-color);
+  border-radius: var(--m-chart-tooltip-radius);
+  background: var(--m-chart-tooltip-background);
+  box-shadow: var(--m-chart-tooltip-shadow);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  pointer-events: none;
+}
+
+// It can go past a pie, which is narrow
+.square .tooltip {
+  max-width: 180px;
+}
+
+.tooltip-title {
+  margin-bottom: 2px;
+}
+
+// A long name goes under its value
+.tooltip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6px;
+
+  > span:last-child {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+strong {
+  color: var(--m-chart-title-color);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.key {
+  flex: none;
+  align-self: center;
+  width: 10px;
+  height: 10px;
+  border-radius: min(var(--m-chart-bar-radius, 0px), 3px);
+}
+
+.key.line {
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  margin-top: 12px;
+  list-style: none;
+  line-height: 1.5;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+  }
+}
+
+.table {
+  max-height: 320px;
+  margin-top: 16px;
+  overflow: auto;
+
+  &:focus-visible {
+    outline: 2px solid var(--m-chart-focus-color);
+    outline-offset: 2px;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  th,
+  td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--m-chart-grid-color);
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  th {
+    font-weight: 600;
+  }
+
+  th:first-child {
+    text-align: start;
+  }
+}

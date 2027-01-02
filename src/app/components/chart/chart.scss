@@ -1,0 +1,48 @@
+// Shared by the charts. Defaults of the variables, :where() keeps them weak: any rule on m-bar-chart,
+// m-line-chart or m-pie-chart overrides them. The colors of the series are global: --m-chart-color-1 to 8
+:where(:host) {
+  --m-chart-font-size: 12px;
+  --m-chart-text-color: var(--m-surface-600);
+  --m-chart-focus-color: var(--m-primary-500);
+
+  /* Title. Its color is also the one of the values in the legend and the tooltip */
+  --m-chart-title-color: var(--m-surface-800);
+  --m-chart-title-font-size: 14px;
+  --m-chart-title-font-weight: 600;
+
+  /* Tooltip */
+  --m-chart-tooltip-background: var(--m-surface-0);
+  --m-chart-tooltip-border-color: var(--m-global-border-color);
+  --m-chart-tooltip-radius: var(--m-card-radius);
+  --m-chart-tooltip-shadow: var(--m-shadow-md);
+
+  /* Lines of the grid, and the one the values start from */
+  --m-chart-grid-color: var(--m-surface-200);
+  --m-chart-axis-color: var(--m-surface-400);
+}
+
+:host {
+  display: block;
+  min-width: 0;
+  color: var(--m-chart-text-color);
+  font-size: var(--m-chart-font-size);
+}
+
+svg {
+  display: block;
+  width: 100%;
+  // The axes stay in the same order in a right-to-left page
+  direction: ltr;
+  // A finger reads the values sideways, and still scrolls the page
+  touch-action: pan-y;
+  user-select: none;
+}
+
+svg:focus {
+  outline: none;
+}
+
+svg:focus-visible {
+  outline: 2px solid var(--m-chart-focus-color);
+  outline-offset: 2px;
+}

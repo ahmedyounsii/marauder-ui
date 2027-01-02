@@ -18,6 +18,8 @@ What changes for the apps that use `marauder-ui`. The versions follow [Semantic 
   - Forms: `m-tree-select`, `m-cascade-select` and `m-input-chips`.
   - Data: `m-tree-table`, `m-image`, `m-image-viewer` and `m-gallery`.
   - Navigation and actions: `m-command-palette` and `m-speed-dial`.
+  - Charts: `m-bar-chart`, `m-line-chart` and `m-pie-chart`, drawn in SVG without another library. Each one takes a single `config`, and `--m-chart-color-1` to `8` are their colors.
+  - Display: `m-screen-display`, widgets in rows of 12 columns. Its "Modify" button opens a dialog to move them by drag and drop, and to change their width and the rows. `[(layout)]` is what to save, and `[breakpoints]` sets the widths of each row.
 - Table and editable table:
   - `exportCsv()` and `exportExcel()` download the rows, without another library.
   - `groupBy` puts the rows together, with `[(collapsedGroups)]` and `mTableGroup` for their title.

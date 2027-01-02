@@ -19,6 +19,7 @@ const METHODS = {
   MenuComponent: ['hide', 'show', 'showAt', 'toggle'],
   PhoneInputComponent: ['focus'],
   PopoverComponent: ['hide', 'show', 'toggle'],
+  ScreenDisplayComponent: ['edit'],
   StepperComponent: ['next', 'previous'],
   TableComponent: ['exportCsv', 'exportExcel', 'openColumns', 'resetState'],
   TextareaComponent: ['focus'],

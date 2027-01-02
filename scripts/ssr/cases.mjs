@@ -48,6 +48,15 @@ const IMAGES = [
   { src: '/two.jpg', alt: 'Two' },
 ];
 
+const CHART = {
+  title: 'Sales',
+  labels: ['Jan', 'Feb', 'Mar'],
+  series: [
+    { name: 'Shop', data: [10, 25, null] },
+    { name: 'Web', data: [5, -8, 30] },
+  ],
+};
+
 const one = (template, props = {}) => [{ template, props }];
 
 export const CASES = {
@@ -62,6 +71,10 @@ export const CASES = {
   ),
   AvatarGroupComponent: one(
     '<m-avatar-group [extra]="3"><m-avatar name="Ann Lee" /><m-avatar name="Bob" /></m-avatar-group>',
+  ),
+  BarChartComponent: one(
+    '<m-bar-chart [config]="config" /><m-bar-chart [config]="stacked" /><m-bar-chart [config]="{ labels: [], series: [] }" />',
+    { config: CHART, stacked: { ...CHART, stacked: true, horizontal: true, showValues: true } },
   ),
   BadgeComponent: one('<m-badge [value]="120" [max]="99"><m-avatar name="Ann" /></m-badge>'),
   BottomDrawerComponent: [
@@ -122,6 +135,9 @@ export const CASES = {
   InputChipsComponent: one('<m-input-chips [value]="[\'one\', \'two\']" ariaLabel="Tags" />'),
   InputMaskComponent: one('<m-input-mask mask="99/99/9999" value="31/12/2026" />'),
   InputNumberComponent: one('<m-input-number prefix="$" showArrows [min]="0" />'),
+  LineChartComponent: one('<m-line-chart [config]="config" />', {
+    config: { ...CHART, smooth: true, area: true, points: true },
+  }),
   LoaderMaskComponent: [
     {
       template: '<m-loader-mask text="Wait" />',
@@ -147,6 +163,16 @@ export const CASES = {
   ),
   PanelComponent: one('<m-panel label="Panel" collapsible><p>Content</p></m-panel>'),
   PhoneInputComponent: one('<m-phone-input value="+21620123456" />'),
+  PieChartComponent: one('<m-pie-chart [config]="config" />', {
+    config: {
+      donut: true,
+      showTotal: true,
+      data: [
+        { label: 'One', value: 20 },
+        { label: 'Two', value: 5 },
+      ],
+    },
+  }),
   PickListComponent: one('<m-pick-list [source]="source" [target]="target" />', {
     source: ['One', 'Two'],
     target: ['Three'],
@@ -154,6 +180,13 @@ export const CASES = {
   ProgressBarComponent: one('<m-progress-bar [value]="40" /><m-progress-bar indeterminate />'),
   RatingStarsComponent: one(
     '<m-rating-stars [value]="3.5" showValue /><m-rating-stars editable [value]="2" />',
+  ),
+  ScreenDisplayComponent: one(
+    '<m-screen-display [layout]="layout"><b displayHeader>Title</b><m-screen-display-row [breakpoints]="{ md: 1400 }"><m-screen-display-widget key="a" cols="col-6"><m-card title="A">One</m-card></m-screen-display-widget><m-screen-display-widget key="b" cols="col-6">Two</m-screen-display-widget></m-screen-display-row><m-screen-display-row><m-screen-display-widget key="c">Three</m-screen-display-widget></m-screen-display-row></m-screen-display>',
+    { layout: [
+        { widgets: [{ key: 'c', cols: 'col-12' }] },
+        { key: 'row-1', widgets: [{ key: 'b', cols: 'col-4' }] },
+      ] },
   ),
   SelectButtonComponent: one('<m-selectbutton [options]="options" value="one" />', {
     options: OPTIONS,
@@ -222,7 +255,12 @@ export const CASES = {
 export const CHILDREN = {
   AccordionItemComponent: 'AccordionComponent',
   CarouselItemComponent: 'CarouselComponent',
+  ChartAxesComponent: 'BarChartComponent',
+  ChartFrameComponent: 'BarChartComponent',
   NavTabComponent: 'NavTabsComponent',
+  ScreenDisplayEditorComponent: 'ScreenDisplayComponent',
+  ScreenDisplayRowComponent: 'ScreenDisplayComponent',
+  ScreenDisplayWidgetComponent: 'ScreenDisplayComponent',
   SplitterPanelComponent: 'SplitterComponent',
   StepComponent: 'StepperComponent',
 };

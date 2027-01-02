@@ -28,8 +28,9 @@ const COMPONENTS: Record<string, string> = {
   Overlays: 'Dialog ConfirmDialog Drawer BottomDrawer Popover Menu Tooltip Toast LoaderMask',
   Feedback: 'Message Empty Skeleton ProgressBar',
   Navigation: 'Breadcrumb Stepper Sidebar HeaderNav CommandPalette',
+  Charts: 'BarChart LineChart PieChart',
   Display:
-    'Table EditableTable TreeTable Paginator NavTabs Accordion Panel Card Carousel Image Gallery Tree Organization Timeline PickList Splitter Divider MeterGroup Tag Badge Avatar Icon Country Currency',
+    'ScreenDisplay Table EditableTable TreeTable Paginator NavTabs Accordion Panel Card Carousel Image Gallery Tree Organization Timeline PickList Splitter Divider MeterGroup Tag Badge Avatar Icon Country Currency',
 };
 
 const GROUPS = Object.entries(COMPONENTS).map(([name, items]) => ({

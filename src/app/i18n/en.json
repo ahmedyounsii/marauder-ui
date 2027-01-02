@@ -295,5 +295,40 @@
     "next": "Next image",
     "thumbnail": "Image {{index}} of {{total}}",
     "gallery": "Gallery"
+  },
+  "chart": {
+    "empty": "No data",
+    "label": "Chart",
+    "category": "Category",
+    "value": "Value",
+    "share": "Share",
+    "total": "Total"
+  },
+  "screenDisplay": {
+    "modify": "Modify",
+    "title": "Modify the display",
+    "hint": "Drag a widget to move it, or its edge to change its width. With the keyboard: the arrows on its first button.",
+    "size": "Screen size",
+    "current": "This screen",
+    "lg": "Large",
+    "md": "Medium",
+    "sm": "Small",
+    "row": "Row {{index}}",
+    "newRow": "New row",
+    "addRow": "Add a row",
+    "deleteRow": "Delete: {{row}}",
+    "rowUp": "Move up: {{row}}",
+    "rowDown": "Move down: {{row}}",
+    "rowMoved": "Row moved to position {{position}} of {{total}}",
+    "widget": "Widget {{index}}",
+    "move": "Move {{name}}",
+    "narrower": "Make {{name}} narrower",
+    "wider": "Make {{name}} wider",
+    "empty": "Drag widgets here",
+    "drop": "Drop here",
+    "moved": "{{name}} moved to row {{row}}, position {{position}} of {{total}}",
+    "resized": "{{name}}: {{count}} of 12 columns",
+    "reset": "Reset",
+    "resetDone": "The first layout is back"
   }
 }

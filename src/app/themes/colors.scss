@@ -405,6 +405,30 @@
   --m-blush-950: #1c1012;
 }
 
+/* Series of the charts, in this order: neighbors stay apart for color-blind people too.
+   Each mode has its own shades. Check the contrasts again when you change them */
+:root {
+  --m-chart-color-1: #257de0;
+  --m-chart-color-2: #f47230;
+  --m-chart-color-3: #00b894;
+  --m-chart-color-4: #f2a600;
+  --m-chart-color-5: #ee7fac;
+  --m-chart-color-6: #008a17;
+  --m-chart-color-7: #6a4ce2;
+  --m-chart-color-8: #ec4647;
+}
+
+:root.m-dark {
+  --m-chart-color-1: #338ced;
+  --m-chart-color-2: #e76624;
+  --m-chart-color-3: #00a888;
+  --m-chart-color-4: #d28e05;
+  --m-chart-color-5: #e24d8b;
+  --m-chart-color-6: #0aac23;
+  --m-chart-color-7: #9887ef;
+  --m-chart-color-8: #eb6263;
+}
+
 /* Dark: every palette reversed (50 <-> 950, 100 <-> 900...), 500 stays */
 :root.m-dark {
   --m-emerald-50: #022c22;

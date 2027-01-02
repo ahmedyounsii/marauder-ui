@@ -1,6 +1,6 @@
 // Defaults of the variables. :where() keeps them weak: any rule on m-speed-dial overrides them
 :where(:host) {
-  --m-speed-dial-size: 52px;
+  --m-speed-dial-size: 40px;
   --m-speed-dial-radius: 50%;
   --m-speed-dial-background: var(--m-primary-500);
   --m-speed-dial-hover-background: var(--m-primary-600);

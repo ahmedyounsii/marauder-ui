@@ -1,0 +1,41 @@
+<div class="toolbar">
+  <ng-content select="[displayHeader]" />
+  @if (editable()) {
+    <m-button
+      class="modify"
+      severity="secondary"
+      size="sm"
+      icon="mi mi-edit-2"
+      [disabled]="!widgets().length"
+      (click)="edit()"
+      >{{ 'screenDisplay.modify' | mTranslate }}</m-button
+    >
+  }
+</div>
+
+@for (row of rows(); track $index) {
+  <div class="row">
+    @for (widget of row; track widget.key) {
+      <div
+        class="widget"
+        [attr.data-key]="widget.key"
+        [style.--cols-lg]="widget.cols.lg"
+        [style.--cols-md]="widget.cols.md"
+        [style.--cols-sm]="widget.cols.sm"
+      >
+        <ng-container [ngTemplateOutlet]="widget.content" />
+      </div>
+    }
+  </div>
+}
+
+<m-screen-display-editor
+  [(open)]="editing"
+  [layout]="shownLayout()"
+  [templateLayout]="templateLayout()"
+  [breakpoints]="breakpoints()"
+  [labels]="labels()"
+  [width]="width()"
+  [widgetElement]="widgetElement"
+  (saved)="save($event)"
+/>

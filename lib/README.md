@@ -356,6 +356,107 @@ items: TimelineItem[] = [
 
 **Templates:** `<ng-template #item let-item let-index="index">` replaces the title and the description, `#opposite` the date, and `#marker` the dot. `--m-timeline-marker-size` is the size of the icons and of your markers.
 
+## Charts
+
+Bars, lines and pies, drawn in SVG without another library. Each chart takes everything in one `config`:
+
+```ts
+sales: BarChartConfig = {
+  title: 'Sales by month',
+  labels: ['Jan', 'Feb', 'Mar'],
+  series: [
+    { name: 'Shop', data: [1200, 1900, 1500] },
+    { name: 'Website', data: [800, 1400, 2100], color: '#8b5cf6' },
+  ],
+  format: { style: 'currency', currency: 'EUR' },
+  stacked: true,
+  radius: 6,
+};
+
+visits: LineChartConfig = { labels: this.days, series: this.visitsByDay, smooth: true, area: true };
+
+orders: PieChartConfig = {
+  data: [
+    { label: 'Delivered', value: 62 },
+    { label: 'On the way', value: 25 },
+    { label: 'Returned', value: 13 },
+  ],
+  donut: true,
+  showTotal: true,
+  radius: 8,
+};
+```
+
+```html
+<m-bar-chart [config]="sales" />
+<m-line-chart [config]="visits" />
+<m-pie-chart [config]="orders" />
+```
+
+**All of them:** `title`, `ariaLabel` (when there is no title), `height`, `format` (options of `Intl.NumberFormat`, or a function), `legend`, `table` (shows the values under the chart) and `emptyText`.
+
+**Bars and lines:** `labels`, `series`, `min` and `max`. A `null` value leaves a hole. The axis starts at 0: only a line chart can start higher, with `min`.
+
+**Bars:** `stacked`, `horizontal`, `showValues`, `barSize` and `radius` (end of the bars, in px; `--m-chart-bar-radius` sets it for every chart).
+
+**Lines:** `smooth`, `area` and `points`.
+
+**Pies:** `data`, `donut`, `showTotal` and `radius` (corners of the slices, in px).
+
+**New data:** give a new object, as with any input: `config.set({ ...config(), series })` with a signal. Changing the arrays inside it does not update the chart.
+
+**Colors:** `--m-chart-color-1` to `--m-chart-color-8`, on `:root`, or the `color` of a series. Past eight, the series are grey: group the smallest ones under "Other".
+
+## Screen display
+
+Widgets in rows of 12 columns, that the user can arrange. "Modify" opens a dialog with a small copy of each widget:
+
+```html
+<m-screen-display [(layout)]="layout">
+  <h2 displayHeader>Dashboard</h2>
+  <m-screen-display-row key="charts" [breakpoints]="{ md: 1100, sm: 700 }">
+    <m-screen-display-widget key="sales" label="Sales" cols="col-4 col-md-6 col-sm-12">
+      <m-bar-chart [config]="sales" />
+    </m-screen-display-widget>
+    <m-screen-display-widget key="visits" label="Visits" cols="col-4 col-md-6 col-sm-12">
+      <m-line-chart [config]="visits" />
+    </m-screen-display-widget>
+    <m-screen-display-widget key="orders" label="Orders" cols="col-4 col-md-12">
+      <m-pie-chart [config]="orders" />
+    </m-screen-display-widget>
+  </m-screen-display-row>
+  <m-screen-display-row key="bottom">
+    <m-screen-display-widget key="table" label="Last orders" cols="col-12">
+      <m-table [config]="columns" [data]="rows" />
+    </m-screen-display-widget>
+  </m-screen-display-row>
+</m-screen-display>
+```
+
+Import `ScreenDisplayComponent`, `ScreenDisplayRowComponent` and `ScreenDisplayWidgetComponent`.
+
+**In the dialog:** drag a widget to another place, to another row, or between two rows for a new one. Drag its edge, or use - and +, to change its columns. The rows can be added and moved, and the empty ones are not kept. Large, medium and small have their own columns, in the same order. Nothing changes on the page before "Save".
+
+**Columns:** `cols` is a text, without brackets: `col-3` out of 12, `col-md-6` when the display is narrower than 992px, and `col-sm-12` when it is narrower than 640px. It is the width of the display, not of the screen. A size that is missing takes the columns of the larger one.
+
+**Breakpoints:** `[breakpoints]="{ md: 1100, sm: 700 }"` changes these widths for one row: small under 700px, medium under 1100px, large from there. You can give only one. In the dialog, the header of each row shows its size and the widths where it applies. A row that the user adds has the ones of the row its first widget comes from. When the rows are not at the same size, the dialog opens on "This screen", with each row as on the page. With server rendering, the page first has the default widths, until Angular starts.
+
+**Keep the changes:** `layout` only has texts, so it can be saved as JSON:
+
+```ts
+layout = signal<ScreenDisplayLayout>(JSON.parse(localStorage.getItem('dashboard') ?? '[]'));
+
+constructor() {
+  effect(() => localStorage.setItem('dashboard', JSON.stringify(this.layout())));
+}
+```
+
+Give each widget and each row a `key` that doesn't change: the saved layout finds them, and the breakpoints, with it. A widget added to the template later comes in a new row at the end. An empty layout is the one of the template, also after "Reset".
+
+**Your own button:** `[editable]="false"` hides "Modify", and `edit()` opens the dialog.
+
+The widgets keep their state when they move. The dialog shows a still picture of them, without their videos and their iframes.
+
 ## Pick list
 
 Two lists, to pick items from one into the other, by drag and drop or with the buttons:
@@ -453,6 +554,7 @@ Every component works without a mouse:
 - InputOtp: Backspace clears the cell, then the one before; left / right, Home / End move between the cells.
 - Datepicker, Table, Knob, RatingStars, Slider: arrows, Home / End, Enter.
 - PickList: arrows, Home / End; Space selects, Shift + arrows and Ctrl + A select several. Enter moves to the other list, Alt + up / down moves inside the list.
+- ScreenDisplay: in the dialog, on the first button of a widget, left / right move it in its row, up / down to another row, or to a new one at the ends.
 - Menu: arrows, Home / End, letters, Enter or Space. Right opens a submenu, left or Escape closes it.
 - Popover: Escape and Tab out of it close it.
 - Tree, TreeTable: up / down, right opens, left closes or goes to the parent, Home / End, Enter or Space. In a `reorderable` tree, Alt + arrows move the node.
@@ -460,6 +562,7 @@ Every component works without a mouse:
 - InputChips: Backspace removes the last chip, left goes to the chips, Delete removes the focused one.
 - CommandPalette: up / down, Enter runs, Escape closes.
 - SpeedDial: the arrows move, Escape closes.
+- BarChart, LineChart, PieChart: the arrows and Home / End go through the values, Escape hides them.
 - Image on the whole screen: + and - zoom, R turns, the arrows change the image, Escape closes.
 
 ## Customize
