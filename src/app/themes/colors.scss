@@ -1104,9 +1104,9 @@
   --m-surface-950: var(--m-surface-palette-950);
 
   /* Filled elements: the first shade a white text can be read on. Emerald here, the others below */
-  --m-primary-color: var(--m-primary-700);
-  --m-primary-hover-color: var(--m-primary-800);
-  --m-primary-active-color: var(--m-primary-900);
+  --m-primary-color: var(--m-primary-500);
+  --m-primary-hover-color: var(--m-primary-600);
+  --m-primary-active-color: var(--m-primary-700);
   --m-primary-contrast-color: #ffffff;
   /* A bit darker than the filled elements: it is also read on tints and gray backgrounds */
   --m-primary-text-color: color-mix(in srgb, var(--m-primary-700), var(--m-primary-800));
@@ -1139,10 +1139,10 @@
 
 /* :where() keeps these as weak as :root, so that an app can still set the tokens there */
 :root:where([data-primary='blue'], [data-primary='violet'], [data-primary='rose']) {
-  --m-primary-color: var(--m-primary-600);
-  --m-primary-hover-color: var(--m-primary-700);
-  --m-primary-active-color: var(--m-primary-800);
-  --m-primary-text-color: var(--m-primary-700);
+  --m-primary-color: var(--m-primary-500);
+  --m-primary-hover-color: var(--m-primary-600);
+  --m-primary-active-color: var(--m-primary-700);
+  --m-primary-text-color: var(--m-primary-600);
 }
 
 :root:where([data-primary='orange']) {
