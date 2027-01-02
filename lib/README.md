@@ -722,7 +722,13 @@ They follow the selected colors and the dark mode, like the text colors:
 | `border-primary` | `--m-primary-color` |
 | `border-primary-50`, `border-primary-100` ... `border-primary-950` | `--m-primary-*` |
 
-They only set the color, so the element needs a border. `border-0` is the `--m-surface-0` color, it does not remove the border.
+They only set the color. `border-[1px]` adds the border, a solid one on the 4 sides, from `border-[0px]` to `border-[8px]`:
+
+```html
+<div class="border-[1px] border-50">...</div>
+```
+
+Without a color class, its color is `--m-global-border-color`. `border-0` is the `--m-surface-0` color: `border-[0px]` removes the border.
 
 ## Border radius
 

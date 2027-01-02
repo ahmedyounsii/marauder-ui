@@ -13,6 +13,7 @@ What changes for the apps that use `marauder-ui`. The versions follow [Semantic 
 
 - Brand color: `provideUi({ theme: { primary: '#7c3aed' } })` and `ThemeService.setPrimary('#7c3aed')` make every shade from one color, or take your own shades. `theme` also sets the default `surface` and `mode`.
 - The documentation lists the CSS variables of every component, with a search.
+- Border width classes: `border-[1px]` adds a solid border, from `border-[0px]` to `border-[8px]`. The `border-*` color classes set its color: `border-[1px] border-50`.
 - Editable table: an asterisk in the header of the required columns.
 - Table: `requiredFields` puts that asterisk on the columns given, and `--m-table-required-color` sets its color.
 - New components:
