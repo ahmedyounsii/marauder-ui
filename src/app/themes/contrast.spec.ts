@@ -79,6 +79,16 @@ describe('contrast of the color tokens', () => {
     document.getElementById('m-primary-custom')?.remove();
   });
 
+  it('keeps the primary color at 500, with every palette', () => {
+    for (const mode of MODES) {
+      root.classList.toggle('m-dark', mode === 'dark');
+      for (const primary of [...PRIMARY_COLORS, ...BRANDS]) {
+        applyPrimary(document, primary);
+        expect(token('primary-color'), `${mode} ${primary}`).toEqual(token('primary-500'));
+      }
+    }
+  });
+
   it('reads the primary color, with every palette', () => {
     expect(
       unreadable(PRIMARY_COLORS, () => ({
