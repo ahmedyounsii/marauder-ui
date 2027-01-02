@@ -4,7 +4,7 @@
   --m-select-placeholder-color: var(--m-surface-600);
   --m-cascade-select-list-width: 170px;
   --m-cascade-select-invalid-color: var(--m-red-400);
-  --m-cascade-select-focus-color: var(--m-primary-500);
+  --m-cascade-select-focus-color: var(--m-primary-color);
 }
 
 :host(.invalid:not(.disabled)) {

@@ -32,7 +32,7 @@ const meta: Meta<TimepickerArgs> = {
     template: `
       <m-timepicker ariaLabel="Pickup time" [hourFormat]="hourFormat" [step]="step" [min]="min" [max]="max"
         [showClear]="showClear" [disabled]="disabled" [invalid]="invalid" [(ngModel)]="model" />
-      <p style="margin-top:8px;font-size:13px;color:var(--m-surface-500)">value: {{ model }}</p>`,
+      <p style="margin-top:8px;font-size:13px;color:var(--m-surface-600)">value: {{ model }}</p>`,
   }),
 };
 export default meta;

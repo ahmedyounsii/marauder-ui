@@ -9,15 +9,15 @@
   --m-tree-color: var(--m-surface-700);
   --m-tree-hover-background: var(--m-surface-100);
   --m-tree-selected-background: color-mix(in srgb, var(--m-primary-500) 12%, transparent);
-  --m-tree-selected-color: var(--m-primary-600, var(--m-primary-500));
+  --m-tree-selected-color: var(--m-primary-text-color);
   --m-tree-icon-color: var(--m-surface-500);
   --m-tree-toggler-color: var(--m-surface-500);
-  --m-tree-focus-color: var(--m-primary-500);
-  --m-tree-drop-color: var(--m-primary-500);
+  --m-tree-focus-color: var(--m-primary-color);
+  --m-tree-drop-color: var(--m-primary-color);
   --m-tree-moving-opacity: 0.5;
   --m-tree-search-height: 2.25rem;
   --m-tree-search-gap: 8px;
-  --m-tree-empty-color: var(--m-surface-500);
+  --m-tree-empty-color: var(--m-surface-600);
 }
 
 :host {
@@ -55,7 +55,7 @@
     color: inherit;
 
     &::placeholder {
-      color: var(--m-surface-500);
+      color: var(--m-surface-600);
       opacity: 1;
     }
 
@@ -191,8 +191,8 @@
 
   &[data-state='checked'],
   &[data-state='partial'] {
-    border-color: var(--m-primary-500);
-    background: var(--m-primary-500);
+    border-color: var(--m-primary-color);
+    background: var(--m-primary-color);
     color: var(--m-primary-contrast-color);
   }
 

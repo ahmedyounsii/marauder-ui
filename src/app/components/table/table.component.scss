@@ -23,16 +23,16 @@
     var(--m-primary-500) 10%,
     var(--m-table-background)
   );
-  --m-table-focus-color: var(--m-primary-500);
+  --m-table-focus-color: var(--m-primary-color);
   --m-table-details-padding: 16px;
   --m-table-details-background: var(--m-table-background);
   --m-table-sort-color: var(--m-surface-400);
-  --m-table-sort-active-color: var(--m-primary-500);
+  --m-table-sort-active-color: var(--m-primary-text-color);
   --m-table-expand-color: var(--m-surface-500);
   --m-table-handle-color: var(--m-surface-500);
-  --m-table-drop-color: var(--m-primary-500);
+  --m-table-drop-color: var(--m-primary-color);
   --m-table-resizer-color: var(--m-surface-300);
-  --m-table-resizer-active-color: var(--m-primary-500);
+  --m-table-resizer-active-color: var(--m-primary-color);
   --m-table-moving-opacity: 0.6;
   --m-table-frozen-border-color: var(--m-surface-200);
   --m-table-tag-gap: 4px;

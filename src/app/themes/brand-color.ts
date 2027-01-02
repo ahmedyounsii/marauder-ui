@@ -153,6 +153,22 @@ export function customColor(primary: ThemePrimary): string | null {
   return PRIMARY_COLORS.includes(primary as PrimaryColor) ? null : primary;
 }
 
+// The darkest gray background of a light page, and the lightest one of a dark page (surface-100)
+const LIGHT_BACKGROUND = '#dedfdf';
+const DARK_BACKGROUND = '#183240';
+
+// The first shade from 500 that can be read as a text on these backgrounds
+function textShade(shades: PrimaryShades, dark: boolean) {
+  const readable = PRIMARY_SHADES.filter((shade) => shade >= 500).find(
+    (shade) =>
+      contrast(
+        shades[dark ? reversed(shade) : shade],
+        dark ? DARK_BACKGROUND : LIGHT_BACKGROUND,
+      ) >= 4.5,
+  );
+  return readable ?? 950;
+}
+
 // Same as a palette of colors.scss: reversed in dark mode, 500 stays.
 // Filled elements get darker on hover under a white text and lighter under a black one, so that it
 // stays readable. 600 and 700 do it in one of the modes, 400 and 300 in the other
@@ -164,6 +180,8 @@ export function primaryCss(shades: PrimaryShades): string {
     );
     const reverse = dark === (text === '#ffffff');
     values.push(
+      '--m-primary-color:var(--m-primary-500)',
+      `--m-primary-text-color:var(--m-primary-${textShade(shades, dark)})`,
       `--m-primary-hover-color:var(--m-primary-${reverse ? 400 : 600})`,
       `--m-primary-active-color:var(--m-primary-${reverse ? 300 : 700})`,
       `--m-primary-contrast-color:${text}`,

@@ -22,7 +22,7 @@
   --m-timeline-date-font-size: 12px;
   /* Horizontal: narrower than that, the items scroll */
   --m-timeline-item-min-width: 140px;
-  --m-timeline-focus-color: var(--m-primary-500);
+  --m-timeline-focus-color: var(--m-primary-color);
 }
 
 :host {
@@ -67,7 +67,7 @@ li {
 .dot {
   width: var(--m-timeline-dot-size);
   height: var(--m-timeline-dot-size);
-  border: var(--m-timeline-dot-border-size) solid var(--m-primary-500);
+  border: var(--m-timeline-dot-border-size) solid var(--m-primary-color);
   border-radius: 50%;
   background: var(--m-timeline-dot-background);
 

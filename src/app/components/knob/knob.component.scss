@@ -1,9 +1,9 @@
 // Defaults of the variables. :where() keeps them weak: any rule on m-knob overrides them
 :where(:host) {
-  --m-knob-color: var(--m-primary-500);
+  --m-knob-color: var(--m-primary-color);
   --m-knob-track-bg: var(--m-surface-200);
   --m-knob-text-color: var(--m-surface-700);
-  --m-knob-focus-color: var(--m-primary-500);
+  --m-knob-focus-color: var(--m-primary-color);
   /* Corners of the ends of the arc: 0px for straight ends */
   --m-knob-radius: var(--m-input-radius);
   --m-knob-font-size: 20px;

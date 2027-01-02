@@ -21,8 +21,8 @@
   --m-tree-table-indent: 20px;
   --m-tree-table-toggler-color: var(--m-surface-500);
   --m-tree-table-sort-color: var(--m-surface-400);
-  --m-tree-table-sort-active-color: var(--m-primary-500);
-  --m-tree-table-focus-color: var(--m-primary-500);
+  --m-tree-table-sort-active-color: var(--m-primary-text-color);
+  --m-tree-table-focus-color: var(--m-primary-color);
   --m-tree-table-image-size: 32px;
 }
 
@@ -189,8 +189,8 @@ tbody tr.selected {
 
   &[data-state='checked'],
   &[data-state='partial'] {
-    border-color: var(--m-primary-500);
-    background: var(--m-primary-500);
+    border-color: var(--m-primary-color);
+    background: var(--m-primary-color);
     color: var(--m-primary-contrast-color);
   }
 

@@ -54,7 +54,7 @@ const meta: Meta<TreeArgs> = {
     template: `
       <m-tree style="max-width:320px" ariaLabel="Catalog" [nodes]="nodes" [selectionMode]="selectionMode"
         [(selection)]="selection" [(expandedKeys)]="expandedKeys" (nodeSelect)="nodeSelect()" />
-      <p style="margin-top:8px;font-size:13px;color:var(--m-surface-500)">selection: {{ selection }}</p>`,
+      <p style="margin-top:8px;font-size:13px;color:var(--m-surface-600)">selection: {{ selection }}</p>`,
   }),
 };
 export default meta;

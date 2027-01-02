@@ -82,6 +82,11 @@
   padding: var(--m-dialog-body-padding);
   overflow: auto;
   overscroll-behavior: contain;
+
+  &:focus-visible {
+    outline: 2px solid var(--m-primary-color);
+    outline-offset: -2px;
+  }
 }
 
 .dialog-footer {

@@ -34,7 +34,7 @@ export type BadgeSize = 'sm' | 'md' | 'lg';
       --m-badge-font-size: 11px;
       --m-badge-font-weight: 700;
       --m-badge-radius: 999px;
-      --m-badge-background: var(--m-primary-500);
+      --m-badge-background: var(--m-primary-color);
       --m-badge-color: var(--m-primary-contrast-color);
       /* Ring that separates it from its content */
       --m-badge-ring: 2px solid var(--m-surface-0);
@@ -55,19 +55,24 @@ export type BadgeSize = 'sm' | 'md' | 'lg';
     }
 
     :where(:host(.secondary)) {
-      --m-badge-background: var(--m-surface-500);
+      --m-badge-background: var(--m-surface-600);
+      --m-badge-color: var(--m-surface-0);
     }
     :where(:host(.success)) {
-      --m-badge-background: var(--m-green-500);
+      --m-badge-background: var(--m-success-color);
+      --m-badge-color: var(--m-success-contrast-color);
     }
     :where(:host(.info)) {
-      --m-badge-background: var(--m-blue-500);
+      --m-badge-background: var(--m-info-color);
+      --m-badge-color: var(--m-info-contrast-color);
     }
     :where(:host(.warn)) {
       --m-badge-background: var(--m-amber-500);
+      --m-badge-color: var(--m-warn-contrast-color);
     }
     :where(:host(.danger)) {
-      --m-badge-background: var(--m-red-500);
+      --m-badge-background: var(--m-danger-color);
+      --m-badge-color: var(--m-danger-contrast-color);
     }
 
     :host {

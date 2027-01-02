@@ -4,8 +4,8 @@
   --m-checkbox-radius: var(--m-radius-xs);
   --m-checkbox-background: var(--m-surface-0);
   --m-checkbox-border-color: var(--m-input-border-color);
-  --m-checkbox-checked-background: var(--m-primary-500);
-  --m-checkbox-checked-hover-background: var(--m-primary-600);
+  --m-checkbox-checked-background: var(--m-primary-color);
+  --m-checkbox-checked-hover-background: var(--m-primary-hover-color);
   --m-checkbox-mark-color: var(--m-primary-contrast-color);
   --m-checkbox-mark-size: calc(var(--m-checkbox-size) * 0.58);
 }

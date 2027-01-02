@@ -41,7 +41,7 @@ export type TagDisplay = 'filled' | 'dot';
       --m-tag-font-weight: 600;
       --m-tag-radius: 0px;
       /* Main color of the primary tag, the statuses and the dot */
-      --m-tag-tone: var(--m-primary-500);
+      --m-tag-tone: var(--m-primary-color);
       --m-tag-background: var(--m-surface-100);
       --m-tag-color: var(--m-surface-700);
       --m-tag-border-color: transparent;

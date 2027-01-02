@@ -3,10 +3,10 @@
   --m-loader-background: color-mix(in srgb, var(--m-surface-0) 97%, transparent);
   --m-loader-gap: 16px;
   --m-loader-spinner-size: 40px;
-  --m-loader-spinner-color: var(--m-primary-500);
+  --m-loader-spinner-color: var(--m-primary-color);
   --m-loader-text-font-size: 22px;
   --m-loader-text-font-weight: 700;
-  --m-loader-text-color: var(--m-surface-500);
+  --m-loader-text-color: var(--m-surface-600);
 }
 
 :where(:host(.opaque)) {

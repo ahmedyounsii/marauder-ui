@@ -61,7 +61,7 @@ const controlOf = (element: HTMLElement): HTMLElement =>
       --m-menu-item-gap: 10px;
       --m-menu-item-radius: 0;
       --m-menu-item-active-background: var(--m-surface-100);
-      --m-menu-focus-color: var(--m-primary-500);
+      --m-menu-focus-color: var(--m-primary-color);
       --m-menu-icon-size: 1em;
       --m-menu-danger-color: var(--m-red-600);
       --m-menu-shortcut-color: var(--m-surface-600);

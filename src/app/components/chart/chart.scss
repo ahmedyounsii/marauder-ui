@@ -3,7 +3,7 @@
 :where(:host) {
   --m-chart-font-size: 12px;
   --m-chart-text-color: var(--m-surface-600);
-  --m-chart-focus-color: var(--m-primary-500);
+  --m-chart-focus-color: var(--m-primary-color);
 
   /* Title. Its color is also the one of the values in the legend and the tooltip */
   --m-chart-title-color: var(--m-surface-800);

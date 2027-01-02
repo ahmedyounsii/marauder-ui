@@ -12,7 +12,7 @@
   /* Columns behind the widgets while the width changes */
   --m-screen-display-column-color: color-mix(in srgb, var(--m-primary-500) 10%, transparent);
   /* Where the widget would drop, and the focus */
-  --m-screen-display-active-color: var(--m-primary-500);
+  --m-screen-display-active-color: var(--m-primary-color);
 }
 
 // The widths follow the display rather than the screen: next to a sidebar, it has less space

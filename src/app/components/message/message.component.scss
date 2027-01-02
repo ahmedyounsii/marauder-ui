@@ -6,7 +6,10 @@
   --m-message-font-weight: 500;
   --m-message-icon-size: 1rem;
   --m-message-radius: var(--m-input-radius);
+  /* Tone of the background, the border and the text */
   --m-message-color: var(--m-blue-500);
+  /* 4.5:1 at least on this background, as in m-tag */
+  --m-message-text-color: color-mix(in srgb, var(--m-message-color) 45%, var(--m-surface-950));
   --m-message-background: color-mix(in srgb, var(--m-message-color) 10%, transparent);
   --m-message-border-color: color-mix(in srgb, var(--m-message-color) 35%, transparent);
 }
@@ -31,7 +34,7 @@
   border: 1px solid var(--m-message-border-color);
   border-radius: var(--m-message-radius);
   background: var(--m-message-background);
-  color: var(--m-message-color);
+  color: var(--m-message-text-color);
   font-size: var(--m-message-font-size);
   font-weight: var(--m-message-font-weight);
   line-height: 1.4;

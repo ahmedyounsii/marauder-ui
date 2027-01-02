@@ -3,7 +3,7 @@ import { SplitterComponent, SplitterPanelComponent } from './splitter.component'
 
 type SplitterArgs = { layout: 'horizontal' | 'vertical'; sizes: number[] };
 
-const box = 'display:grid;place-items:center;height:100%;color:var(--m-surface-500)';
+const box = 'display:grid;place-items:center;height:100%;color:var(--m-surface-600)';
 
 const meta: Meta<SplitterArgs> = {
   title: 'Display/Splitter',
@@ -27,7 +27,7 @@ const meta: Meta<SplitterArgs> = {
         <m-splitter-panel [minSize]="15"><div style="${box}">Folders</div></m-splitter-panel>
         <m-splitter-panel [minSize]="30"><div style="${box}">Files</div></m-splitter-panel>
       </m-splitter>
-      <p style="margin-top:8px;font-size:13px;color:var(--m-surface-500)">sizes: {{ sizes }}</p>`,
+      <p style="margin-top:8px;font-size:13px;color:var(--m-surface-600)">sizes: {{ sizes }}</p>`,
   }),
 };
 export default meta;

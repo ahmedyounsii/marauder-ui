@@ -40,7 +40,7 @@ const meta: Meta<AutocompleteArgs> = {
     template: `
       <m-autocomplete ariaLabel="Delivery city" [options]="options" [placeholder]="placeholder"
         [forceSelection]="forceSelection" [minLength]="minLength" [disabled]="disabled" [invalid]="invalid" [(ngModel)]="model" />
-      <p style="margin-top:8px;font-size:13px;color:var(--m-surface-500)">value: {{ model }}</p>`,
+      <p style="margin-top:8px;font-size:13px;color:var(--m-surface-600)">value: {{ model }}</p>`,
   }),
 };
 export default meta;
@@ -60,11 +60,11 @@ export const Objects: Story = {
         <ng-template #item let-person>
           <span style="display:flex;flex-direction:column">
             <span>{{ person.name }}</span>
-            <small style="color:var(--m-surface-500)">{{ person.email }}</small>
+            <small style="color:var(--m-surface-600)">{{ person.email }}</small>
           </span>
         </ng-template>
       </m-autocomplete>
-      <p style="margin-top:8px;font-size:13px;color:var(--m-surface-500)">value: {{ model?.id }}</p>`,
+      <p style="margin-top:8px;font-size:13px;color:var(--m-surface-600)">value: {{ model?.id }}</p>`,
   }),
 };
 

@@ -77,7 +77,7 @@ function tokenize(code: string): Token[] {
     }
     button:focus-visible,
     pre:focus-visible {
-      outline: 2px solid var(--m-primary-500);
+      outline: 2px solid var(--m-primary-color);
       outline-offset: -2px;
     }
     pre {

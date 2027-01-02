@@ -7,6 +7,7 @@ import {
   input,
   model,
   PLATFORM_ID,
+  signal,
   viewChild,
   DOCUMENT
 } from '@angular/core';
@@ -15,6 +16,9 @@ import { UiTranslatePipe } from '../../i18n/translate.pipe';
 import { ButtonComponent } from '../../../components/button/button.component';
 
 let nextId = 0;
+
+const CONTROLS =
+  'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled)';
 
 // Modal on the native <dialog>: top layer, focus trap and Escape come from the browser.
 // Bind [(open)]; closes on the close button, Escape and a backdrop click.
@@ -43,6 +47,9 @@ export class DialogComponent {
 
   readonly titleId = `m-dialog-title-${nextId++}`;
   private dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  private body = viewChild.required<ElementRef<HTMLElement>>('body');
+  // The body scrolls and has no control to focus: it takes the focus itself, for the arrow keys
+  protected readonly scrollable = signal(false);
   // A drag that starts in the panel and ends on the backdrop must not close it
   private pressedBackdrop = false;
 
@@ -65,16 +72,25 @@ export class DialogComponent {
       body.style.overflow = 'hidden';
       onCleanup(() => (body.style.overflow = overflow));
     });
+
+    // Its size changes when the dialog opens, and with the screen
+    afterRenderEffect((onCleanup) => {
+      if (!this.isBrowser || !this.open()) return;
+      const el = this.body().nativeElement;
+      const observer = new ResizeObserver(() =>
+        this.scrollable.set(el.scrollHeight > el.clientHeight && !el.querySelector(CONTROLS)),
+      );
+      observer.observe(el);
+      onCleanup(() => observer.disconnect());
+    });
   }
 
   // First control of the body or footer rather than the close button, unless one asks for the
   // focus with autofocus
   private focusContent(el: HTMLDialogElement) {
     if (el.querySelector('[autofocus]')) return;
-    const controls =
-      'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled)';
     for (const part of ['.dialog-body', '.dialog-footer']) {
-      const control = el.querySelector(part)?.querySelector<HTMLElement>(controls);
+      const control = el.querySelector(part)?.querySelector<HTMLElement>(CONTROLS);
       if (control) return control.focus();
     }
   }

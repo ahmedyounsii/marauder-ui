@@ -53,14 +53,14 @@ const ICONS: Record<AppToast['type'], { severity: IconSeverity; icon: string }> 
       --m-toast-title-font-size: 0.875rem;
       --m-toast-title-color: var(--m-surface-800);
       --m-toast-message-font-size: 0.8rem;
-      --m-toast-message-color: var(--m-surface-500);
+      --m-toast-message-color: var(--m-surface-600);
       --m-toast-image-size: 40px;
 
       /* Left border and icon, by type */
-      --m-toast-info-color: var(--m-blue-500);
-      --m-toast-success-color: var(--m-green-500);
-      --m-toast-warn-color: var(--m-orange-500);
-      --m-toast-error-color: var(--m-red-500);
+      --m-toast-info-color: var(--m-info-color);
+      --m-toast-success-color: var(--m-success-color);
+      --m-toast-warn-color: var(--m-warn-color);
+      --m-toast-error-color: var(--m-danger-color);
     }
 
     @media (max-width: 600px) {

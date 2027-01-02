@@ -2,7 +2,7 @@
 // Defaults of the variables. :where() keeps them weak: any rule on m-confirm-dialog overrides them
 :where(:host) {
   --m-confirm-text-font-size: 1em;
-  --m-confirm-text-color: var(--m-surface-500);
+  --m-confirm-text-color: var(--m-surface-600);
 }
 
 .confirm-text {

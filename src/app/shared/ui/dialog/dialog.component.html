@@ -18,7 +18,13 @@
         <m-button severity="secondary" variant="text" size="xs" iconOnly icon="mi mi-close" [ariaLabel]="'common.close' | mTranslate" [title]="'common.close' | mTranslate" (click)="close()" />
       }
     </header>
-    <div class="dialog-body">
+    <div
+      #body
+      class="dialog-body"
+      [attr.tabindex]="scrollable() ? 0 : null"
+      [attr.role]="scrollable() && header() ? 'region' : null"
+      [attr.aria-labelledby]="scrollable() && header() ? titleId : null"
+    >
       <ng-content />
     </div>
     <footer class="dialog-footer">

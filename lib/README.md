@@ -608,6 +608,16 @@ m-panel {
 }
 ```
 
+**Readable colors:** these tokens keep 4.5:1, in light and dark mode. Use them for your own elements, rather than a shade:
+
+| Token | For |
+| ----- | --- |
+| `--m-primary-color`, `--m-primary-hover-color`, `--m-primary-active-color` | The background of a filled element |
+| `--m-primary-contrast-color` | The text on it |
+| `--m-primary-text-color` | A text in the primary color, on the page |
+
+`success`, `info`, `warn` and `danger` have the same five: `--m-danger-color`, `--m-danger-text-color`...
+
 The classes of the next sections are in `utilities.css`.
 
 ## Spacing
@@ -685,7 +695,7 @@ These are the weights of the Montserrat font that comes with the library.
 | Class | Color |
 | ----- | ----- |
 | `text-0`, `text-50`, `text-100` ... `text-950` | `--m-surface-*` |
-| `text-primary` | `--m-primary-color` |
+| `text-primary` | `--m-primary-text-color` |
 | `text-primary-50`, `text-primary-100` ... `text-primary-950` | `--m-primary-*` |
 
 They follow the selected colors. The shades are reversed in dark mode, so `text-700` stays readable in both modes.

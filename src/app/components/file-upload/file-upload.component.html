@@ -1,5 +1,7 @@
 <div
   class="zone"
+  role="group"
+  [attr.aria-disabled]="isDisabled() || null"
   [class.dragging]="dragging()"
   (dragover)="onDragOver($event)"
   (dragleave)="onDragLeave($event)"

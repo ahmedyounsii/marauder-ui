@@ -86,13 +86,13 @@ export interface BreadcrumbClick {
     :where(:host) {
       --m-breadcrumb-gap: 8px;
       --m-breadcrumb-font-size: 14px;
-      --m-breadcrumb-color: var(--m-surface-500);
+      --m-breadcrumb-color: var(--m-surface-600);
       --m-breadcrumb-hover-color: var(--m-surface-800);
       --m-breadcrumb-current-color: var(--m-surface-800);
       --m-breadcrumb-current-font-weight: 600;
       --m-breadcrumb-separator-size: 10px;
       --m-breadcrumb-separator-color: var(--m-surface-400);
-      --m-breadcrumb-focus-color: var(--m-primary-500);
+      --m-breadcrumb-focus-color: var(--m-primary-color);
       --m-breadcrumb-max-label-width: 16rem;
     }
 

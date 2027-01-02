@@ -13,9 +13,9 @@
   --m-paginator-item-hover-background: var(--m-surface-100);
   --m-paginator-item-hover-color: var(--m-surface-800);
   --m-paginator-item-selected-background: color-mix(in srgb, var(--m-primary-500) 14%, transparent);
-  --m-paginator-item-selected-color: var(--m-primary-500);
+  --m-paginator-item-selected-color: var(--m-primary-text-color);
   --m-paginator-icon-size: 16px;
-  --m-paginator-focus-color: var(--m-primary-500);
+  --m-paginator-focus-color: var(--m-primary-color);
 }
 
 :host {

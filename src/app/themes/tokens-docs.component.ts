@@ -154,7 +154,7 @@ const text = ({ name, value, comment, states }: Token) =>
     }
     button:focus-visible,
     .scroll:focus-visible {
-      outline: 2px solid var(--m-primary-500);
+      outline: 2px solid var(--m-primary-color);
       outline-offset: 2px;
     }
     code {

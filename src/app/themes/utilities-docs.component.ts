@@ -43,6 +43,7 @@ const steps = (prefix: string) =>
 const named = (names: string, detail = '') => names.split(' ').map((name) => [name, detail] as const);
 
 function colors(prefix: string, demo: Demo, context?: Group['context']): Group[] {
+  const primary = prefix === 'text' ? '--m-primary-text-color' : '--m-primary-color';
   return [
     {
       title: 'Surface',
@@ -55,7 +56,7 @@ function colors(prefix: string, demo: Demo, context?: Group['context']): Group[]
       demo,
       context,
       classes: [
-        [`${prefix}-primary`, '--m-primary-color'],
+        [`${prefix}-primary`, primary],
         ...SHADES.map(
           (shade) => [`${prefix}-primary-${shade}`, `--m-primary-${shade}`] as const,
         ),
@@ -70,7 +71,7 @@ function colors(prefix: string, demo: Demo, context?: Group['context']): Group[]
       context: () => (prefix === 'bg' ? 'bg-100' : ''),
       classes: [
         [`hover:${prefix}-300`, '--m-surface-300'],
-        [`hover:${prefix}-primary`, '--m-primary-color'],
+        [`hover:${prefix}-primary`, primary],
         [`hover:${prefix}-primary-300`, '--m-primary-300'],
       ],
     },
@@ -518,7 +519,7 @@ export type UtilitiesPage = keyof typeof PAGES;
       text-decoration: underline;
     }
     button:focus-visible {
-      outline: 2px solid var(--m-primary-500);
+      outline: 2px solid var(--m-primary-color);
       outline-offset: 2px;
     }
     code {
