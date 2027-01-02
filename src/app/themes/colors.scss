@@ -1103,12 +1103,13 @@
   --m-surface-900: var(--m-surface-palette-900);
   --m-surface-950: var(--m-surface-palette-950);
 
-  /* Filled elements: the first shade a white text can be read on. Emerald here, the others below */
+  /* Filled elements. The color is always 500, with every palette and in both modes: only set it here.
+     White can't be read on 500: the text is dark, and they get lighter under it */
   --m-primary-color: var(--m-primary-500);
-  --m-primary-hover-color: var(--m-primary-600);
-  --m-primary-active-color: var(--m-primary-700);
-  --m-primary-contrast-color: #ffffff;
-  /* A bit darker than the filled elements: it is also read on tints and gray backgrounds */
+  --m-primary-hover-color: var(--m-primary-400);
+  --m-primary-active-color: var(--m-primary-300);
+  --m-primary-contrast-color: #09090b;
+  /* Darker than the filled elements: it is read on the page, tints and gray backgrounds */
   --m-primary-text-color: color-mix(in srgb, var(--m-primary-700), var(--m-primary-800));
 
   --m-success-color: var(--m-green-700);
@@ -1139,23 +1140,16 @@
 
 /* :where() keeps these as weak as :root, so that an app can still set the tokens there */
 :root:where([data-primary='blue'], [data-primary='violet'], [data-primary='rose']) {
-  --m-primary-color: var(--m-primary-500);
-  --m-primary-hover-color: var(--m-primary-600);
-  --m-primary-active-color: var(--m-primary-700);
-  --m-primary-text-color: var(--m-primary-600);
+  --m-primary-text-color: var(--m-primary-700);
 }
 
 :root:where([data-primary='orange']) {
-  --m-primary-color: var(--m-primary-500);
-  --m-primary-hover-color: var(--m-primary-400);
-  --m-primary-active-color: var(--m-primary-300);
   --m-primary-contrast-color: #431407;
   --m-primary-text-color: var(--m-primary-800);
 }
 
-/* Dark: the text on the filled elements is as dark as the page, so 500 can stay */
+/* Dark: the text on the filled elements is as dark as the page. The shades are reversed: 600 is lighter */
 :root:where(.m-dark) {
-  --m-primary-color: var(--m-primary-500);
   --m-primary-hover-color: var(--m-primary-600);
   --m-primary-active-color: var(--m-primary-700);
   --m-primary-contrast-color: var(--m-surface-0);
@@ -1188,7 +1182,6 @@
 
 /* White can't be read on yellow: dark texts and icons, in both modes, and no dark shade under them */
 :root:where([data-primary='yellow']) {
-  --m-primary-color: var(--m-primary-500);
   --m-primary-hover-color: var(--m-primary-600);
   --m-primary-active-color: var(--m-primary-600);
   --m-primary-contrast-color: #422006;

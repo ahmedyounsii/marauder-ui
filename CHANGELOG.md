@@ -7,7 +7,7 @@ What changes for the apps that use `marauder-ui`. The versions follow [Semantic 
 ### Breaking
 
 - `ThemeService.primary()` is a `ThemePrimary`: a `PrimaryColor`, or the brand color of the app. Only the types of an app that stores it as a `PrimaryColor` change.
-- Colors: the filled elements, the links and the selected texts are darker in light mode, to be readable (see **Changed**). `--m-primary-color` is no longer always `--m-primary-500`: use `--m-primary-500` for the bright shade.
+- Colors: the filled elements of the statuses, the links and the selected texts are darker in light mode, to be readable (see **Changed**). `--m-primary-color` stays `--m-primary-500`, with every palette and in both modes.
 
 ### Added
 
@@ -36,7 +36,7 @@ What changes for the apps that use `marauder-ui`. The versions follow [Semantic 
 ### Changed
 
 - Contrast: the texts of the components reach 4.5:1 (WCAG AA), in light and dark mode.
-  - Light mode: the filled elements take a darker shade under a white text. Orange and yellow stay bright, with a dark text.
+  - Light mode: the filled elements of the statuses take a darker shade under a white text. The primary and `warn` ones stay bright, with a dark text, and get lighter on hover.
   - Dark mode: the filled buttons and badges of the statuses have a dark text instead of a white one.
   - Placeholders, hints and other muted texts take `--m-surface-600` instead of `--m-surface-500`.
   - New tokens: `--m-primary-text-color` for a text in the primary color, and `--m-success-*`, `--m-info-*`, `--m-warn-*` and `--m-danger-*` for the statuses. `text-primary` uses the first one.

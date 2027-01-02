@@ -612,7 +612,7 @@ m-panel {
 
 | Token | For |
 | ----- | --- |
-| `--m-primary-color`, `--m-primary-hover-color`, `--m-primary-active-color` | The background of a filled element |
+| `--m-primary-color`, `--m-primary-hover-color`, `--m-primary-active-color` | The background of a filled element. `--m-primary-color` is always `--m-primary-500` |
 | `--m-primary-contrast-color` | The text on it |
 | `--m-primary-text-color` | A text in the primary color, on the page |
 
