@@ -109,6 +109,7 @@ export * from './app/services/toast/toast.service';
 export * from './app/services/ui-config';
 export * from './app/shared/a11y/keyboard';
 export * from './app/shared/i18n/translate.pipe';
+export * from './app/shared/scroll/lock-scroll';
 export * from './app/shared/text/searchable';
 export * from './app/shared/ui/dialog/dialog.component';
 export * from './app/themes/palettes';

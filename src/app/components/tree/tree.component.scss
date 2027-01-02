@@ -30,6 +30,8 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  display: grid;
+  row-gap: var(--m-spacing-xs);
 }
 
 .search {
@@ -80,13 +82,17 @@
 }
 
 .row {
+  // The indent is a margin: the background starts at the node, and is as wide as its content
+  --indent: calc(var(--m-tree-level) * var(--m-tree-indent));
   position: relative;
   display: flex;
   align-items: center;
   gap: var(--m-tree-row-gap);
+  box-sizing: border-box;
+  max-width: calc(100% - var(--indent));
+  margin-inline-start: var(--indent);
   min-height: var(--m-tree-row-height);
   padding: var(--m-tree-row-padding);
-  padding-inline-start: calc(8px + var(--m-tree-level) * var(--m-tree-indent));
   border-radius: var(--m-tree-row-radius);
   cursor: pointer;
   user-select: none;
@@ -98,6 +104,12 @@
   &.selected {
     background: var(--m-tree-selected-background);
     color: var(--m-tree-selected-color);
+
+    // The whole row takes the color, not only the label
+    .toggler,
+    .icon {
+      color: inherit;
+    }
   }
 
   &.disabled {
@@ -124,7 +136,7 @@
   &[data-drop='after']::after {
     content: '';
     position: absolute;
-    inset-inline: calc(8px + var(--m-tree-level) * var(--m-tree-indent)) 0;
+    inset-inline: 8px 0;
     height: 2px;
     background: var(--m-tree-drop-color);
     pointer-events: none;

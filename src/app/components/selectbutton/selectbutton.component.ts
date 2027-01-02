@@ -1,14 +1,11 @@
 import {
-  afterNextRender,
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
   ElementRef,
   inject,
   input,
   model,
-  signal,
 } from '@angular/core';
 import { focusByArrow } from '../../shared/a11y/keyboard';
 import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
@@ -45,7 +42,6 @@ export const toSelectOptions = <T>(
       role: 'group',
       '[class.fluid]': 'fluid()',
       '[class.vertical]': "layout() === 'vertical'",
-      '[class.wrapped]': 'wrapped()',
       '[attr.aria-label]': 'ariaLabel() || null',
       '(keydown)': 'onKeydown($event)',
     }
@@ -60,26 +56,7 @@ export class SelectButtonComponent<T = string> {
   readonly layout = input<'horizontal' | 'vertical'>('horizontal');
   readonly disabled = input(false, { transform: booleanAttribute });
 
-  // True when the buttons no longer fit on one line: shown as separate buttons
-  readonly wrapped = signal(false);
-
   private host = inject<ElementRef<HTMLElement>>(ElementRef);
-
-  constructor() {
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const observer = new ResizeObserver(() => this.checkWrapped());
-      observer.observe(this.host.nativeElement);
-      destroyRef.onDestroy(() => observer.disconnect());
-    });
-  }
-
-  private checkWrapped() {
-    const buttons = this.host.nativeElement.querySelectorAll('button');
-    const first = buttons[0];
-    const last = buttons[buttons.length - 1];
-    this.wrapped.set(!!first && last.offsetTop > first.offsetTop);
-  }
 
   // Only the picked button (or the first) is in the Tab order, the arrows reach the others
   protected tabIndex(index: number): number {

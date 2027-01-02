@@ -18,6 +18,7 @@ import {
 } from '@angular/core';
 import { LanguageService } from '../../services/language.service';
 import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
+import { lockScroll } from '../../shared/scroll/lock-scroll';
 import { searchable } from '../../shared/text/searchable';
 
 export type CommandPaletteItem = {
@@ -137,10 +138,7 @@ export class CommandPaletteComponent {
         this.query.set('');
       }
       // The page can't scroll while open
-      const { body } = this.document;
-      const overflow = body.style.overflow;
-      body.style.overflow = 'hidden';
-      onCleanup(() => (body.style.overflow = overflow));
+      onCleanup(lockScroll(this.document));
     });
     afterRenderEffect(() => {
       if (this.open()) this.field()?.nativeElement.focus();

@@ -37,6 +37,22 @@ class Host {
   }
 }
 
+@Component({
+  imports: [HeaderNavComponent],
+  template: `
+    <m-header-nav [items]="items()">
+      <ng-template #logo><b id="logo">Logo</b></ng-template>
+      <ng-template #left let-mobile
+        ><b id="left">{{ mobile ? 'S' : 'Shop' }}</b></ng-template
+      >
+      <ng-template #actions><b id="actions">Sam</b></ng-template>
+    </m-header-nav>
+  `,
+})
+class LeftHost {
+  readonly items = signal<HeaderNavItem[]>([]);
+}
+
 const item = (label: string) => byText('m-header-nav .item', label);
 const click = async (fixture: ComponentFixture<unknown>, element: HTMLElement) => {
   element.click();
@@ -63,6 +79,23 @@ describe('HeaderNavComponent', () => {
     expect(findAll('.toggle')).toHaveLength(0);
     expect(find('.bar').getAttribute('aria-label')).toBe('Main navigation');
     expect(await accessibilityProblems()).toEqual([]);
+  });
+
+  it('has #left next to the logo, over the free space when there are no items', async () => {
+    const fixture = await render(LeftHost);
+    const box = (selector: string) => find(selector).getBoundingClientRect();
+    expect(findAll('.bar')).toHaveLength(0);
+    expect(box('.left').left).toBeGreaterThan(box('#logo').right);
+    expect(box('.actions').left - box('.left').right).toBeLessThan(20);
+    expect(find('#left').textContent).toBe('Shop');
+
+    fixture.componentInstance.items.set([{ label: 'Home' }]);
+    await fixture.whenStable();
+    expect(box('.left').width).toBeCloseTo(box('#left').width, 0);
+    expect(box('.bar').left).toBeGreaterThan(box('.left').right);
+
+    await page.viewport(500, 800);
+    await vi.waitFor(() => expect(find('#left').textContent).toBe('S'));
   });
 
   it('marks the current item', async () => {

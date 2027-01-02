@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 
-export type MessageSeverity = 'success' | 'info' | 'warn' | 'error';
+export type MessageSeverity = 'primary' | 'secondary' | 'success' | 'info' | 'warn' | 'error';
 
 const ICONS: Record<MessageSeverity, string> = {
+  primary: 'mi mi-info-circle',
+  secondary: 'mi mi-info-circle',
   success: 'mi mi-tick-circle',
   info: 'mi mi-info-circle',
   warn: 'mi mi-warning-triangle',

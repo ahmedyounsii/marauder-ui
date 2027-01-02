@@ -33,7 +33,7 @@ import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@ang
       --m-card-shadow: none;
       --m-card-padding: 16px;
       --m-card-gap: 8px;
-      --m-card-title-font-size: 16px;
+      --m-card-title-font-size: 14px;
       --m-card-title-font-weight: 600;
       --m-card-title-color: var(--m-surface-800);
       --m-card-subtitle-font-size: 13px;
@@ -42,6 +42,7 @@ import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@ang
       --m-card-content-color: var(--m-surface-600);
       --m-card-media-height: auto;
       --m-card-footer-gap: 8px;
+      --m-card-header-min-height: 40px;
     }
 
     :host {
@@ -66,7 +67,9 @@ import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@ang
       display: flex;
       align-items: flex-start;
       gap: var(--m-card-gap);
-      padding: var(--m-card-padding) var(--m-card-padding) 0;
+      padding: var(--m-spacing-sm-plus) var(--m-spacing-md);
+      border-bottom: var(--m-card-border);
+      min-height: var(--m-card-header-min-height);
     }
 
     .titles {

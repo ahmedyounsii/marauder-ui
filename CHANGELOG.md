@@ -13,7 +13,10 @@ What changes for the apps that use `marauder-ui`. The versions follow [Semantic 
 
 - Brand color: `provideUi({ theme: { primary: '#7c3aed' } })` and `ThemeService.setPrimary('#7c3aed')` make every shade from one color, or take your own shades. `theme` also sets the default `surface` and `mode`.
 - The documentation lists the CSS variables of every component, with a search.
+- Spacing tokens between two steps: `--m-spacing-xs-plus` (6px) and `--m-spacing-sm-plus` (12px).
 - Border width classes: `border-[1px]` adds a solid border, from `border-[0px]` to `border-[8px]`. The `border-*` color classes set its color: `border-[1px] border-50`.
+- Message: the `primary` and `secondary` severities.
+- HeaderNav: `<ng-template #left let-mobile>`, next to the logo, e.g. for a breadcrumb. Without `items`, it takes the free space.
 - Editable table: an asterisk in the header of the required columns.
 - Table: `requiredFields` puts that asterisk on the columns given, and `--m-table-required-color` sets its color.
 - New components:
@@ -44,6 +47,12 @@ What changes for the apps that use `marauder-ui`. The versions follow [Semantic 
   - New tokens: `--m-primary-text-color` for a text in the primary color, and `--m-success-*`, `--m-info-*`, `--m-warn-*` and `--m-danger-*` for the statuses. `text-primary` uses the first one.
 - Dialog: a long text without a control scrolls with the keyboard.
 - Editable table: an empty required field turns red, without the message under it.
+- Sidebar: collapsed, the mouse over its header no longer opens it.
+- Tree: the icon and the chevron of a selected row take `--m-tree-selected-color`, like its label. A row is as wide as its content, and its indent is a margin: the background starts at the node.
+
+### Fixed
+
+- Dialog, drawers, command palette and image viewer: with `reset.css`, opening one on a scrolled page no longer hides the header and moves the sidebar to the top. The page behind no longer scrolls, and doesn't move when its scrollbar goes away.
 
 ## 0.2.0 - 2026-12-31
 

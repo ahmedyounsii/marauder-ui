@@ -13,6 +13,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { UiTranslatePipe } from '../../i18n/translate.pipe';
+import { lockScroll } from '../../scroll/lock-scroll';
 import { ButtonComponent } from '../../../components/button/button.component';
 
 let nextId = 0;
@@ -67,10 +68,7 @@ export class DialogComponent {
         this.focusContent(el);
       }
       // The page can't scroll while open
-      const body = this.document.body;
-      const overflow = body.style.overflow;
-      body.style.overflow = 'hidden';
-      onCleanup(() => (body.style.overflow = overflow));
+      onCleanup(lockScroll(this.document));
     });
 
     // Its size changes when the dialog opens, and with the screen

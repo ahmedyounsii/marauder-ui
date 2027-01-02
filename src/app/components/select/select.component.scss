@@ -29,12 +29,12 @@
   --m-select-list-max-height: 15rem;
   --m-select-search-height: 2.25rem;
   --m-select-search-font-size: 14px;
-  --m-select-option-padding: 0.35rem 0.75rem;
+  --m-select-option-padding: 0.4rem 0.75rem;
   --m-select-option-gap: 8px;
   --m-select-option-font-size: var(--m-select-font-size);
-  --m-select-option-radius: calc(var(--m-input-radius) - 4px);
-  --m-select-option-active-background: var(--m-surface-100);
-  --m-select-option-selected-background: var(--m-surface-100);
+  --m-select-option-radius: var(--m-input-radius);
+  --m-select-option-active-background: var(--m-surface-50);
+  --m-select-option-selected-background: var(--m-surface-50);
   --m-select-option-selected-color: var(--m-primary-text-color);
   --m-select-empty-color: var(--m-surface-600);
   --m-select-group-padding: 0.5rem 0.75rem 0.25rem;

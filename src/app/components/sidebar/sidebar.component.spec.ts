@@ -73,8 +73,16 @@ class TileHost {
 const toggle = () => find('.toggle button');
 const texts = () => findAll('m-sidebar .item').map((item) => item.textContent!.trim());
 const compact = () => find('.panel').classList.contains('compact');
-const point = async (fixture: ComponentFixture<Host>, type: string, pointerType = 'mouse') => {
-  find('.panel').dispatchEvent(new PointerEvent(type, { pointerType }));
+const over = async (
+  fixture: ComponentFixture<unknown>,
+  selector = 'm-sidebar nav',
+  pointerType = 'mouse',
+) => {
+  find(selector).dispatchEvent(new PointerEvent('pointerover', { pointerType, bubbles: true }));
+  await fixture.whenStable();
+};
+const leave = async (fixture: ComponentFixture<unknown>) => {
+  find('.panel').dispatchEvent(new PointerEvent('pointerleave', { pointerType: 'mouse' }));
   await fixture.whenStable();
 };
 const click = async (fixture: ComponentFixture<unknown>, element: HTMLElement) => {
@@ -143,33 +151,48 @@ describe('SidebarComponent', () => {
     find('m-sidebar').style.transition = 'none';
     fixture.componentInstance.collapsed.set(true);
     await fixture.whenStable();
-    await point(fixture, 'pointerenter');
+    await over(fixture);
     expect(compact()).toBe(true);
-    await point(fixture, 'pointerleave');
+    await leave(fixture);
 
     fixture.componentInstance.hover.set(true);
-    await point(fixture, 'pointerenter', 'touch');
+    await over(fixture, 'm-sidebar nav', 'touch');
     expect(compact()).toBe(true);
-    await point(fixture, 'pointerenter');
+    await over(fixture);
     expect(compact()).toBe(false);
     expect(find('m-sidebar').offsetWidth).toBe(64);
     expect(fixture.componentInstance.collapsed()).toBe(true);
-    await point(fixture, 'pointerleave');
+    await leave(fixture);
     expect(compact()).toBe(true);
   });
 
   it('opens with the mouse by default', async () => {
     const fixture = await render(DefaultHost);
     expect(compact()).toBe(true);
-    find('.panel').dispatchEvent(new PointerEvent('pointerenter', { pointerType: 'mouse' }));
-    await fixture.whenStable();
+    await over(fixture);
     expect(compact()).toBe(false);
+  });
+
+  it('does not open from the header, that only keeps it open', async () => {
+    const fixture = await render(Host);
+    fixture.componentInstance.hover.set(true);
+    fixture.componentInstance.collapsed.set(true);
+    await fixture.whenStable();
+    await over(fixture, '.header');
+    await over(fixture, '.toggle button');
+    expect(compact()).toBe(true);
+    await over(fixture);
+    expect(compact()).toBe(false);
+    await over(fixture, '.header');
+    expect(compact()).toBe(false);
+    await leave(fixture);
+    expect(compact()).toBe(true);
   });
 
   it('closes on the button with the mouse still over it', async () => {
     const fixture = await render(Host);
     fixture.componentInstance.hover.set(true);
-    await point(fixture, 'pointerenter');
+    await over(fixture);
     await click(fixture, toggle());
     expect(compact()).toBe(true);
   });
@@ -178,9 +201,9 @@ describe('SidebarComponent', () => {
     const fixture = await render(Host);
     fixture.componentInstance.hover.set(true);
     fixture.componentInstance.collapsed.set(true);
-    await point(fixture, 'pointerenter');
+    await over(fixture);
     find('m-sidebar input').dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
-    await point(fixture, 'pointerleave');
+    await leave(fixture);
     expect(compact()).toBe(false);
     find('m-sidebar input').dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
     await fixture.whenStable();

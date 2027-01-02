@@ -19,6 +19,7 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { trapTab } from '../../shared/a11y/keyboard';
+import { lockScroll } from '../../shared/scroll/lock-scroll';
 
 export const MOBILE_QUERY = '(max-width: 900px)';
 
@@ -41,8 +42,6 @@ export function injectIsMobile(): Signal<boolean> {
 
 // Shown drawers, last one on top: only the top one reacts to Escape
 const openDrawers: BottomDrawerComponent[] = [];
-// Body scroll stays locked while at least one drawer asks for it
-let scrollLocks = 0;
 
 // Native-like bottom sheet: slides up, drags down to close, closes on backdrop and Escape.
 // Mount it with @if and unmount it on (doClose); call close() to dismiss it with the animation.
@@ -91,10 +90,7 @@ export class BottomDrawerComponent implements OnInit, OnDestroy {
   constructor() {
     effect((onCleanup) => {
       if (!this.isBrowser || !this.asDrawer() || !this.blockScroll()) return;
-      if (scrollLocks++ === 0) this.document.body.style.overflow = 'hidden';
-      onCleanup(() => {
-        if (--scrollLocks === 0) this.document.body.style.overflow = '';
-      });
+      onCleanup(lockScroll(this.document));
     });
     afterNextRender(() => {
       if (!this.asDrawer()) return;

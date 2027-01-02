@@ -138,6 +138,20 @@ describe('contrast of the color tokens', () => {
     ).toEqual([]);
   });
 
+  // The text and the background of m-message
+  it('reads the primary and secondary messages', () => {
+    const message = (tone: string, share: number): [Rgb, Rgb] => [
+      color(`color-mix(in srgb, var(--m-${tone}) ${share}%, var(--m-surface-950))`),
+      color(`color-mix(in srgb, var(--m-${tone}) 10%, var(--m-surface-0))`),
+    ];
+    expect(
+      unreadable([...PRIMARY_COLORS, ...BRANDS], () => ({
+        primary: message('primary-color', 40),
+        secondary: message('surface-500', 45),
+      })),
+    ).toEqual([]);
+  });
+
   it('reads the muted texts on the page', () => {
     expect(
       unreadable(['emerald'], () => ({ muted: [token('surface-600'), token('surface-0')] })),

@@ -59,7 +59,7 @@ const controlOf = (element: HTMLElement): HTMLElement =>
       --m-menu-font-size: 14px;
       --m-menu-item-padding: 0.35rem 0.75rem;
       --m-menu-item-gap: 10px;
-      --m-menu-item-radius: 0;
+      --m-menu-item-radius: var(--m-card-radius);
       --m-menu-item-active-background: var(--m-surface-100);
       --m-menu-focus-color: var(--m-primary-color);
       --m-menu-icon-size: 1em;
