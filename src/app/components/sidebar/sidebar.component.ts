@@ -69,8 +69,8 @@ function toggled(ids: ReadonlySet<string>, id: string): ReadonlySet<string> {
 //   <ng-template #logo><img src="logo.svg" alt="My app" /></ng-template>
 //   <ng-template #footer let-collapsed>...</ng-template>
 // </m-sidebar>
-// Collapsed, it only keeps the icons, and the mouse opens it over the page: not with
-// [expandOnHover]="false".
+// Collapsed, it only keeps the icons, and the mouse opens it over the page: not from the header,
+// and not with [expandOnHover]="false".
 // Links are plain <a href>: for the Angular router, call event.preventDefault() in (itemClick)
 // and navigate.
 @Component({
@@ -95,7 +95,7 @@ export class SidebarComponent {
   // Only the icons: also [(collapsed)]
   readonly collapsed = input(false, { transform: booleanAttribute });
   readonly collapsedChange = output<boolean>();
-  // Collapsed, the mouse opens it over the page
+  // Collapsed, the mouse opens it over the page, except from the header
   readonly expandOnHover = input(true, { transform: booleanAttribute });
   // The icons are small m-icon, on a square tinted with the color of the item
   readonly iconTile = input(false, { transform: booleanAttribute });
@@ -176,8 +176,10 @@ export class SidebarComponent {
     if (this.isCollapsed()) this.hovered.set(false);
   }
 
-  protected onEnter(event: PointerEvent) {
-    if (event.pointerType !== 'touch') this.hovered.set(true);
+  // The header doesn't open it, but keeps it open once the mouse comes from below
+  protected onOver(event: PointerEvent, header: HTMLElement) {
+    if (event.pointerType === 'touch' || header.contains(event.target as Node)) return;
+    this.hovered.set(true);
   }
 
   protected openSearch() {

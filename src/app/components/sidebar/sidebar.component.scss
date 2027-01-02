@@ -10,6 +10,7 @@
   --m-sidebar-shadow: var(--m-shadow-lg);
   --m-sidebar-z-index: 10;
   --m-sidebar-logo-height: 28px;
+  --m-sidebar-logo-container-height: 60px;
   --m-sidebar-search-radius: var(--m-card-radius);
   --m-sidebar-font-size: var(--m-font-size-sm);
   --m-sidebar-item-gap: 5px;
@@ -85,6 +86,7 @@
   align-items: center;
   gap: var(--m-sidebar-gap);
   padding: var(--m-sidebar-padding);
+  height: var(--m-sidebar-logo-container-height);
 }
 
 .logo {

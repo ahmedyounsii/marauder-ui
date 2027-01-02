@@ -3,7 +3,7 @@
 }
 
 figcaption {
-  margin-bottom: 12px;
+  margin-bottom: var(--m-spacing-md);
   color: var(--m-chart-title-color);
   font-size: var(--m-chart-title-font-size);
   font-weight: var(--m-chart-title-font-weight);

@@ -1,9 +1,10 @@
 // Defaults of the variables. :where() keeps them weak: any rule on m-stepper overrides them
 :where(:host) {
   --m-stepper-gap: 12px;
-  --m-stepper-marker-size: 28px;
+  --m-stepper-marker-size: 32px;
   --m-stepper-marker-font-size: 12px;
   --m-stepper-marker-radius: 50%;
+  --m-stepper-marker-icon-size: 1rem;
   --m-stepper-marker-background: var(--m-surface-0);
   --m-stepper-marker-color: var(--m-surface-600);
   --m-stepper-marker-border-color: var(--m-surface-300);
@@ -94,7 +95,7 @@
     color 0.2s;
 
   i {
-    font-size: 0.9em;
+    font-size: var(--m-stepper-marker-icon-size);
   }
 
   .current & {

@@ -14,7 +14,10 @@
 }
 <span class="visually-hidden" role="status">
   @if (found(); as found) {
-    {{ (found.count === 1 ? 'common.oneResult' : 'common.results') | mTranslate: { count: found.count } }}
+    {{
+      (found.count === 1 ? 'common.oneResult' : 'common.results')
+        | mTranslate: { count: found.count }
+    }}
   }
 </span>
 @if (reorderable()) {
@@ -28,7 +31,9 @@
   class="tree"
   role="tree"
   [attr.aria-label]="ariaLabel() || null"
-  [attr.aria-multiselectable]="selectionMode() === 'multiple' || selectionMode() === 'checkbox' || null"
+  [attr.aria-multiselectable]="
+    selectionMode() === 'multiple' || selectionMode() === 'checkbox' || null
+  "
   (keydown)="onKeydown($event)"
 >
   @for (row of rows(); track row.node.key) {
@@ -54,16 +59,16 @@
       (click)="onRowClick(row, $event)"
       (focus)="focusedKey.set(row.node.key)"
     >
-      <span
-        class="toggler"
-        [class.open]="isExpanded(row.node)"
-        aria-hidden="true"
-        (click)="$event.stopPropagation(); toggleExpanded(row.node)"
-      >
-        @if (hasChildren(row.node)) {
+      @if (hasChildren(row.node)) {
+        <span
+          class="toggler"
+          [class.open]="isExpanded(row.node)"
+          aria-hidden="true"
+          (click)="$event.stopPropagation(); toggleExpanded(row.node)"
+        >
           <i class="mi mi-chevron-right"></i>
-        }
-      </span>
+        </span>
+      }
       @if (selectionMode() === 'checkbox') {
         <span class="check" [attr.data-state]="checkState(row.node)" aria-hidden="true">
           @if (checkState(row.node) === 'checked') {
@@ -74,7 +79,10 @@
         </span>
       }
       @if (nodeTpl(); as tpl) {
-        <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: row.node }" />
+        <ng-container
+          [ngTemplateOutlet]="tpl"
+          [ngTemplateOutletContext]="{ $implicit: row.node }"
+        />
       } @else {
         @if (iconOf(row.node)) {
           <i class="icon" [class]="iconOf(row.node)" aria-hidden="true"></i>

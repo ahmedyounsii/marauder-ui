@@ -43,7 +43,7 @@ export interface HeaderNavItemClick {
   event: MouseEvent;
 }
 
-// Context of the actions: let-mobile, true while the items are behind the menu button
+// Context of #left and #actions: let-mobile, true while the items are behind the menu button
 export type HeaderNavActionsContext = { $implicit: boolean };
 
 type Entry = {
@@ -59,9 +59,11 @@ type Entry = {
 const holds = ({ children }: Entry, id: string): boolean =>
   children.some((child) => child.id === id || holds(child, id));
 
-// Main navigation at the top of the page: the logo, the items, and the actions at the end.
+// Main navigation at the top of the page: the logo, what is next to it (e.g. a breadcrumb), the
+// items, and the actions at the end.
 // <m-header-nav [items]="items" [(active)]="page">
 //   <ng-template #logo><img src="logo.svg" alt="My app" /></ng-template>
+//   <ng-template #left let-mobile>...</ng-template>
 //   <ng-template #actions let-mobile>...</ng-template>
 // </m-header-nav>
 // On mobile, the items are in a drawer, opened by a button before the logo.
@@ -92,6 +94,7 @@ export class HeaderNavComponent {
   readonly itemClick = output<HeaderNavItemClick>();
 
   protected readonly logoTpl = contentChild<TemplateRef<unknown>>('logo');
+  protected readonly leftTpl = contentChild<TemplateRef<HeaderNavActionsContext>>('left');
   protected readonly actionsTpl = contentChild<TemplateRef<HeaderNavActionsContext>>('actions');
   private readonly drawer = viewChild(DrawerComponent);
   private readonly language = inject(LanguageService);

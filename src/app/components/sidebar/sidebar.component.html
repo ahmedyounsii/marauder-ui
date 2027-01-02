@@ -2,10 +2,10 @@
   class="panel"
   [class.compact]="compact()"
   [class.over]="isCollapsed() && !compact()"
-  (pointerenter)="onEnter($event)"
+  (pointerover)="onOver($event, header)"
   (pointerleave)="hovered.set(false)"
 >
-  <div class="header">
+  <div #header class="header">
     @if (logoTpl(); as template) {
       <div class="logo" [hidden]="compact()">
         <ng-container [ngTemplateOutlet]="template" />

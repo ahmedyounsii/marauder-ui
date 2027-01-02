@@ -105,24 +105,6 @@ i {
   height: auto;
 }
 
-// Options on several lines: separate buttons, no group background or border.
-// The group keeps its size (transparent border, same padding) and the buttons
-// get an inset ring instead of a border, so the wrap doesn't toggle back and forth
-:host(.wrapped) {
-  border-color: transparent;
-  background: none;
-
-  button {
-    background: var(--m-selectbutton-bg);
-    box-shadow: inset 0 0 0 1px var(--m-input-border-color);
-
-    &[aria-pressed='true'] {
-      background: var(--m-selectbutton-active-bg);
-      box-shadow: inset 0 0 0 1px var(--m-selectbutton-active-color);
-    }
-  }
-}
-
 // Number of items behind the option
 .count {
   min-width: 18px;

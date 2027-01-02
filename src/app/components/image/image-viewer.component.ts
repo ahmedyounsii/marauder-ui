@@ -13,6 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
+import { lockScroll } from '../../shared/scroll/lock-scroll';
 
 export type ViewerImage = {
   src: string;
@@ -75,10 +76,7 @@ export class ImageViewerComponent {
       }
       if (!dialog.open) dialog.showModal();
       // The page can't scroll while open
-      const { body } = this.document;
-      const overflow = body.style.overflow;
-      body.style.overflow = 'hidden';
-      onCleanup(() => (body.style.overflow = overflow));
+      onCleanup(lockScroll(this.document));
     });
   }
 

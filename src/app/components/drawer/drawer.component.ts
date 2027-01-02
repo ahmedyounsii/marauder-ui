@@ -17,12 +17,11 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { trapTab } from '../../shared/a11y/keyboard';
 import { UiTranslatePipe } from '../../shared/i18n/translate.pipe';
+import { lockScroll } from '../../shared/scroll/lock-scroll';
 import { ButtonComponent } from '../button/button.component';
 
 // Shown drawers, last one on top: only the top one reacts to Escape
 const openDrawers: DrawerComponent[] = [];
-// Body scroll stays locked while at least one drawer asks for it
-let scrollLocks = 0;
 
 // Side drawer: slides in from the left or right, closes on its close button, backdrop and Escape.
 // Modal: the focus moves into it, Tab stays inside, and the focus goes back to the opener.
@@ -62,10 +61,7 @@ export class DrawerComponent implements OnInit, OnDestroy {
   constructor() {
     effect((onCleanup) => {
       if (!this.isBrowser || !this.blockScroll()) return;
-      if (scrollLocks++ === 0) this.document.body.style.overflow = 'hidden';
-      onCleanup(() => {
-        if (--scrollLocks === 0) this.document.body.style.overflow = '';
-      });
+      onCleanup(lockScroll(this.document));
     });
     afterNextRender(() => {
       this.opener = this.document.activeElement as HTMLElement | null;

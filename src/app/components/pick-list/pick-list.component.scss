@@ -6,8 +6,8 @@
   --m-pick-list-border: var(--m-global-border);
   --m-pick-list-radius: var(--m-card-radius);
   --m-pick-list-background: var(--m-surface-0);
-  --m-pick-list-padding: 4px;
-  --m-pick-list-title-padding: 10px 20px 6px;
+  --m-pick-list-padding: var(--m-spacing-sm);
+  --m-pick-list-title-padding: var(--m-spacing-sm-plus);
   --m-pick-list-title-color: var(--m-surface-700);
   --m-pick-list-title-font-size: 14px;
   --m-pick-list-title-font-weight: 600;
@@ -78,6 +78,7 @@
   color: var(--m-pick-list-title-color);
   font-size: var(--m-pick-list-title-font-size);
   font-weight: var(--m-pick-list-title-font-weight);
+  border-bottom: var(--m-pick-list-border);
 }
 
 ul {

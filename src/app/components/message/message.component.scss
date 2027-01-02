@@ -14,6 +14,16 @@
   --m-message-border-color: color-mix(in srgb, var(--m-message-color) 35%, transparent);
 }
 
+:where(:host([data-severity="primary"])) {
+  --m-message-color: var(--m-primary-color);
+  /* Less of the tone: 4.5:1 with a pale brand color too */
+  --m-message-text-color: color-mix(in srgb, var(--m-message-color) 40%, var(--m-surface-950));
+}
+
+:where(:host([data-severity="secondary"])) {
+  --m-message-color: var(--m-surface-500);
+}
+
 :where(:host([data-severity="success"])) {
   --m-message-color: var(--m-green-600);
 }

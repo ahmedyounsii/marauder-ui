@@ -17,6 +17,15 @@
     </div>
   }
 
+  @if (leftTpl(); as template) {
+    <div class="left">
+      <ng-container
+        [ngTemplateOutlet]="template"
+        [ngTemplateOutletContext]="{ $implicit: mobile() }"
+      />
+    </div>
+  }
+
   @if (!mobile() && entries().length) {
     <nav class="bar" [attr.aria-label]="navLabel()">
       <ul role="list">

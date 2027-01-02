@@ -2,7 +2,7 @@
 :where(:host) {
   --m-header-nav-height: 60px;
   --m-header-nav-padding: 0 16px;
-  --m-header-nav-gap: var(--m-spacing-md);
+  --m-header-nav-gap: var(--m-spacing-sm);
   --m-header-nav-background: var(--m-surface-50);
   --m-header-nav-border: var(--m-global-border);
   /* Above the sidebar */
@@ -12,7 +12,7 @@
   --m-header-nav-align: flex-start;
   --m-header-nav-font-size: var(--m-font-size-sm);
   --m-header-nav-item-gap: 5px;
-  --m-header-nav-item-height: 36px;
+  --m-header-nav-item-height: 32px;
   --m-header-nav-item-padding: 10px;
   --m-header-nav-item-radius: var(--m-card-radius);
   --m-header-nav-item-color: var(--m-surface-700);
@@ -62,6 +62,19 @@ header {
   align-items: center;
   height: var(--m-header-nav-logo-height);
   white-space: nowrap;
+}
+
+// Takes the free space, or only its own width when the items are after it
+.left {
+  display: flex;
+  flex: auto;
+  align-items: center;
+  gap: var(--m-header-nav-gap);
+  min-width: 0;
+
+  &:has(+ .bar) {
+    flex: 0 1 auto;
+  }
 }
 
 .actions {

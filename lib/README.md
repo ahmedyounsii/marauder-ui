@@ -626,7 +626,9 @@ The classes of the next sections are in `utilities.css`.
 | ---- | ----- | ----- |
 | `0` | | 0 |
 | `1` | `--m-spacing-xs` | 4px |
+| | `--m-spacing-xs-plus` | 6px |
 | `2` | `--m-spacing-sm` | 8px |
+| | `--m-spacing-sm-plus` | 12px |
 | `3` | `--m-spacing-md` | 16px |
 | `4` | `--m-spacing-lg` | 24px |
 | `5` | `--m-spacing-xl` | 32px |

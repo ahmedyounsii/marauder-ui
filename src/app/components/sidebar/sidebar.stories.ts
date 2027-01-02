@@ -68,7 +68,7 @@ type Story = StoryObj<SidebarArgs>;
 
 export const Playground: Story = {};
 
-/** `[(collapsed)]`: the mouse opens it over the page, which doesn't move, and the button keeps it open. With `[expandOnHover]="false"`, the name of an item is in a tooltip instead. */
+/** `[(collapsed)]`: the mouse opens it over the page, which doesn't move, except from the header, and the button keeps it open. With `[expandOnHover]="false"`, the name of an item is in a tooltip instead. */
 export const Collapsed: Story = { args: { collapsed: true } };
 
 export const WithoutSearch: Story = { args: { showSearch: false } };

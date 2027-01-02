@@ -55,6 +55,7 @@
   border: var(--m-table-border);
   border-radius: var(--m-table-radius);
   background: var(--m-table-background);
+  overflow: auto;
 }
 
 .scroll {
