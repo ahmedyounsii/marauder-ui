@@ -573,7 +573,7 @@ Every component works without a mouse:
 provideUi({ theme: { primary: '#7c3aed' } })
 ```
 
-**Color:** any CSS hex color (its opacity is ignored). It is the shade 500, exactly; the ten others are made from it, and reversed in dark mode. The texts on it are white or black, whichever can be read. `primary` also takes a palette (`'emerald'`, `'blue'`, `'violet'`, `'orange'`, `'yellow'`, `'rose'`), or your own shades in hex: `{ 50: '#f5f3ff', 100: ..., 950: '#2e1065' }`. A wrong value gives the default color, with a warning in development.
+**Color:** any CSS hex color (its opacity is ignored). It is the shade 500, exactly; the ten others are made from it, and reversed in dark mode. The texts on it are white: for a light color, set a dark `--m-primary-contrast-color` (see **CSS variables**). `primary` also takes a palette (`'emerald'`, `'blue'`, `'violet'`, `'orange'`, `'yellow'`, `'rose'`), or your own shades in hex: `{ 50: '#f5f3ff', 100: ..., 950: '#2e1065' }`. A wrong value gives the default color, with a warning in development.
 
 **Surface and mode:** `theme` also has `surface` (`'slate'`, `'zinc'`...) and `mode` (`'light'`, `'dark'`, `'system'`).
 
@@ -608,15 +608,15 @@ m-panel {
 }
 ```
 
-**Readable colors:** these tokens keep 4.5:1, in light and dark mode. Use them for your own elements, rather than a shade:
+**Colors of the elements:** use these tokens for your own elements, rather than a shade:
 
 | Token | For |
 | ----- | --- |
 | `--m-primary-color`, `--m-primary-hover-color`, `--m-primary-active-color` | The background of a filled element. `--m-primary-color` is always `--m-primary-500` |
-| `--m-primary-contrast-color` | The text on it |
+| `--m-primary-contrast-color` | The text on it: always white |
 | `--m-primary-text-color` | A text in the primary color, on the page |
 
-`success`, `info`, `warn` and `danger` have the same five: `--m-danger-color`, `--m-danger-text-color`...
+`success`, `info`, `warn` and `danger` have the same five: `--m-danger-color`, `--m-danger-text-color`... Their texts keep a contrast of 4.5:1, in light and dark mode. The primary color doesn't: for a dark text on it, set `--m-primary-contrast-color` in `:root`, or in `:root[data-primary='custom']` with a brand color.
 
 The classes of the next sections are in `utilities.css`.
 
@@ -722,7 +722,13 @@ They follow the selected colors and the dark mode, like the text colors:
 | `border-primary` | `--m-primary-color` |
 | `border-primary-50`, `border-primary-100` ... `border-primary-950` | `--m-primary-*` |
 
-They only set the color, so the element needs a border. `border-0` is the `--m-surface-0` color, it does not remove the border.
+They only set the color. `border-[1px]` adds the border, a solid one on the 4 sides, from `border-[0px]` to `border-[8px]`:
+
+```html
+<div class="border-[1px] border-50">...</div>
+```
+
+Without a color class, its color is `--m-global-border-color`. `border-0` is the `--m-surface-0` color: `border-[0px]` removes the border.
 
 ## Border radius
 

@@ -1,10 +1,22 @@
-/* Border color classes, following the selected palettes and the dark mode:
+/* Border width classes: border-[0px] ... border-[8px], a solid border on the 4 sides.
+   Without a color class, it has the color of the other borders (--m-global-border-color).
+
+   Border color classes, following the selected palettes and the dark mode:
    border-<shade> = --m-surface-<shade>, border-primary-<shade> = --m-primary-<shade>,
    border-primary = --m-primary-color (the color of the filled primary elements).
-   They only set the color: the element needs a border (border: var(--m-global-border)). */
+   They only set the color: the element needs a border (border-[1px], or its own). */
 $shades: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950;
 
-// !important: a utility class wins over the component's own styles
+// !important: a utility class wins over the component's own styles.
+// Not on the color, which is only a default: the element's own one and the classes below win over it.
+@for $width from 0 through 8 {
+  .border-\[#{$width}px\] {
+    border-width: #{$width}px !important;
+    border-style: solid !important;
+    border-color: var(--m-global-border-color);
+  }
+}
+
 .border-0 {
   border-color: var(--m-surface-0) !important;
 }

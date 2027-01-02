@@ -13,6 +13,7 @@ What changes for the apps that use `marauder-ui`. The versions follow [Semantic 
 
 - Brand color: `provideUi({ theme: { primary: '#7c3aed' } })` and `ThemeService.setPrimary('#7c3aed')` make every shade from one color, or take your own shades. `theme` also sets the default `surface` and `mode`.
 - The documentation lists the CSS variables of every component, with a search.
+- Border width classes: `border-[1px]` adds a solid border, from `border-[0px]` to `border-[8px]`. The `border-*` color classes set its color: `border-[1px] border-50`.
 - Editable table: an asterisk in the header of the required columns.
 - Table: `requiredFields` puts that asterisk on the columns given, and `--m-table-required-color` sets its color.
 - New components:
@@ -35,8 +36,9 @@ What changes for the apps that use `marauder-ui`. The versions follow [Semantic 
 
 ### Changed
 
-- Contrast: the texts of the components reach 4.5:1 (WCAG AA), in light and dark mode.
-  - Light mode: the filled elements of the statuses take a darker shade under a white text. The primary and `warn` ones stay bright, with a dark text, and get lighter on hover.
+- Primary color: the same tokens with every palette, in light and dark mode: 500, 600 on hover, 700 when pressed, a white text on them, and 600 for the texts in the primary color. They don't all reach 4.5:1. The text on a brand color is white too.
+- Contrast: the other texts of the components reach 4.5:1 (WCAG AA), in light and dark mode.
+  - Light mode: the filled elements of the statuses take a darker shade under a white text. The `warn` ones stay bright, with a dark text, and get lighter on hover.
   - Dark mode: the filled buttons and badges of the statuses have a dark text instead of a white one.
   - Placeholders, hints and other muted texts take `--m-surface-600` instead of `--m-surface-500`.
   - New tokens: `--m-primary-text-color` for a text in the primary color, and `--m-success-*`, `--m-info-*`, `--m-warn-*` and `--m-danger-*` for the statuses. `text-primary` uses the first one.

@@ -270,13 +270,21 @@ const PAGES = {
   },
   borders: {
     title: 'Border colors',
-    text: 'They only set the color, so the element needs a border. border-0 is the --m-surface-0 color, it does not remove the border.',
-    code: `<div class="card border-300 hover:border-primary">...</div>
-
-.card {
-  border: var(--m-global-border);
-}`,
-    groups: colors('border', 'border'),
+    text: 'border-[1px] adds the border, and a color class like border-300 sets its color. A color class alone shows nothing on an element without a border. border-0 is the --m-surface-0 color: border-[0px] removes the border.',
+    code: `<div class="border-[1px] border-50">...</div>
+<div class="border-[2px] border-300 hover:border-primary">...</div>`,
+    groups: [
+      {
+        title: 'Width',
+        text: 'A solid border on the 4 sides, from border-[0px] to border-[8px]. Without a color class, its color is --m-global-border-color.',
+        demo: 'border',
+        classes: [0, 1, 2, 3, 4, 8].map((width) => [
+          `border-[${width}px]`,
+          width ? '' : 'no border',
+        ]),
+      },
+      ...colors('border', 'border'),
+    ],
   },
   radius: {
     title: 'Border radius',
