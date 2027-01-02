@@ -1,0 +1,287 @@
+// Its variables are the ones of m-screen-display (screen-display.component.scss)
+:host {
+  display: contents;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.hint {
+  flex: 1 1 260px;
+  color: var(--m-surface-600);
+  font-size: 13px;
+}
+
+// As wide as the page at most. On a phone, the large sizes scroll instead of being too small
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--m-screen-display-editor-row-gap);
+  margin-inline: auto;
+
+  &.lg {
+    min-width: 720px;
+  }
+
+  &.md {
+    min-width: 480px;
+  }
+
+  &.dragging {
+    cursor: grabbing;
+    user-select: none;
+  }
+}
+
+.row {
+  border: var(--m-screen-display-row-border);
+  border-radius: var(--m-card-radius);
+  background: var(--m-screen-display-row-background);
+
+  &.over {
+    border-color: var(--m-screen-display-active-color);
+  }
+}
+
+.row-header {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.7rem;
+  border-bottom: var(--m-global-border);
+}
+
+.row-name {
+  flex: 1;
+  color: var(--m-surface-600);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.row-size,
+.row-range {
+  margin-inline-start: 4px;
+  font-weight: 400;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: var(--m-screen-display-tile-height);
+  gap: 12px;
+  padding: 0.7rem;
+
+  // The 12 columns, inside the padding like the tiles
+  &.resizing {
+    background: repeating-linear-gradient(
+        to right,
+        var(--m-screen-display-column-color) 0 calc((100% + 12px) / 12 - 12px),
+        transparent calc((100% + 12px) / 12 - 12px) calc((100% + 12px) / 12)
+      )
+      content-box;
+  }
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--m-global-border-color);
+  border-radius: var(--m-card-radius);
+  background: var(--m-screen-display-tile-background);
+  cursor: grab;
+  user-select: none;
+  -webkit-touch-callout: none;
+
+  // Still in the page: a touch ends when its element is removed
+  &.dragged {
+    display: none;
+  }
+
+  &.resized {
+    border-color: var(--m-screen-display-active-color);
+  }
+}
+
+.dragging .tile {
+  cursor: inherit;
+}
+
+.tile-header {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 4px;
+}
+
+.tile-name {
+  // The widths go to the next line when the name has no space left
+  flex: 1 1 60px;
+  min-width: 0;
+  padding-inline: 4px;
+  overflow: hidden;
+  color: var(--m-surface-800);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.width {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+  cursor: default;
+}
+
+.count {
+  min-width: 14px;
+  color: var(--m-surface-700);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.total {
+  color: var(--m-surface-600);
+}
+
+.tool {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--m-input-radius);
+  background: none;
+  color: var(--m-surface-600);
+  font-size: 14px;
+
+  &:not(:disabled):hover {
+    background: var(--m-surface-100);
+    color: var(--m-surface-800);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-screen-display-active-color);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+  }
+}
+
+.grip {
+  cursor: inherit;
+}
+
+// Shows the widget as on the page, smaller
+.window {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 8px 8px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.picture {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  // As wide as on the page, then smaller, and in the middle
+  --fit: 1;
+  --shift: calc(50% * var(--scale) * (1 - var(--fit)));
+  width: calc(100% / var(--scale));
+  transform: translateX(var(--shift)) scale(calc(var(--scale) * var(--fit)));
+  transform-origin: 0 0;
+
+  &:dir(rtl) {
+    --shift: calc(-50% * var(--scale) * (1 - var(--fit)));
+    transform-origin: 100% 0;
+  }
+}
+
+.handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: -7px;
+  z-index: 1;
+  width: 14px;
+  cursor: ew-resize;
+  touch-action: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 32px;
+    border-radius: 2px;
+    background: var(--m-surface-300);
+    transform: translate(-50%, -50%);
+  }
+
+  &:hover::after,
+  .resized &::after {
+    background: var(--m-screen-display-active-color);
+  }
+}
+
+.placeholder,
+.empty {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px dashed var(--m-surface-300);
+  border-radius: var(--m-card-radius);
+  color: var(--m-surface-600);
+  font-size: 13px;
+  text-align: center;
+}
+
+.placeholder {
+  border-color: var(--m-screen-display-active-color);
+  background: color-mix(in srgb, var(--m-screen-display-active-color) 8%, transparent);
+}
+
+.empty {
+  grid-column: 1 / -1;
+}
+
+// Over the styles of the browser for a popover
+.preview {
+  position: fixed;
+  inset: 0 auto auto 0;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: var(--m-shadow-lg);
+  opacity: 0.95;
+  pointer-events: none;
+
+  &:popover-open {
+    display: flex;
+  }
+}
+
+.add {
+  align-self: flex-start;
+}
+
+.reset {
+  margin-inline-end: auto;
+}

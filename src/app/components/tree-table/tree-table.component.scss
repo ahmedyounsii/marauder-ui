@@ -1,0 +1,246 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-tree-table overrides them
+:where(:host) {
+  --m-tree-table-border: var(--m-global-border);
+  --m-tree-table-radius: var(--m-card-radius);
+  --m-tree-table-background: var(--m-surface-0);
+  --m-tree-table-header-font-size: 11px;
+  --m-tree-table-header-font-weight: 600;
+  --m-tree-table-header-color: var(--m-surface-600);
+  --m-tree-table-header-background: var(--m-surface-100);
+  --m-tree-table-font-size: 13px;
+  --m-tree-table-cell-padding: 10px 12px;
+  --m-tree-table-cell-color: var(--m-surface-700);
+  --m-tree-table-row-border-color: var(--m-surface-100);
+  --m-tree-table-striped-background: var(--m-surface-50);
+  --m-tree-table-row-hover-background: var(--m-surface-100);
+  --m-tree-table-row-selected-background: color-mix(
+    in srgb,
+    var(--m-primary-500) 10%,
+    var(--m-tree-table-background)
+  );
+  --m-tree-table-indent: 20px;
+  --m-tree-table-toggler-color: var(--m-surface-500);
+  --m-tree-table-sort-color: var(--m-surface-400);
+  --m-tree-table-sort-active-color: var(--m-primary-text-color);
+  --m-tree-table-focus-color: var(--m-primary-color);
+  --m-tree-table-image-size: 32px;
+}
+
+:host {
+  display: block;
+  border: var(--m-tree-table-border);
+  border-radius: var(--m-tree-table-radius);
+  background: var(--m-tree-table-background);
+}
+
+.scroll {
+  // Keeps the absolute screen reader texts inside, so they scroll with their cell
+  position: relative;
+  z-index: 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--m-tree-table-font-size);
+}
+
+th,
+td {
+  padding: var(--m-tree-table-cell-padding);
+  vertical-align: middle;
+}
+
+th {
+  border-bottom: var(--m-tree-table-border);
+  background: var(--m-tree-table-header-background);
+  color: var(--m-tree-table-header-color);
+  font-size: var(--m-tree-table-header-font-size);
+  font-weight: var(--m-tree-table-header-font-weight);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sticky {
+  overflow-y: auto;
+
+  th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+
+  i {
+    color: var(--m-tree-table-sort-color);
+    font-size: 14px;
+  }
+
+  &.on i {
+    color: var(--m-tree-table-sort-active-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-tree-table-focus-color);
+    outline-offset: 2px;
+  }
+}
+
+td {
+  color: var(--m-tree-table-cell-color);
+}
+
+tbody tr {
+  background: var(--m-tree-table-background);
+
+  + tr td {
+    border-top: 1px solid var(--m-tree-table-row-border-color);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-tree-table-focus-color);
+    outline-offset: -2px;
+  }
+
+  &.disabled {
+    opacity: 0.5;
+  }
+}
+
+.striped .even {
+  background: var(--m-tree-table-striped-background);
+}
+
+.pressable {
+  cursor: pointer;
+
+  &:hover:not(.selected) {
+    background: var(--m-tree-table-row-hover-background);
+  }
+}
+
+tbody tr.selected {
+  background: var(--m-tree-table-row-selected-background);
+}
+
+.first {
+  display: inline-flex;
+  align-items: center;
+  // Without it, the rows without an arrow are higher than the others
+  vertical-align: middle;
+  gap: 6px;
+  padding-inline-start: calc(var(--level) * var(--m-tree-table-indent));
+}
+
+.toggler {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: -4px 0;
+  border: none;
+  background: none;
+  color: var(--m-tree-table-toggler-color);
+
+  i {
+    font-size: 11px;
+    transition: transform 0.15s;
+  }
+
+  [aria-expanded='true'] & i {
+    transform: rotate(90deg);
+  }
+
+  :host-context([dir='rtl']) [aria-expanded='false'] & i {
+    transform: scaleX(-1);
+  }
+}
+
+// Same box as m-checkbox, drawn only: the row itself is what the keyboard reaches
+.check {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1px solid var(--m-surface-300);
+  border-radius: var(--m-radius-xs);
+  background: var(--m-surface-0);
+
+  i {
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+
+  &[data-state='checked'],
+  &[data-state='partial'] {
+    border-color: var(--m-primary-color);
+    background: var(--m-primary-color);
+    color: var(--m-primary-contrast-color);
+  }
+
+  .dash {
+    width: 8px;
+    height: 2px;
+    background: currentColor;
+  }
+}
+
+.align-left {
+  text-align: start;
+}
+
+.align-center {
+  text-align: center;
+}
+
+.align-right {
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+img {
+  width: var(--m-tree-table-image-size);
+  height: var(--m-tree-table-image-size);
+  object-fit: contain;
+}
+
+.yes {
+  color: var(--m-green-500);
+}
+
+.none {
+  color: var(--m-surface-400);
+}
+
+.empty {
+  padding: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggler i {
+    transition: none;
+  }
+}

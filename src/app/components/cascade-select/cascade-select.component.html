@@ -1,0 +1,90 @@
+<button
+  #trigger
+  type="button"
+  class="trigger"
+  role="combobox"
+  aria-haspopup="tree"
+  [attr.id]="inputId() || null"
+  [attr.aria-label]="ariaLabel() || null"
+  [attr.aria-invalid]="invalid() || null"
+  [attr.aria-expanded]="popover().open()"
+  [attr.aria-controls]="popover().open() ? panelId : null"
+  [disabled]="isDisabled()"
+  (click)="toggle()"
+  (keydown)="onTriggerKeydown($event)"
+>
+  @if (text()) {
+    <span class="value">{{ text() }}</span>
+  } @else {
+    <span class="placeholder">{{ placeholder() }}</span>
+  }
+</button>
+@if (showClear() && text() && !isDisabled()) {
+  <button
+    type="button"
+    class="clear"
+    [attr.aria-label]="'common.clear' | mTranslate"
+    (click)="clear($event)"
+  >
+    <i class="mi mi-close" aria-hidden="true"></i>
+  </button>
+}
+<i class="mi mi-chevron-down chevron" aria-hidden="true" (click)="toggle()"></i>
+
+<m-popover
+  class="select-popover"
+  matchWidth
+  [autoFocus]="false"
+  [offset]="4"
+  paddingContent="0px"
+  (closed)="onClosed()"
+>
+  <div
+    class="lists"
+    role="tree"
+    [id]="panelId"
+    [attr.aria-label]="ariaLabel() || placeholder() || null"
+  >
+    @for (list of lists(); track $index; let level = $index) {
+      <ul
+        class="list"
+        role="group"
+        [attr.aria-label]="'cascade.level' | mTranslate: { level: level + 1 }"
+      >
+        @for (option of list.options; track option.value; let i = $index) {
+          <li
+            role="treeitem"
+            class="option"
+            [class.active]="isOpen(option, level)"
+            [class.selected]="isChosen(option)"
+            [class.off]="option.disabled"
+            [attr.tabindex]="isActive(level, i) ? 0 : -1"
+            [attr.aria-level]="level + 1"
+            [attr.aria-posinset]="i + 1"
+            [attr.aria-setsize]="list.options.length"
+            [attr.aria-expanded]="hasChildren(option) ? isOpen(option, level) : null"
+            [attr.aria-selected]="isChosen(option)"
+            [attr.aria-disabled]="option.disabled || null"
+            (click)="pick(option, level, i)"
+            (dblclick)="chooseParent(option)"
+            (keydown)="onKeydown($event, option, level, i)"
+          >
+            @if (option.icon) {
+              <i [class]="option.icon" aria-hidden="true"></i>
+            }
+            <span class="option-label">{{ option.label | mTranslate }}</span>
+            @if (hasChildren(option)) {
+              <i class="mi mi-chevron-right next" aria-hidden="true"></i>
+            }
+          </li>
+        }
+        @if (list.loading) {
+          <li class="loading" role="none">
+            <i class="mi mi-loading mi-spin" aria-hidden="true"></i>
+            <span role="status">{{ 'common.loading' | mTranslate }}</span>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</m-popover>

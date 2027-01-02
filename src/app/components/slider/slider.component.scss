@@ -1,7 +1,7 @@
 // Defaults of the variables. :where() keeps them weak: any rule on m-slider overrides them
 :where(:host) {
-  --m-slider-color: var(--m-primary-500);
-  --m-slider-hover-color: var(--m-primary-600);
+  --m-slider-color: var(--m-primary-color);
+  --m-slider-hover-color: var(--m-primary-hover-color);
   --m-slider-track-size: 4px;
   --m-slider-track-bg: var(--m-surface-200);
   --m-slider-handle-size: 18px;

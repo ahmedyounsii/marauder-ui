@@ -8,6 +8,7 @@ import {
   forwardRef,
   inject,
   input,
+  numberAttribute,
   signal,
   TemplateRef,
   viewChild,
@@ -21,6 +22,11 @@ import { PopoverComponent } from '../popover/popover.component';
 
 // Options drawn at a time with [lazy]
 const PAGE = 30;
+// [virtualScroll]: lines drawn above and below the visible ones
+const OVERSCAN = 6;
+
+// Line of the list: an option with its place among the others, or the title of a group
+type Line<T> = { group: string; id: string } | { option: T; index: number; groupId: string | null };
 
 let nextId = 0;
 
@@ -29,6 +35,8 @@ let nextId = 0;
 // Options: objects read through optionLabel / optionValue, or plain values (label = value).
 // Labels go through LanguageService.t, so translation keys work as labels.
 // Custom rendering: <ng-template #item let-option> (list) and <ng-template #selectedItem let-option> (field).
+// Groups: [optionGroup] is the field with the name of the group of each option, or a function.
+// Thousands of options: [virtualScroll] only draws the visible ones.
 // The list opens in the top layer (m-popover), above dialogs too.
 // Keyboard: arrows / Home / End move in the list, Enter or Space picks, Escape closes, typing
 // letters on the field jumps to the first option that starts with them, and Backspace removes
@@ -73,6 +81,12 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   readonly fluid = input(false, { transform: booleanAttribute });
   // Long lists: draws the first options only, then the next ones while scrolling
   readonly lazy = input(false, { transform: booleanAttribute });
+  // Puts the options together under titles: the field with the group of each one, or a function.
+  // A text or a translation key. The options without a group come first
+  readonly optionGroup = input<string | ((option: T) => string | null | undefined)>();
+  // Thousands of options: only draws the visible ones, all [optionHeight] px high, on one line
+  readonly virtualScroll = input(false, { transform: booleanAttribute });
+  readonly optionHeight = input(34, { transform: numberAttribute });
   // Tick at the end of the selected option (single select)
   readonly showTick = input(true, { transform: booleanAttribute });
 
@@ -96,6 +110,18 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   private onTouched: () => void = () => {};
 
   readonly visibleOptions = computed(() => {
+    const found = this.foundOptions();
+    if (!this.optionGroup()) return found;
+    const groups = new Map<string, T[]>([['', []]]);
+    for (const option of found) {
+      const group = this.groupOf(option);
+      if (!groups.has(group)) groups.set(group, []);
+      groups.get(group)!.push(option);
+    }
+    return [...groups.values()].flat();
+  });
+
+  private readonly foundOptions = computed(() => {
     const query = searchable(this.query().trim());
     const options = this.optionList();
     if (!query) return options;
@@ -112,9 +138,51 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
 
   // The ones in the page
   private readonly limit = signal(PAGE);
-  readonly drawnOptions = computed(() =>
-    this.lazy() ? this.visibleOptions().slice(0, this.limit()) : this.visibleOptions(),
+  private readonly drawnOptions = computed(() =>
+    this.lazy() && !this.virtualScroll()
+      ? this.visibleOptions().slice(0, this.limit())
+      : this.visibleOptions(),
   );
+
+  private groupOf(option: T): string {
+    const group = this.optionGroup();
+    if (!group) return '';
+    if (typeof group === 'function') return group(option) ?? '';
+    return String((option as Record<string, unknown> | null)?.[group] ?? '');
+  }
+
+  // The options and the titles of their groups
+  private readonly lines = computed((): Line<T>[] => {
+    const lines: Line<T>[] = [];
+    let last = '';
+    let groupId: string | null = null;
+    this.drawnOptions().forEach((option, index) => {
+      const group = this.groupOf(option);
+      if (group !== last) {
+        last = group;
+        groupId = `${this.listId}-group-${index}`;
+        lines.push({ group, id: groupId });
+      }
+      lines.push({ option, index, groupId });
+    });
+    return lines;
+  });
+
+  // [virtualScroll]: first line in view, and how many fit
+  private readonly top = signal(0);
+  private readonly fit = signal(12);
+  private readonly range = computed(() => {
+    const total = this.lines().length;
+    if (!this.virtualScroll()) return { start: 0, end: total };
+    const start = Math.max(0, Math.min(this.top(), total - this.fit()) - OVERSCAN);
+    return { start, end: Math.min(total, this.top() + this.fit() + OVERSCAN) };
+  });
+  readonly shownLines = computed(() => this.lines().slice(this.range().start, this.range().end));
+  // Heights of the lines left out above and below
+  readonly gaps = computed(() => ({
+    top: this.range().start * this.optionHeight(),
+    bottom: (this.lines().length - this.range().end) * this.optionHeight(),
+  }));
 
   readonly selectedOptions = computed(() => {
     const value = this.value();
@@ -172,9 +240,10 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   openList() {
     if (this.isDisabled() || this.popover().open()) return;
     this.query.set('');
-    const selected = this.optionList().findIndex((o) => this.isSelected(o));
+    const selected = this.visibleOptions().findIndex((o) => this.isSelected(o));
     this.active.set(selected >= 0 ? selected : 0);
     this.limit.set(PAGE);
+    this.top.set(0);
     this.popover().show(this.host.nativeElement);
     this.scrollActiveIntoView();
   }
@@ -233,6 +302,11 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
   // Next options, a little before the end of the list
   onScroll(event: Event) {
     const list = event.target as HTMLElement;
+    if (this.virtualScroll()) {
+      this.fit.set(Math.ceil(list.clientHeight / this.optionHeight()) + 1);
+      this.top.set(Math.floor(list.scrollTop / this.optionHeight()));
+      return;
+    }
     if (list.scrollHeight - list.scrollTop - list.clientHeight < 200) this.drawUpTo(this.limit());
   }
 
@@ -321,10 +395,29 @@ export class SelectComponent<T = any> implements ControlValueAccessor {
     this.drawUpTo(this.active());
     // After the list renders
     requestAnimationFrame(() => {
+      if (this.virtualScroll()) {
+        this.scrollToActive();
+        return;
+      }
       this.host.nativeElement.ownerDocument
         .getElementById(this.optionId(this.active()))
         ?.scrollIntoView({ block: 'nearest' });
     });
+  }
+
+  // The active option may not be drawn yet: its place comes from its index
+  private scrollToActive() {
+    const list = this.host.nativeElement.ownerDocument.getElementById(this.listId);
+    const line = this.lines().findIndex((l) => 'option' in l && l.index === this.active());
+    if (!list || line < 0) return;
+    const height = this.optionHeight();
+    // The title of the group comes along with its first option
+    const first = line === 1 && 'group' in this.lines()[0] ? 0 : line;
+    const top = first * height;
+    const space = parseFloat(getComputedStyle(list).paddingTop) * 2;
+    const bottom = (line + 1) * height + space - list.clientHeight;
+    if (top < list.scrollTop) list.scrollTop = top;
+    else if (bottom > list.scrollTop) list.scrollTop = bottom;
   }
 
   private emit(value: unknown) {

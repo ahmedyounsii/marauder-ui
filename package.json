@@ -13,6 +13,7 @@
     "test:ssr": "node scripts/check-ssr.mjs",
     "test:ng-add": "node scripts/check-ng-add.mjs",
     "size": "node scripts/check-size.mjs",
+    "tokens": "node scripts/build-tokens.mjs",
     "build:lib": "node scripts/build-lib.mjs",
     "release": "node scripts/release.mjs"
   },

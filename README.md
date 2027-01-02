@@ -40,6 +40,7 @@ npm run size         # what the components add to an app
 ```
 
 - **test:ssr** renders a new component without inputs. If it needs some, or a parent, add a case in `scripts/ssr/cases.mjs`.
+- **tokens**: `npm run tokens` writes `src/app/themes/tokens.json`, the CSS variables shown in Storybook, from the styles of the components. Run it after changing one: GitHub Actions fails when it is not up to date (`npm run tokens -- --check`).
 - **size** fails when a component gets more than 5% larger than in `scripts/size-known.json`. If it is worth it, `npm run size -- --update` writes the new sizes.
 
 ## Styles
@@ -54,12 +55,13 @@ The Storybook toolbar switches light / dark mode, the primary and surface palett
 | ----------- | ---------- |
 | Icons       | All icons, searchable |
 | Theme       | Logo, colors, ThemePanel |
-| Actions     | Button |
-| Forms       | Input / textarea, InputNumber, InputMask, InputOtp, Password, SearchInput, Autocomplete, Select (and MultiSelect with `multiple`), CountrySelect, CurrencySelect, PhoneInput, Datepicker (and date ranges with `range`), TimePicker, ColorPicker, FileUpload, Checkbox, Radio, ToggleSwitch, SelectButton, Slider, Knob, RatingStars, DynamicForm (all of them, from a list of fields) |
+| Actions     | Button, SpeedDial |
+| Forms       | Input / textarea, InputNumber, InputMask, InputOtp, Password, SearchInput, InputChips, Autocomplete, Select (and MultiSelect with `multiple`), TreeSelect, CascadeSelect, CountrySelect, CurrencySelect, PhoneInput, Datepicker (and date ranges with `range`), TimePicker, ColorPicker, FileUpload, Checkbox, Radio, ToggleSwitch, SelectButton, Slider, Knob, RatingStars, DynamicForm (all of them, from a list of fields) |
 | Overlays    | Dialog, ConfirmDialog, Drawer, BottomDrawer, Popover, Menu (submenus and right click), Tooltip, Toast, LoaderMask |
 | Feedback    | Message, Empty, Skeleton, ProgressBar |
-| Navigation  | Breadcrumb, Stepper, Sidebar, HeaderNav |
-| Display     | Table, EditableTable, Paginator, NavTabs, Accordion, Panel, Card, Carousel, Tree, Organization, Timeline, PickList, Splitter, Divider, MeterGroup, Tag, Badge, Avatar, Icon, Country, Currency |
+| Navigation  | Breadcrumb, Stepper, Sidebar, HeaderNav, CommandPalette |
+| Charts      | BarChart, LineChart, PieChart |
+| Display     | ScreenDisplay, Table, EditableTable, TreeTable, Paginator, NavTabs, Accordion, Panel, Card, Carousel, Image, Gallery, Tree, Organization, Timeline, PickList, Splitter, Divider, MeterGroup, Tag, Badge, Avatar, Icon, Country, Currency |
 
 Files keep the same paths as in the original app (`src/app/components`, `src/app/shared/ui`, `src/app/themes`), so a component can be compared or copied between the two projects. Each story sits next to its component (`*.stories.ts`).
 

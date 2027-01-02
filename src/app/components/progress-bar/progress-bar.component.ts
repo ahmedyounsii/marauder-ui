@@ -50,11 +50,11 @@ export type ProgressBarSize = 'sm' | 'md' | 'lg';
       --m-progress-bar-height: 8px;
       --m-progress-bar-radius: var(--m-card-radius);
       --m-progress-bar-background: var(--m-surface-200);
-      --m-progress-bar-color: var(--m-primary-500);
+      --m-progress-bar-color: var(--m-primary-color);
       --m-progress-bar-gap: 6px;
       --m-progress-bar-font-size: 13px;
       --m-progress-bar-label-color: var(--m-surface-700);
-      --m-progress-bar-value-color: var(--m-surface-500);
+      --m-progress-bar-value-color: var(--m-surface-600);
     }
 
     :where(:host(.sm)) {
@@ -64,16 +64,16 @@ export type ProgressBarSize = 'sm' | 'md' | 'lg';
       --m-progress-bar-height: 12px;
     }
     :where(:host(.success)) {
-      --m-progress-bar-color: var(--m-green-500);
+      --m-progress-bar-color: var(--m-success-color);
     }
     :where(:host(.info)) {
-      --m-progress-bar-color: var(--m-blue-500);
+      --m-progress-bar-color: var(--m-info-color);
     }
     :where(:host(.warn)) {
       --m-progress-bar-color: var(--m-amber-500);
     }
     :where(:host(.danger)) {
-      --m-progress-bar-color: var(--m-red-500);
+      --m-progress-bar-color: var(--m-danger-color);
     }
 
     :host {

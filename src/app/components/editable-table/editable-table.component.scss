@@ -7,7 +7,7 @@
   --m-editable-table-cell-border-color: transparent;
   --m-editable-table-cell-hover-border-color: var(--m-surface-300);
   --m-editable-table-cell-radius: var(--m-input-radius);
-  --m-editable-table-focus-color: var(--m-primary-500);
+  --m-editable-table-focus-color: var(--m-primary-color);
   --m-editable-table-actions-gap: 4px;
 }
 
@@ -57,6 +57,5 @@
   display: inline-flex;
   gap: var(--m-editable-table-actions-gap);
   // The buttons don't make the rows higher
-  margin-block: -6px;
   vertical-align: middle;
 }

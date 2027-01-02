@@ -1,0 +1,136 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-input-chips overrides them
+:where(:host) {
+  --m-input-chips-width: 280px;
+  --m-input-chips-min-height: var(--m-input-height, 38px);
+  --m-input-chips-padding: 4px 8px;
+  --m-input-chips-gap: 4px;
+  --m-input-chips-font-size: 14px;
+  --m-input-chips-radius: var(--m-input-radius);
+  --m-input-chips-background: var(--m-surface-0);
+  --m-input-chips-color: var(--m-surface-700);
+  --m-input-chips-border-color: var(--m-input-border-color);
+  --m-input-chips-hover-border-color: var(--m-input-hover-border-color);
+  --m-input-chips-focus-border-color: var(--m-primary-color);
+  --m-input-chips-invalid-color: var(--m-red-400);
+  --m-input-chips-refused-color: var(--m-red-600);
+  --m-input-chips-placeholder-color: var(--m-surface-600);
+  --m-input-chips-disabled-background: var(--m-surface-100);
+  --m-input-chips-chip-padding: 2px 4px 2px 8px;
+  --m-input-chips-chip-font-size: 13px;
+  --m-input-chips-chip-radius: var(--m-input-radius);
+  --m-input-chips-chip-background: var(--m-surface-100);
+  --m-input-chips-chip-color: var(--m-surface-700);
+  --m-input-chips-icon-color: var(--m-surface-600);
+  --m-input-chips-icon-hover-background: var(--m-surface-200);
+}
+
+:host {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--m-input-chips-gap);
+  width: var(--m-input-chips-width);
+  max-width: 100%;
+  min-height: var(--m-input-chips-min-height);
+  padding: var(--m-input-chips-padding);
+  border: 1px solid var(--m-input-chips-border-color);
+  border-radius: var(--m-input-chips-radius);
+  background: var(--m-input-chips-background);
+  color: var(--m-input-chips-color);
+  font-size: var(--m-input-chips-font-size);
+  vertical-align: middle;
+  cursor: text;
+  transition: border-color 0.2s;
+}
+
+:host(.fluid) {
+  display: flex;
+  width: 100%;
+}
+
+:host(:hover:not(.disabled)) {
+  border-color: var(--m-input-chips-hover-border-color);
+}
+
+:host(:focus-within) {
+  border-color: var(--m-input-chips-focus-border-color);
+}
+
+:host(.invalid:not(.disabled)) {
+  border-color: var(--m-input-chips-invalid-color);
+}
+
+:host(.disabled) {
+  background: var(--m-input-chips-disabled-background);
+  opacity: 0.85;
+  cursor: default;
+}
+
+// The chips and the field share the same lines
+.chips {
+  display: contents;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--m-input-chips-chip-padding);
+  border-radius: var(--m-input-chips-chip-radius);
+  background: var(--m-input-chips-chip-background);
+  color: var(--m-input-chips-chip-color);
+  font-size: var(--m-input-chips-chip-font-size);
+  cursor: default;
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remove {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: var(--m-radius-xs);
+  background: none;
+  color: var(--m-input-chips-icon-color);
+
+  i {
+    font-size: 0.6rem;
+  }
+
+  &:hover:enabled {
+    background: var(--m-input-chips-icon-hover-background);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--m-input-chips-focus-border-color);
+  }
+}
+
+input {
+  flex: 1;
+  min-width: 80px;
+  padding: 2px 4px;
+  border: none;
+  outline: none;
+  background: none;
+  color: inherit;
+
+  &::placeholder {
+    color: var(--m-input-chips-placeholder-color);
+    opacity: 1;
+  }
+
+  &.refused {
+    color: var(--m-input-chips-refused-color);
+  }
+}

@@ -106,3 +106,24 @@ export const WithNgModel: Story = {
       </p>`,
   }),
 };
+
+/** `showTime`: the value has its time, here `2026-12-29T14:30`. */
+export const WithTime: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { meeting: '2026-12-29T14:30' },
+    template: `
+      <m-datepicker showTime dataType="string" defaultTime="09:00" ariaLabel="Meeting" [(ngModel)]="meeting" />
+      <p style="margin-top:12px;font-size:14px">Value: {{ meeting ?? 'none' }}</p>`,
+  }),
+};
+
+/** `multiple`: each click adds a day, or takes it out. */
+export const Multiple: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => ({
+    props: { daysOff: ['2026-12-24', '2026-12-29'] },
+    template: `
+      <m-datepicker multiple dataType="string" ariaLabel="Days off" style="--m-datepicker-width:320px" [(ngModel)]="daysOff" />`,
+  }),
+};

@@ -1,26 +1,26 @@
 {
   "button": {
-    "raw": 35220,
-    "gzip": 11441
+    "raw": 35283,
+    "gzip": 11428
   },
   "select": {
-    "raw": 80697,
-    "gzip": 25471
+    "raw": 88876,
+    "gzip": 27940
   },
   "table": {
-    "raw": 277834,
-    "gzip": 73145
+    "raw": 331662,
+    "gzip": 87203
   },
   "dynamic-form": {
-    "raw": 393956,
-    "gzip": 96583
+    "raw": 415435,
+    "gzip": 102360
   },
   "everything": {
-    "raw": 763255,
-    "gzip": 180408
+    "raw": 997830,
+    "gzip": 239952
   },
   "styles.css": {
-    "raw": 96710,
-    "gzip": 16730
+    "raw": 101001,
+    "gzip": 17689
   }
 }

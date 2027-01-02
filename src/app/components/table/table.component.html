@@ -1,6 +1,20 @@
+@if (columnChooser()) {
+  <div class="toolbar">
+    <m-button
+      size="xs"
+      variant="text"
+      severity="secondary"
+      icon="mi mi-sliders-horizontal"
+      aria-haspopup="dialog"
+      (click)="openColumns($event)"
+      >{{ 'table.columns' | mTranslate }}</m-button
+    >
+  </div>
+}
 <div
   #scroller
   class="scroll"
+  [class.with-footer]="footer()"
   [class.sticky]="maxHeight()"
   [style.max-height]="maxHeight()"
   [style.scroll-padding-top.px]="maxHeight() ? headHeight() : null"
@@ -165,7 +179,12 @@
                   <i [class]="column.icon" aria-hidden="true"></i>
                 }
                 @if (column.title) {
-                  <span class="text" [id]="titleId + i">{{ column.title | mTranslate }}</span>
+                  <span class="text" [id]="titleId + i"
+                    >{{ column.title | mTranslate
+                    }}@if (requiredFields().includes(column.field)) {
+                      <span class="star" aria-hidden="true" [title]="'form.required' | mTranslate">*</span>
+                    }</span
+                  >
                 }
               </ng-template>
             </span>
@@ -200,6 +219,33 @@
         </tr>
       }
       @for (item of shown(); track item.key; let r = $index) {
+        @if (item.starts; as group) {
+          <tr class="group">
+            <td [attr.colspan]="columnCount()">
+              <span class="group-title">
+                <button
+                  type="button"
+                  class="expand"
+                  [attr.aria-expanded]="isGroupOpen(group)"
+                  [attr.aria-label]="group.label"
+                  (click)="toggleGroup(group)"
+                >
+                  <i class="mi mi-chevron-right" aria-hidden="true"></i>
+                </button>
+                @if (groupTemplate(); as custom) {
+                  <ng-container
+                    [ngTemplateOutlet]="custom.template"
+                    [ngTemplateOutletContext]="group.context"
+                  />
+                } @else {
+                  {{ group.label }}
+                  <span class="group-count">({{ group.context.count }})</span>
+                }
+              </span>
+            </td>
+          </tr>
+        }
+        @if (!item.hidden) {
         <tr
           #rowElement
           [class.even]="item.position % 2"
@@ -349,6 +395,20 @@
             </tr>
           }
         }
+        }
+        @if (item.ends; as group) {
+          @if (showGroupTotals()) {
+            <tr class="totals">
+              <ng-container
+                [ngTemplateOutlet]="totalCells"
+                [ngTemplateOutletContext]="{
+                  $implicit: totalTexts(group.context.rows),
+                  label: 'table.totalOf' | mTranslate: { group: group.label },
+                }"
+              />
+            </tr>
+          }
+        }
       } @empty {
         <tr>
           <td class="empty" [attr.colspan]="columnCount()">
@@ -362,10 +422,62 @@
         </tr>
       }
     </tbody>
+    @if (footer(); as texts) {
+      @if (shown().length && !shown()[0].placeholder) {
+        <tfoot>
+          <tr class="totals">
+            <ng-container
+              [ngTemplateOutlet]="totalCells"
+              [ngTemplateOutletContext]="{ $implicit: texts, label: 'table.total' | mTranslate }"
+            />
+          </tr>
+        </tfoot>
+      }
+    }
   </table>
 </div>
 
-<m-popover [offset]="6">
+<!-- label: in the first column, unless it has a total -->
+<ng-template #totalCells let-texts let-label="label">
+  @if (toolCount()) {
+    <td class="tool" [attr.colspan]="toolCount()"></td>
+  }
+  @for (column of columns(); track column.field; let i = $index) {
+    <td
+      [class]="'align-' + (i || texts[i] ? alignOf(column) : 'left')"
+      [class.frozen]="frozen()[i]"
+      [class.edge-left]="frozen()[i]?.edge && frozen()[i]?.side === 'left'"
+      [class.edge-right]="frozen()[i]?.edge && frozen()[i]?.side === 'right'"
+      [style.left.px]="frozen()[i]?.side === 'left' ? frozen()[i]?.offset : null"
+      [style.right.px]="frozen()[i]?.side === 'right' ? frozen()[i]?.offset : null"
+    >
+      <div class="content">
+        @if (texts[i]) {
+          {{ texts[i] }}
+        } @else if (!i) {
+          {{ label }}
+        }
+      </div>
+    </td>
+  }
+</ng-template>
+
+<m-popover #columnsPopover [offset]="6">
+  <div class="choices" role="group" [attr.aria-label]="'table.columns' | mTranslate">
+    @for (choice of choices(); track choice.column.field) {
+      <label class="choice">
+        <m-checkbox
+          [checked]="choice.shown"
+          [disabled]="choice.locked"
+          (checkedChange)="toggleColumn(choice.column, $event)"
+        />
+        {{ (choice.column.title | mTranslate) || choice.column.field }}
+      </label>
+    }
+  </div>
+</m-popover>
+
+<m-popover #filterPopover [offset]="6">
   @if (filterColumn(); as column) {
     <m-table-filter
       role="dialog"

@@ -1,3 +1,29 @@
+@if (filter()) {
+  <div class="search">
+    <i class="mi mi-search-1" aria-hidden="true"></i>
+    <input
+      type="text"
+      autocomplete="off"
+      [placeholder]="filterPlaceholder() | mTranslate"
+      [attr.aria-label]="'tree.filter' | mTranslate"
+      [value]="filterText()"
+      (input)="onFilter($event)"
+      (keydown)="onFilterKeydown($event)"
+    />
+  </div>
+}
+<span class="visually-hidden" role="status">
+  @if (found(); as found) {
+    {{ (found.count === 1 ? 'common.oneResult' : 'common.results') | mTranslate: { count: found.count } }}
+  }
+</span>
+@if (reorderable()) {
+  <span class="visually-hidden" aria-live="polite">{{ lastMoved() }}</span>
+  <span hidden [id]="id + '-hint'">{{ 'tree.moveHint' | mTranslate }}</span>
+}
+@if (found() && !rows().length) {
+  <p class="empty">{{ 'common.noResults' | mTranslate }}</p>
+}
 <ul
   class="tree"
   role="tree"
@@ -12,6 +38,9 @@
       [id]="rowId(row)"
       [class.selected]="ariaSelected(row.node) || ariaChecked(row.node) === 'true'"
       [class.disabled]="row.node.disabled"
+      [class.moving]="dragged()?.key === row.node.key"
+      [attr.data-drop]="drop()?.row?.node?.key === row.node.key ? drop()?.place : null"
+      [attr.aria-describedby]="canMove() ? id + '-hint' : null"
       [style.--m-tree-level]="row.level - 1"
       [tabIndex]="row.node.key === focusedKey() ? 0 : -1"
       [attr.aria-level]="row.level"
@@ -21,6 +50,7 @@
       [attr.aria-selected]="ariaSelected(row.node)"
       [attr.aria-checked]="ariaChecked(row.node)"
       [attr.aria-disabled]="row.node.disabled || null"
+      (pointerdown)="startDrag($event, row)"
       (click)="onRowClick(row, $event)"
       (focus)="focusedKey.set(row.node.key)"
     >

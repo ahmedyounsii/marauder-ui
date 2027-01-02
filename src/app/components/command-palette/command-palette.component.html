@@ -1,0 +1,105 @@
+<dialog
+  #dialog
+  class="dialog"
+  [attr.aria-label]="'commandPalette.label' | mTranslate"
+  (cancel)="onCancel($event)"
+  (close)="open.set(false)"
+  (pointerdown)="onPointerDown($event)"
+>
+  @if (open()) {
+    <div class="panel">
+      <div class="search">
+        <i class="mi mi-search-1" aria-hidden="true"></i>
+        <input
+          #field
+          type="text"
+          role="combobox"
+          autocomplete="off"
+          aria-autocomplete="list"
+          aria-expanded="true"
+          [attr.aria-controls]="id"
+          [attr.aria-activedescendant]="found().length ? id + '-' + active() : null"
+          [attr.aria-label]="'commandPalette.label' | mTranslate"
+          [placeholder]="placeholder() | mTranslate"
+          [value]="query()"
+          (input)="onInput($event)"
+          (keydown)="onKeydown($event)"
+        />
+        @if (loading()) {
+          <i class="mi mi-loading mi-spin" aria-hidden="true"></i>
+        }
+      </div>
+      <span class="visually-hidden" role="status">
+        @if (loading()) {
+          {{ 'common.loading' | mTranslate }}
+        } @else if (query()) {
+          {{
+            (found().length === 1 ? 'commandPalette.oneResult' : 'commandPalette.results')
+              | mTranslate: { count: found().length }
+          }}
+        }
+      </span>
+      <div
+        class="list"
+        role="listbox"
+        [id]="id"
+        [attr.aria-label]="'commandPalette.label' | mTranslate"
+      >
+        @for (group of groups(); track group.name; let g = $index) {
+          <div
+            [attr.role]="group.name ? 'group' : 'presentation'"
+            [attr.aria-labelledby]="group.name ? id + '-group-' + g : null"
+          >
+            @if (group.name) {
+              <div class="group" role="presentation" [id]="id + '-group-' + g">
+                {{ group.name | mTranslate }}
+              </div>
+            }
+            @for (entry of group.items; track entry.index) {
+              @let item = entry.item;
+              <div
+                class="item"
+                role="option"
+                [id]="id + '-' + entry.index"
+                [class.active]="entry.index === active()"
+                [class.off]="item.disabled"
+                [attr.aria-selected]="entry.index === active()"
+                [attr.aria-disabled]="item.disabled || null"
+                (mousedown)="$event.preventDefault()"
+                (mousemove)="!item.disabled && active.set(entry.index)"
+                (click)="pick(item)"
+              >
+                @if (itemTpl(); as template) {
+                  <ng-container
+                    [ngTemplateOutlet]="template"
+                    [ngTemplateOutletContext]="{ $implicit: item }"
+                  />
+                } @else {
+                  @if (item.icon) {
+                    <i class="icon" [class]="item.icon" aria-hidden="true"></i>
+                  }
+                  <span class="texts">
+                    <span>{{ item.label | mTranslate }}</span>
+                    @if (item.description) {
+                      <span class="description">{{ item.description | mTranslate }}</span>
+                    }
+                  </span>
+                  @if (item.shortcut) {
+                    <span class="shortcut">
+                      @for (key of keysOf(item.shortcut); track $index) {
+                        <kbd>{{ key }}</kbd>
+                      }
+                    </span>
+                  }
+                }
+              </div>
+            }
+          </div>
+        }
+      </div>
+      @if (!found().length && !loading()) {
+        <p class="empty">{{ 'common.noResults' | mTranslate }}</p>
+      }
+    </div>
+  }
+</dialog>

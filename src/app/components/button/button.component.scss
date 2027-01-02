@@ -7,7 +7,7 @@
   --m-btn-bg-active: var(--m-primary-active-color);
   --m-btn-color: var(--m-primary-contrast-color);
   /* Outlined and text: accent text, a soft border and a tinted hover */
-  --m-btn-accent: var(--m-primary-color);
+  --m-btn-accent: var(--m-primary-text-color);
   --m-btn-accent-border: color-mix(in srgb, var(--m-btn-accent) 40%, transparent);
   --m-btn-accent-hover: color-mix(in srgb, var(--m-btn-accent) 10%, transparent);
   --m-btn-accent-active: color-mix(in srgb, var(--m-btn-accent) 18%, transparent);
@@ -54,35 +54,35 @@
 }
 
 :where(:host(.success)) {
-  --m-btn-bg: var(--m-green-500);
-  --m-btn-bg-hover: var(--m-green-600);
-  --m-btn-bg-active: var(--m-green-700);
-  --m-btn-color: #ffffff;
-  --m-btn-accent: var(--m-green-500);
+  --m-btn-bg: var(--m-success-color);
+  --m-btn-bg-hover: var(--m-success-hover-color);
+  --m-btn-bg-active: var(--m-success-active-color);
+  --m-btn-color: var(--m-success-contrast-color);
+  --m-btn-accent: var(--m-success-text-color);
 }
 
 :where(:host(.info)) {
-  --m-btn-bg: var(--m-blue-500);
-  --m-btn-bg-hover: var(--m-blue-600);
-  --m-btn-bg-active: var(--m-blue-700);
-  --m-btn-color: #ffffff;
-  --m-btn-accent: var(--m-blue-500);
+  --m-btn-bg: var(--m-info-color);
+  --m-btn-bg-hover: var(--m-info-hover-color);
+  --m-btn-bg-active: var(--m-info-active-color);
+  --m-btn-color: var(--m-info-contrast-color);
+  --m-btn-accent: var(--m-info-text-color);
 }
 
 :where(:host(.warn)) {
-  --m-btn-bg: var(--m-orange-500);
-  --m-btn-bg-hover: var(--m-orange-600);
-  --m-btn-bg-active: var(--m-orange-700);
-  --m-btn-color: #ffffff;
-  --m-btn-accent: var(--m-orange-500);
+  --m-btn-bg: var(--m-warn-color);
+  --m-btn-bg-hover: var(--m-warn-hover-color);
+  --m-btn-bg-active: var(--m-warn-active-color);
+  --m-btn-color: var(--m-warn-contrast-color);
+  --m-btn-accent: var(--m-warn-text-color);
 }
 
 :where(:host(.danger)) {
-  --m-btn-bg: var(--m-red-500);
-  --m-btn-bg-hover: var(--m-red-600);
-  --m-btn-bg-active: var(--m-red-700);
-  --m-btn-color: #ffffff;
-  --m-btn-accent: var(--m-red-500);
+  --m-btn-bg: var(--m-danger-color);
+  --m-btn-bg-hover: var(--m-danger-hover-color);
+  --m-btn-bg-active: var(--m-danger-active-color);
+  --m-btn-color: var(--m-danger-contrast-color);
+  --m-btn-accent: var(--m-danger-text-color);
 }
 
 /* Sizes */
@@ -199,11 +199,6 @@ i {
   :host(.text) & {
     background: var(--m-btn-accent);
     color: var(--m-surface-0);
-  }
-
-  :host(.primary.outlined) &,
-  :host(.primary.text) & {
-    color: var(--m-primary-contrast-color);
   }
 }
 

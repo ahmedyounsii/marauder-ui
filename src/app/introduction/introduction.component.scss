@@ -68,13 +68,13 @@ p a {
   color: var(--m-surface-900);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--m-primary-500);
+  text-decoration-color: var(--m-primary-color);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 
 a:focus-visible {
-  outline: 2px solid var(--m-primary-500);
+  outline: 2px solid var(--m-primary-color);
   outline-offset: 2px;
 }
 
@@ -99,10 +99,10 @@ a:focus-visible {
   fill: var(--m-surface-900);
 }
 .left {
-  fill: var(--m-primary-500);
+  fill: var(--m-primary-color);
 }
 .right {
-  fill: var(--m-primary-600);
+  fill: var(--m-primary-hover-color);
 }
 
 /* Hero */
@@ -270,11 +270,28 @@ m-theme-panel {
 }
 
 /* Components */
+.search {
+  display: block;
+  max-width: 360px;
+  margin-top: 24px;
+}
+
+// Always there, so that the list doesn't move and the screen readers read its changes
+.found {
+  min-height: 1.5em;
+  margin-top: 8px;
+  font-size: 0.875rem;
+}
+
 .group {
   display: grid;
   grid-template-columns: 160px minmax(0, 1fr);
   gap: 24px;
   margin-top: 40px;
+
+  .found + & {
+    margin-top: 16px;
+  }
 
   h3 {
     padding-top: 10px;
@@ -307,11 +324,11 @@ m-theme-panel {
   }
 
   a:hover {
-    border-color: var(--m-primary-500);
+    border-color: var(--m-primary-color);
     color: var(--m-surface-900);
 
     i {
-      color: var(--m-primary-500);
+      color: var(--m-primary-text-color);
     }
   }
 }

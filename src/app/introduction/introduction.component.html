@@ -179,7 +179,13 @@
     <div class="wrap">
       <h2>All {{ count }} components</h2>
       <p>Open one to try its options and copy its code.</p>
-      @for (group of groups; track group.name) {
+      <m-search-input class="search" placeholder="Search a component..." [(value)]="search" />
+      <p class="found" role="status">
+        @if (search().trim()) {
+          {{ found() ? found() + ' found' : 'No component with this name' }}
+        }
+      </p>
+      @for (group of groups(); track group.name) {
         <div class="group">
           <h3>{{ group.name }}</h3>
           <ul>

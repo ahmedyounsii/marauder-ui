@@ -1,6 +1,6 @@
 /* Text color classes, following the selected palettes and the dark mode:
    text-<shade> = --m-surface-<shade>, text-primary-<shade> = --m-primary-<shade>,
-   text-primary = --m-primary-color (the color of the filled primary elements). */
+   text-primary = --m-primary-text-color (readable on the page and on a tint). */
 $shades: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950;
 
 // !important: a utility class wins over the component's own styles
@@ -14,7 +14,7 @@ $shades: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950;
 }
 
 .text-primary {
-  color: var(--m-primary-color) !important;
+  color: var(--m-primary-text-color) !important;
 }
 @each $shade in $shades {
   .text-primary-#{$shade} {
@@ -29,7 +29,7 @@ $shades: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950;
     color: var(--m-surface-0) !important;
   }
   .hover\:text-primary:hover {
-    color: var(--m-primary-color) !important;
+    color: var(--m-primary-text-color) !important;
   }
   @each $shade in $shades {
     .hover\:text-#{$shade}:hover {

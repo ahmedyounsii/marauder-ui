@@ -9,11 +9,11 @@
   --m-datepicker-color: var(--m-surface-700);
   --m-datepicker-border-color: var(--m-input-border-color);
   --m-datepicker-shadow: 0 1px 2px 0 rgba(18, 18, 23, 0.05);
-  --m-datepicker-placeholder-color: var(--m-surface-500);
+  --m-datepicker-placeholder-color: var(--m-surface-600);
   --m-datepicker-icon-color: var(--m-surface-500);
   --m-datepicker-icon-hover-color: var(--m-surface-800);
   --m-datepicker-hover-border-color: var(--m-input-hover-border-color);
-  --m-datepicker-focus-border-color: var(--m-primary-500);
+  --m-datepicker-focus-border-color: var(--m-primary-color);
   --m-datepicker-invalid-color: var(--m-red-400);
   --m-datepicker-disabled-background: var(--m-surface-200);
   --m-datepicker-disabled-color: var(--m-surface-500);
@@ -24,11 +24,11 @@
   --m-datepicker-day-size: 34px;
   --m-datepicker-day-radius: var(--m-input-radius);
   --m-datepicker-day-hover-background: var(--m-surface-100);
-  --m-datepicker-day-selected-background: var(--m-primary-500);
+  --m-datepicker-day-selected-background: var(--m-primary-color);
   --m-datepicker-day-selected-color: var(--m-primary-contrast-color);
   --m-datepicker-day-outside-color: var(--m-surface-400);
-  --m-datepicker-today-color: var(--m-primary-500);
-  --m-datepicker-week-color: var(--m-surface-500);
+  --m-datepicker-today-color: var(--m-primary-text-color);
+  --m-datepicker-week-color: var(--m-surface-600);
   /* Days between the first and the last of a range */
   --m-datepicker-between-background: color-mix(in srgb, var(--m-primary-500) 14%, transparent);
 }
@@ -36,6 +36,10 @@
 // Room for the two dates
 :where(:host(.range)) {
   --m-datepicker-width: 280px;
+}
+
+:where(:host(.with-time)) {
+  --m-datepicker-width: 230px;
 }
 
 :host {
@@ -295,6 +299,14 @@ button.title {
   &::first-letter {
     text-transform: uppercase;
   }
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
 }
 
 .footer {

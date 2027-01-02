@@ -1,0 +1,40 @@
+<button
+  #trigger
+  type="button"
+  class="trigger"
+  aria-haspopup="menu"
+  [disabled]="disabled()"
+  [attr.aria-label]="ariaLabel() | mTranslate"
+  [attr.aria-expanded]="open()"
+  [attr.aria-controls]="open() ? menuId : null"
+  (click)="toggle($event)"
+>
+  <i
+    [class]="open() && openIcon() ? openIcon() : icon()"
+    [class.turned]="open() && !openIcon()"
+    aria-hidden="true"
+  ></i>
+</button>
+@if (open()) {
+  <ul class="actions" role="menu" [id]="menuId" [attr.aria-label]="ariaLabel() | mTranslate">
+    @for (item of items(); track $index; let i = $index) {
+      <li role="none" [style.--i]="i">
+        <button
+          type="button"
+          class="action"
+          role="menuitem"
+          tabindex="-1"
+          [disabled]="item.disabled"
+          [attr.aria-label]="item.label | mTranslate"
+          [attr.title]="showLabels() ? null : (item.label | mTranslate)"
+          (click)="run(item)"
+        >
+          <i [class]="item.icon" aria-hidden="true"></i>
+          @if (showLabels()) {
+            <span class="label">{{ item.label | mTranslate }}</span>
+          }
+        </button>
+      </li>
+    }
+  </ul>
+}

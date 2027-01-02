@@ -12,11 +12,13 @@
     @let label = field.label ?? '' | mTranslate;
     @let placeholder = field.placeholder ?? '' | mTranslate;
     @let error = errorOf(field);
+    @let quiet = !!error && hideRequiredError() && isOnlyMissing(field);
     @let describedBy = error || field.hint ? id + '-help' : '';
 
     <div
       class="field"
       [class.invalid]="error"
+      [class.outlined]="quiet && hasNoInvalidLook(field)"
       [attr.data-field]="field.name"
       [style.--span]="field.span ?? 1"
     >
@@ -350,7 +352,9 @@
       }
 
       @if (error) {
-        <p class="error" role="alert" [id]="id + '-help'">{{ error }}</p>
+        <p class="error" role="alert" [class.visually-hidden]="quiet" [id]="id + '-help'">
+          {{ error }}
+        </p>
       } @else if (field.hint) {
         <p class="hint" [id]="id + '-help'">{{ field.hint | mTranslate }}</p>
       }

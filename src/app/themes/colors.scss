@@ -11,7 +11,11 @@
       - --m-primary-50 ... --m-primary-950: the selected primary color
       - --m-surface-0 ... --m-surface-950: backgrounds, texts, borders and hovers;
         --m-surface-0 is the lightest shade in light mode and the darkest in dark mode
-      - --m-primary-color / -hover-color / -active-color / -contrast-color: filled primary elements
+      - --m-primary-color / -hover-color / -active-color / -contrast-color: filled primary elements,
+        and the texts on them
+      - --m-primary-text-color: texts in the primary color, on the page or on a tint
+      - --m-success-*, --m-info-*, --m-warn-*, --m-danger-*: the same five for the statuses
+      themes/contrast.spec.ts checks that they can be read (4.5:1) with every palette
 
    Plain CSS: styles.scss imports this file with url(), so it is not compiled by Sass.
    Palette values: Tailwind / Aura palettes, plus the app's own surfaces (soho to blush). */
@@ -403,6 +407,30 @@
   --m-blush-800: #4e2d33;
   --m-blush-900: #341e22;
   --m-blush-950: #1c1012;
+}
+
+/* Series of the charts, in this order: neighbors stay apart for color-blind people too.
+   Each mode has its own shades. Check the contrasts again when you change them */
+:root {
+  --m-chart-color-1: #257de0;
+  --m-chart-color-2: #f47230;
+  --m-chart-color-3: #00b894;
+  --m-chart-color-4: #f2a600;
+  --m-chart-color-5: #ee7fac;
+  --m-chart-color-6: #008a17;
+  --m-chart-color-7: #6a4ce2;
+  --m-chart-color-8: #ec4647;
+}
+
+:root.m-dark {
+  --m-chart-color-1: #338ced;
+  --m-chart-color-2: #e76624;
+  --m-chart-color-3: #00a888;
+  --m-chart-color-4: #d28e05;
+  --m-chart-color-5: #e24d8b;
+  --m-chart-color-6: #0aac23;
+  --m-chart-color-7: #9887ef;
+  --m-chart-color-8: #eb6263;
 }
 
 /* Dark: every palette reversed (50 <-> 950, 100 <-> 900...), 500 stays */
@@ -834,10 +862,6 @@
   --m-primary-palette-800: var(--m-yellow-800);
   --m-primary-palette-900: var(--m-yellow-900);
   --m-primary-palette-950: var(--m-yellow-950);
-
-  /* White can't be read on yellow: dark texts and icons, in both modes, and no dark shade under them */
-  --m-primary-active-color: var(--m-primary-600);
-  --m-primary-contrast-color: #422006;
 }
 
 :root[data-primary='rose'] {
@@ -1066,6 +1090,7 @@
 
   /* 0 is the palette's own 0 shade (lighter than 50 in light mode, darker in dark mode), not a fixed white */
   --m-surface-0: var(--m-surface-palette-0);
+
   --m-surface-50: var(--m-surface-palette-50);
   --m-surface-100: var(--m-surface-palette-100);
   --m-surface-200: var(--m-surface-palette-200);
@@ -1078,8 +1103,97 @@
   --m-surface-900: var(--m-surface-palette-900);
   --m-surface-950: var(--m-surface-palette-950);
 
+  /* Filled elements: the first shade a white text can be read on. Emerald here, the others below */
+  --m-primary-color: var(--m-primary-700);
+  --m-primary-hover-color: var(--m-primary-800);
+  --m-primary-active-color: var(--m-primary-900);
+  --m-primary-contrast-color: #ffffff;
+  /* A bit darker than the filled elements: it is also read on tints and gray backgrounds */
+  --m-primary-text-color: color-mix(in srgb, var(--m-primary-700), var(--m-primary-800));
+
+  --m-success-color: var(--m-green-700);
+  --m-success-hover-color: var(--m-green-800);
+  --m-success-active-color: var(--m-green-900);
+  --m-success-contrast-color: #ffffff;
+  --m-success-text-color: var(--m-green-800);
+
+  --m-info-color: var(--m-blue-600);
+  --m-info-hover-color: var(--m-blue-700);
+  --m-info-active-color: var(--m-blue-800);
+  --m-info-contrast-color: #ffffff;
+  --m-info-text-color: var(--m-blue-700);
+
+  /* Orange would turn brown under a white text: it stays bright, with a dark text, and gets lighter */
+  --m-warn-color: var(--m-orange-500);
+  --m-warn-hover-color: var(--m-orange-400);
+  --m-warn-active-color: var(--m-orange-300);
+  --m-warn-contrast-color: #431407;
+  --m-warn-text-color: var(--m-orange-800);
+
+  --m-danger-color: var(--m-red-600);
+  --m-danger-hover-color: var(--m-red-700);
+  --m-danger-active-color: var(--m-red-800);
+  --m-danger-contrast-color: #ffffff;
+  --m-danger-text-color: var(--m-red-700);
+}
+
+/* :where() keeps these as weak as :root, so that an app can still set the tokens there */
+:root:where([data-primary='blue'], [data-primary='violet'], [data-primary='rose']) {
+  --m-primary-color: var(--m-primary-600);
+  --m-primary-hover-color: var(--m-primary-700);
+  --m-primary-active-color: var(--m-primary-800);
+  --m-primary-text-color: var(--m-primary-700);
+}
+
+:root:where([data-primary='orange']) {
+  --m-primary-color: var(--m-primary-500);
+  --m-primary-hover-color: var(--m-primary-400);
+  --m-primary-active-color: var(--m-primary-300);
+  --m-primary-contrast-color: #431407;
+  --m-primary-text-color: var(--m-primary-800);
+}
+
+/* Dark: the text on the filled elements is as dark as the page, so 500 can stay */
+:root:where(.m-dark) {
   --m-primary-color: var(--m-primary-500);
   --m-primary-hover-color: var(--m-primary-600);
   --m-primary-active-color: var(--m-primary-700);
   --m-primary-contrast-color: var(--m-surface-0);
+  --m-primary-text-color: var(--m-primary-600);
+
+  --m-success-color: var(--m-green-500);
+  --m-success-hover-color: var(--m-green-600);
+  --m-success-active-color: var(--m-green-700);
+  --m-success-contrast-color: var(--m-surface-0);
+  --m-success-text-color: var(--m-green-600);
+
+  --m-info-color: var(--m-blue-500);
+  --m-info-hover-color: var(--m-blue-600);
+  --m-info-active-color: var(--m-blue-700);
+  --m-info-contrast-color: var(--m-surface-0);
+  --m-info-text-color: var(--m-blue-600);
+
+  --m-warn-color: var(--m-orange-500);
+  --m-warn-hover-color: var(--m-orange-600);
+  --m-warn-active-color: var(--m-orange-700);
+  --m-warn-contrast-color: var(--m-surface-0);
+  --m-warn-text-color: var(--m-orange-600);
+
+  --m-danger-color: var(--m-red-500);
+  --m-danger-hover-color: var(--m-red-600);
+  --m-danger-active-color: var(--m-red-700);
+  --m-danger-contrast-color: var(--m-surface-0);
+  --m-danger-text-color: var(--m-red-600);
+}
+
+/* White can't be read on yellow: dark texts and icons, in both modes, and no dark shade under them */
+:root:where([data-primary='yellow']) {
+  --m-primary-color: var(--m-primary-500);
+  --m-primary-hover-color: var(--m-primary-600);
+  --m-primary-active-color: var(--m-primary-600);
+  --m-primary-contrast-color: #422006;
+}
+
+:root:where([data-primary='yellow']:not(.m-dark)) {
+  --m-primary-text-color: var(--m-primary-800);
 }

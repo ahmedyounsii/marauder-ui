@@ -1,5 +1,7 @@
 <div
   class="zone"
+  role="group"
+  [attr.aria-disabled]="isDisabled() || null"
   [class.dragging]="dragging()"
   (dragover)="onDragOver($event)"
   (dragleave)="onDragLeave($event)"
@@ -45,14 +47,69 @@
 @if (files().length) {
   <ul class="files">
     @for (file of files(); track file; let i = $index) {
-      <li class="file">
+      @let state = stateOf(file);
+      <li class="file" [attr.data-status]="canUpload() ? state.status : null">
         @if (preview() && isImage(file)) {
           <img class="thumb" [src]="urlOf(file)" alt="" />
         } @else {
           <span class="thumb icon" aria-hidden="true"><i class="mi mi-file-1"></i></span>
         }
-        <span class="name">{{ file.name }}</span>
-        <span class="size">{{ formatSize(file.size) }}</span>
+        <span class="name">
+          <span class="text">{{ file.name }}</span>
+          @if (state.status === 'uploading' || state.status === 'waiting') {
+            <span
+              class="progress"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              [attr.aria-valuenow]="state.progress"
+              [attr.aria-label]="'fileUpload.progress' | mTranslate: { name: file.name }"
+            >
+              <span class="bar" [style.width.%]="state.progress"></span>
+            </span>
+          }
+        </span>
+        @switch (state.status) {
+          @case ('uploading') {
+            <span class="size" aria-hidden="true">{{ state.progress }}%</span>
+          }
+          @case ('done') {
+            <span class="status"
+              ><i class="mi mi-tick" aria-hidden="true"></i>
+              {{ 'fileUpload.done' | mTranslate }}</span
+            >
+          }
+          @case ('error') {
+            <span class="status">{{ 'fileUpload.failed' | mTranslate }}</span>
+          }
+          @case ('canceled') {
+            <span class="status">{{ 'fileUpload.canceled' | mTranslate }}</span>
+          }
+          @default {
+            <span class="size">{{ formatSize(file.size) }}</span>
+          }
+        }
+        @if (state.status === 'error' || state.status === 'canceled') {
+          <button
+            type="button"
+            class="action"
+            [disabled]="isDisabled()"
+            [attr.aria-label]="'fileUpload.retry' | mTranslate: { name: file.name }"
+            (click)="focusAfter($event); retry(file)"
+          >
+            <i class="mi mi-reload" aria-hidden="true"></i>
+          </button>
+        }
+        @if (state.status === 'uploading' || state.status === 'waiting') {
+          <button
+            type="button"
+            class="action"
+            [attr.aria-label]="'fileUpload.cancel' | mTranslate: { name: file.name }"
+            (click)="focusAfter($event); cancel(file)"
+          >
+            <i class="mi mi-close" aria-hidden="true"></i>
+          </button>
+        } @else {
         <button
           type="button"
           class="remove"
@@ -62,7 +119,13 @@
         >
           <i class="mi mi-close" aria-hidden="true"></i>
         </button>
+        }
       </li>
     }
   </ul>
+  @if (canUpload() && !autoUpload() && hasPending()) {
+    <m-button class="send" size="sm" icon="mi mi-upload-1" [disabled]="isDisabled()" (click)="upload()">{{
+      'fileUpload.upload' | mTranslate
+    }}</m-button>
+  }
 }

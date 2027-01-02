@@ -8,9 +8,9 @@
   --m-select-color: var(--m-surface-700);
   --m-select-border-color: var(--m-input-border-color);
   --m-select-hover-border-color: var(--m-input-hover-border-color);
-  --m-select-focus-border-color: var(--m-primary-500);
+  --m-select-focus-border-color: var(--m-primary-color);
   --m-select-disabled-background: var(--m-surface-100);
-  --m-select-placeholder-color: var(--m-surface-500);
+  --m-select-placeholder-color: var(--m-surface-600);
   /* Chevron, clear and remove buttons */
   --m-select-icon-size: 0.75rem;
   --m-select-icon-color: var(--m-surface-500);
@@ -35,8 +35,12 @@
   --m-select-option-radius: calc(var(--m-input-radius) - 4px);
   --m-select-option-active-background: var(--m-surface-100);
   --m-select-option-selected-background: var(--m-surface-100);
-  --m-select-option-selected-color: var(--m-primary-500);
-  --m-select-empty-color: var(--m-surface-500);
+  --m-select-option-selected-color: var(--m-primary-text-color);
+  --m-select-empty-color: var(--m-surface-600);
+  --m-select-group-padding: 0.5rem 0.75rem 0.25rem;
+  --m-select-group-font-size: 12px;
+  --m-select-group-font-weight: 600;
+  --m-select-group-color: var(--m-surface-600);
 }
 
 :host {
@@ -262,6 +266,33 @@
   }
 }
 
+.group {
+  padding: var(--m-select-group-padding);
+  color: var(--m-select-group-color);
+  font-size: var(--m-select-group-font-size);
+  font-weight: var(--m-select-group-font-weight);
+}
+
+// [virtualScroll]: every line has the same height, whatever its content
+.virtual {
+  // The browser would move the list when the lines above change
+  overflow-anchor: none;
+
+  .option,
+  .group {
+    height: var(--option-height);
+    padding-block: 0;
+    overflow: hidden;
+    line-height: var(--option-height);
+    white-space: nowrap;
+  }
+
+  .option-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 .option-label {
   flex: 1;
   min-width: 0;
@@ -290,7 +321,7 @@
   .selected & {
     border-color: var(--m-select-option-selected-color);
     background: var(--m-select-option-selected-color);
-    color: var(--m-primary-contrast-color);
+    color: var(--m-surface-0);
   }
 }
 

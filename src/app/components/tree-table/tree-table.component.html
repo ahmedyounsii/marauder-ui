@@ -1,0 +1,174 @@
+<div
+  class="scroll"
+  [class.sticky]="scrollHeight()"
+  [style.max-height]="scrollHeight() || null"
+>
+  <table
+    role="treegrid"
+    [class.striped]="striped()"
+    [attr.aria-label]="ariaLabel() || null"
+    [attr.aria-multiselectable]="
+      selectionMode() === 'multiple' || selectionMode() === 'checkbox' || null
+    "
+  >
+    <thead>
+      <tr>
+        @for (column of config(); track column.field) {
+          <th
+            scope="col"
+            [class]="'align-' + alignOf(column)"
+            [style.width]="column.width ?? null"
+            [attr.aria-sort]="
+              !column.sortable
+                ? null
+                : sortOf(column) === 'asc'
+                  ? 'ascending'
+                  : sortOf(column) === 'desc'
+                    ? 'descending'
+                    : 'none'
+            "
+          >
+            @if (column.sortable) {
+              <button
+                type="button"
+                class="sort"
+                [class.on]="sortOf(column)"
+                (click)="toggleSort(column)"
+              >
+                {{ column.title | mTranslate }}
+                <i
+                  [class]="
+                    sortOf(column) === 'asc'
+                      ? 'mi mi-arrow-up'
+                      : sortOf(column) === 'desc'
+                        ? 'mi mi-arrow-down'
+                        : 'mi mi-sort-vertical'
+                  "
+                  aria-hidden="true"
+                ></i>
+              </button>
+            } @else {
+              {{ column.title | mTranslate }}
+            }
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.node.key; let even = $even) {
+        <tr
+          [class.even]="!even"
+          [class.pressable]="selectionMode() !== 'none' && !row.node.disabled"
+          [class.selected]="ariaSelected(row.node)"
+          [class.disabled]="row.node.disabled"
+          [attr.tabindex]="row.node.key === focusedKey() ? 0 : -1"
+          [attr.aria-level]="row.level"
+          [attr.aria-posinset]="row.position"
+          [attr.aria-setsize]="row.setSize"
+          [attr.aria-expanded]="hasChildren(row.node) ? isExpanded(row.node) : null"
+          [attr.aria-selected]="ariaSelected(row.node)"
+          [attr.aria-disabled]="row.node.disabled || null"
+          (click)="onClick(row, $event)"
+          (keydown)="onKeydown($event, row)"
+          (focus)="focusedKey.set(row.node.key)"
+        >
+          @for (column of config(); track column.field; let first = $first; let i = $index) {
+            @let cell = row.cells[i];
+            <td role="gridcell" [class]="'align-' + alignOf(column)">
+              @if (first) {
+                <span class="first" [style.--level]="row.level - 1">
+                  @if (hasChildren(row.node)) {
+                    <!-- The arrows of the keyboard do the same on the row -->
+                    <button
+                      type="button"
+                      class="toggler"
+                      tabindex="-1"
+                      [attr.aria-label]="
+                        (isExpanded(row.node) ? 'common.collapse' : 'common.expand') | mTranslate
+                      "
+                      (click)="toggleExpanded(row.node)"
+                    >
+                      <i class="mi mi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                  } @else {
+                    <span class="toggler"></span>
+                  }
+                  @if (selectionMode() === 'checkbox') {
+                    @let state = checkState(row.node);
+                    <span class="check" [attr.data-state]="state" aria-hidden="true">
+                      @if (state === 'checked') {
+                        <i class="mi mi-tick"></i>
+                      } @else if (state === 'partial') {
+                        <span class="dash"></span>
+                      }
+                    </span>
+                  }
+                  <span><ng-container [ngTemplateOutlet]="shown" /></span>
+                </span>
+              } @else {
+                <ng-container [ngTemplateOutlet]="shown" />
+              }
+              <ng-template #shown>
+                @if (templates().get(column.field); as template) {
+                  <ng-container
+                    [ngTemplateOutlet]="template"
+                    [ngTemplateOutletContext]="{
+                      $implicit: cell.value,
+                      row: row.node.data,
+                      column,
+                      content,
+                    }"
+                  />
+                } @else {
+                  <ng-container [ngTemplateOutlet]="content" />
+                }
+              </ng-template>
+              <ng-template #content>
+                @if (cell.empty) {
+                  <span class="none">—</span>
+                } @else {
+                  @switch (column.type) {
+                    @case ('tag') {
+                      <span class="tags">
+                        @for (tag of cell.tags; track $index) {
+                          <m-tag
+                            [variant]="tag.variant ?? 'neutral'"
+                            [icon]="tag.icon ?? ''"
+                            [display]="column.display ?? 'filled'"
+                            [size]="column.size ?? 'sm'"
+                            >{{ tag.label }}</m-tag
+                          >
+                        }
+                      </span>
+                    }
+                    @case ('boolean') {
+                      <i
+                        [class]="cell.value ? 'mi mi-tick yes' : 'mi mi-close none'"
+                        aria-hidden="true"
+                      ></i>
+                      <span class="visually-hidden">{{
+                        (cell.value ? 'common.yes' : 'common.no') | mTranslate
+                      }}</span>
+                    }
+                    @case ('image') {
+                      <img [src]="cell.text" [alt]="altOf(row.node, column)" loading="lazy" />
+                    }
+                    @default {
+                      {{ cell.text }}
+                    }
+                  }
+                }
+              </ng-template>
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td role="gridcell" class="empty" [attr.colspan]="config().length">
+            <m-empty [icon]="emptyIcon()" [title]="emptyTitle() | mTranslate" />
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

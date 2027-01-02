@@ -10,6 +10,7 @@
   --m-table-header-background: var(--m-surface-100);
   --m-table-header-icon-size: 14px;
   --m-table-header-gap: 6px;
+  --m-table-required-color: var(--m-red-600);
 
   --m-table-font-size: 13px;
   --m-table-cell-padding: 12px;
@@ -22,16 +23,16 @@
     var(--m-primary-500) 10%,
     var(--m-table-background)
   );
-  --m-table-focus-color: var(--m-primary-500);
+  --m-table-focus-color: var(--m-primary-color);
   --m-table-details-padding: 16px;
   --m-table-details-background: var(--m-table-background);
   --m-table-sort-color: var(--m-surface-400);
-  --m-table-sort-active-color: var(--m-primary-500);
+  --m-table-sort-active-color: var(--m-primary-text-color);
   --m-table-expand-color: var(--m-surface-500);
   --m-table-handle-color: var(--m-surface-500);
-  --m-table-drop-color: var(--m-primary-500);
+  --m-table-drop-color: var(--m-primary-color);
   --m-table-resizer-color: var(--m-surface-300);
-  --m-table-resizer-active-color: var(--m-primary-500);
+  --m-table-resizer-active-color: var(--m-primary-color);
   --m-table-moving-opacity: 0.6;
   --m-table-frozen-border-color: var(--m-surface-200);
   --m-table-tag-gap: 4px;
@@ -40,6 +41,13 @@
   --m-table-yes-color: var(--m-green-500);
   --m-table-no-color: var(--m-surface-400);
   --m-table-skeleton-background: var(--m-surface-200);
+  --m-table-group-background: var(--m-surface-50);
+  --m-table-group-color: var(--m-surface-800);
+  --m-table-group-font-weight: 600;
+  --m-table-group-count-color: var(--m-surface-600);
+  --m-table-total-background: var(--m-surface-50);
+  --m-table-total-color: var(--m-surface-800);
+  --m-table-total-font-weight: 600;
 }
 
 :host {
@@ -95,6 +103,11 @@ th {
   i {
     font-size: var(--m-table-header-icon-size);
   }
+}
+
+.star {
+  margin-inline-start: 0.125rem;
+  color: var(--m-table-required-color);
 }
 
 // Sort and filter
@@ -290,6 +303,68 @@ tbody tr.selected {
   }
 }
 
+// Button of the columns, and their list
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 8px;
+  border-bottom: var(--m-table-border);
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 160px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--m-table-font-size);
+  cursor: pointer;
+}
+
+// Title of a group
+tbody .group {
+  background: var(--m-table-group-background);
+
+  td {
+    color: var(--m-table-group-color);
+    font-weight: var(--m-table-group-font-weight);
+  }
+}
+
+.group-title {
+  // In view while the table scrolls sideways
+  position: sticky;
+  left: var(--m-table-cell-padding);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.group-count {
+  color: var(--m-table-group-count-color);
+  font-weight: 400;
+}
+
+// Under a group, and at the end of the table
+tbody .totals,
+tfoot .totals {
+  background: var(--m-table-total-background);
+
+  td {
+    color: var(--m-table-total-color);
+    font-weight: var(--m-table-total-font-weight);
+  }
+}
+
+tfoot td {
+  border-top: var(--m-table-border);
+}
+
 // Edge of a header, to resize its column
 .resizable {
   position: relative;
@@ -424,6 +499,23 @@ tr.moving,
 
   th.frozen {
     z-index: 3;
+  }
+
+  // The totals stay in view too
+  tfoot td {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    background: inherit;
+  }
+
+  tfoot td.frozen {
+    z-index: 3;
+  }
+
+  // A row reached with Tab doesn't stay under them
+  &.with-footer {
+    scroll-padding-bottom: 48px;
   }
 
   // The line of a dragged row stays over the header too

@@ -110,7 +110,7 @@ export class AccordionItemComponent {
       --m-accordion-header-hover-background: var(--m-surface-100);
       --m-accordion-header-open-background: var(--m-surface-100);
       --m-accordion-header-open-border-color: var(--m-surface-200);
-      --m-accordion-focus-color: var(--m-primary-500);
+      --m-accordion-focus-color: var(--m-primary-color);
       --m-accordion-chevron-size: 14px;
       --m-accordion-chevron-color: var(--m-surface-500);
 

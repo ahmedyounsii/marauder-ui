@@ -16,10 +16,10 @@
   --m-selectbutton-font-size: 12px;
   --m-selectbutton-font-weight: 600;
   --m-selectbutton-icon-size: 14px;
-  --m-selectbutton-color: var(--m-surface-500);
+  --m-selectbutton-color: var(--m-surface-600);
   --m-selectbutton-hover-color: var(--m-surface-800);
   --m-selectbutton-active-bg: var(--m-surface-100);
-  --m-selectbutton-active-color: var(--m-primary-500);
+  --m-selectbutton-active-color: var(--m-primary-text-color);
   --m-selectbutton-count-font-size: 11px;
   --m-selectbutton-count-bg: var(--m-surface-100);
 }
@@ -137,6 +137,6 @@ i {
 }
 
 [aria-pressed='true'] .count {
-  color: var(--m-primary-contrast-color);
+  color: var(--m-surface-0);
   background: var(--m-selectbutton-active-color);
 }

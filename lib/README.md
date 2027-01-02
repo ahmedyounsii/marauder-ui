@@ -137,6 +137,42 @@ columns: TableColumn[] = [
 
 **Many rows:** `scrollHeight="400px"` keeps the header in view. Add `virtualScroll` to only draw the visible rows: they all take `[rowHeight]` pixels (48 by default) on one line, without details nor handles to move them.
 
+**Totals:** `total` in a column is `'sum'`, `'average'`, `'min'`, `'max'`, `'count'` or a function of the rows. It adds up all the rows found, not only the page. From a server, give them: `[totals]="{ total: 5400 }"`.
+
+**Groups:** `groupBy="status"` puts the rows with the same value together, under a title that closes them. `groupTotals` adds the totals of each group, `[(collapsedGroups)]` holds the closed ones, and `<ng-template mTableGroup let-label="label" let-count="count">` replaces the title. Not with `virtualScroll`, and the rows can't be moved by hand.
+
+**Columns:** `columnChooser` adds a button to show and hide them, and `[(hiddenColumns)]` holds the hidden fields. `hideable: false` keeps a column in place.
+
+**Saved state:** `stateKey="orders"` keeps the sort, the filters, the rows per page, the closed groups, and the order, the widths and the choice of the columns in the `localStorage` (`stateStorage="session"` for the tab only). `table.resetState()` goes back to the start.
+
+**Export:**
+
+```html
+<m-button (click)="table.exportExcel({ filename: 'orders' })">Excel</m-button>
+<m-button (click)="table.exportCsv({ rows: 'selected', separator: ';' })">CSV</m-button>
+<m-table #table [config]="columns" [data]="orders" />
+```
+
+`rows` is `'all'` (default: all the rows found), `'page'` or `'selected'`. From a server, the table only has the rows of its page. In a column, `exportable: false` leaves it out and `exportValue` gives another value.
+
+## Tree table
+
+`<m-tree-table>` takes the columns of `<m-table>`, and rows that open on other rows:
+
+```ts
+nodes: TreeTableNode[] = [
+  { key: 'web', data: { name: 'Website', budget: 42000 }, children: [
+    { key: 'design', data: { name: 'Design', budget: 12000 } },
+  ] },
+];
+```
+
+```html
+<m-tree-table [config]="columns" [nodes]="nodes" [(expandedKeys)]="open" selectionMode="checkbox" [(selection)]="keys" />
+```
+
+A sort orders the rows inside each parent, and `search` keeps the parents of what it finds.
+
 ## Editable table
 
 `<m-editable-table>` is `<m-table>` with cells to edit: the columns with an `editor`. It has the same inputs and outputs, but for `virtualScroll`.
@@ -159,6 +195,8 @@ columns: EditableTableColumn[] = [
 
 **Editor:** any field of the dynamic form, with its options and its rules. The conditions and the functions read the row as it is being edited: `disabled: { data: 'status', equals: 'sold' }`. A disabled cell can't be edited.
 
+**Required:** the columns with a `required` editor have an asterisk in their header; with a condition, only while a row being edited meets it. An empty required field turns red without a message under it. The other errors show theirs.
+
 **Your component** needs a `value` model (`value = model()`), or a `ControlValueAccessor`. It also gets `inputId`, `ariaLabel`, `placeholder`, `disabled`, `required` and `invalid`, if it has these inputs. The dynamic form takes it too, with the same `type: 'component'`.
 
 **`editMode`:** with `cell` (default), a click or Enter edits a cell. Enter or leaving it saves, Escape cancels, and it stays open while it is not valid. With `row`, buttons at the end of the rows edit all their cells, then save or cancel.
@@ -166,6 +204,106 @@ columns: EditableTableColumn[] = [
 **Save:** `data` gets a new array, and `(rowSave)` gives `{ row, previous, changes, index }`. `changes` only has the new values, by field. Each row needs its own `rowKey` (`id` by default).
 
 **Add a row:** put it in `data`, then call `table.edit(row)`. `(rowCancel)` gives the row when its edition is given up.
+
+## Long and grouped selects
+
+```html
+<m-select [options]="products" optionLabel="name" optionValue="id" optionGroup="category" filter />
+<m-select [options]="orders" optionLabel="name" optionValue="id" virtualScroll filter />
+```
+
+**Groups:** `optionGroup` is the field with the group of each option, or a function.
+
+**Many options:** `virtualScroll` only draws the visible ones. They all take `[optionHeight]` pixels (34 by default), on one line.
+
+**In a tree:** `<m-tree-select [nodes]="nodes">` picks in the nodes of `<m-tree>`. The value is a key, or an array of keys with `selectionMode="multiple"` or `"checkbox"`.
+
+**Step by step:** `<m-cascade-select [options]="options">` opens a list beside the other. Each option is `{ value, label, children }`; `selectParents` also lets pick the ones with `children`. An option with `leaf: false` and no `children` asks for them with `(loadChildren)`.
+
+## Chips
+
+```html
+<m-input-chips [(ngModel)]="tags" placeholder="Add a tag" [max]="5" />
+```
+
+Enter, a comma or a semicolon adds the text, and a pasted list is split. `[separators]` changes these characters, and `[accept]`, a function, refuses a text. `(rejected)` tells why one was refused.
+
+## Dates: time, several days
+
+```html
+<m-datepicker showTime defaultTime="09:00" dataType="string" [(ngModel)]="meeting" />
+<m-datepicker multiple dataType="string" [(ngModel)]="daysOff" />
+```
+
+With `showTime`, a string value is `'2026-12-31T14:30'`, in 24 hours. `[timeStep]` is the step of the minutes (5 by default). It doesn't go with `range` nor `multiple`. With `multiple`, the value is an array, picked in the calendar only.
+
+## Upload files
+
+```html
+<m-file-upload multiple url="/api/files" [headers]="headers" autoUpload (uploaded)="add($event.response)" />
+```
+
+**Send:** with `url`, each file goes in its own request, in the `file` field (`fieldName`) of a form. Without `autoUpload`, a button sends them, or `upload()`. `[maxParallel]` is how many go at once (3 by default).
+
+**With HttpClient**, to keep your interceptors:
+
+```ts
+uploader: FileUploader = (file) => {
+  const body = new FormData();
+  body.append('file', file);
+  return this.http.post('/api/files', body, { reportProgress: true, observe: 'events' });
+};
+```
+
+```html
+<m-file-upload multiple [uploader]="uploader" (uploadFailed)="log($event.error)" />
+```
+
+An `uploader` can also return a Promise: it gets `{ signal, progress }`, to stop on a cancel and to give a percentage.
+
+## Tree: search and move
+
+```html
+<m-tree filter reorderable [(nodes)]="nodes" [canDrop]="canDrop" (nodeMove)="save($event)" />
+```
+
+**Search:** `filter` adds a field that keeps the nodes found and their parents. `[(filterText)]` holds its text.
+
+**Move:** by drag and drop, or with Alt and the arrows. `nodes` gets a new array, then `(nodeMove)` gives `{ node, from, to, index, nodes }`, where `from` and `to` are the parents (`null` at the top). `canDrop(node, parent)` says where a node can go.
+
+## Images
+
+```html
+<m-image src="room.jpg" alt="The room" width="300px" preview downloadable />
+<m-gallery [images]="[{ src: 'one.jpg', alt: 'The room', caption: 'Room' }]" />
+```
+
+`preview` opens the image on the whole screen, to zoom, turn and move it. `<m-gallery>` shows one image with the others as thumbnails (`thumbnails` is their side), or all of them with `layout="grid"`. `<m-image-viewer [(open)]="open" [images]="images">` is the whole screen alone.
+
+## Command palette
+
+Once in the app root. Ctrl + K, or Cmd + K on a Mac, opens it:
+
+```ts
+commands: CommandPaletteItem[] = [
+  { label: 'Orders', group: 'Pages', icon: 'mi mi-cart-1', command: () => this.router.navigate(['/orders']) },
+  { label: 'New order', group: 'Actions', keywords: 'add create', command: () => this.create() },
+];
+```
+
+```html
+<m-command-palette [items]="commands" hotkey="mod+k" />
+```
+
+`shortcut` in a command is only shown: the app listens to it. To search on a server, set `[filter]="false"` and change `items` on `(queryChange)`.
+
+## Speed dial
+
+```html
+<m-speed-dial style="position: fixed; inset: auto 24px 24px auto" [items]="[{ label: 'New order', icon: 'mi mi-cart-1', command: create }]" />
+```
+
+`direction` is where the actions open: `up` (default), `down`, `left` or `right`.
 
 ## Organization
 
@@ -217,6 +355,107 @@ items: TimelineItem[] = [
 **Layout:** `align` is the side of the contents: `start` (default, after the line), `end` or `alternate`. The dates are on the other side. With `orientation="horizontal"`, the items scroll when each one has less than `--m-timeline-item-min-width`.
 
 **Templates:** `<ng-template #item let-item let-index="index">` replaces the title and the description, `#opposite` the date, and `#marker` the dot. `--m-timeline-marker-size` is the size of the icons and of your markers.
+
+## Charts
+
+Bars, lines and pies, drawn in SVG without another library. Each chart takes everything in one `config`:
+
+```ts
+sales: BarChartConfig = {
+  title: 'Sales by month',
+  labels: ['Jan', 'Feb', 'Mar'],
+  series: [
+    { name: 'Shop', data: [1200, 1900, 1500] },
+    { name: 'Website', data: [800, 1400, 2100], color: '#8b5cf6' },
+  ],
+  format: { style: 'currency', currency: 'EUR' },
+  stacked: true,
+  radius: 6,
+};
+
+visits: LineChartConfig = { labels: this.days, series: this.visitsByDay, smooth: true, area: true };
+
+orders: PieChartConfig = {
+  data: [
+    { label: 'Delivered', value: 62 },
+    { label: 'On the way', value: 25 },
+    { label: 'Returned', value: 13 },
+  ],
+  donut: true,
+  showTotal: true,
+  radius: 8,
+};
+```
+
+```html
+<m-bar-chart [config]="sales" />
+<m-line-chart [config]="visits" />
+<m-pie-chart [config]="orders" />
+```
+
+**All of them:** `title`, `ariaLabel` (when there is no title), `height`, `format` (options of `Intl.NumberFormat`, or a function), `legend`, `table` (shows the values under the chart) and `emptyText`.
+
+**Bars and lines:** `labels`, `series`, `min` and `max`. A `null` value leaves a hole. The axis starts at 0: only a line chart can start higher, with `min`.
+
+**Bars:** `stacked`, `horizontal`, `showValues`, `barSize` and `radius` (end of the bars, in px; `--m-chart-bar-radius` sets it for every chart).
+
+**Lines:** `smooth`, `area` and `points`.
+
+**Pies:** `data`, `donut`, `showTotal` and `radius` (corners of the slices, in px).
+
+**New data:** give a new object, as with any input: `config.set({ ...config(), series })` with a signal. Changing the arrays inside it does not update the chart.
+
+**Colors:** `--m-chart-color-1` to `--m-chart-color-8`, on `:root`, or the `color` of a series. Past eight, the series are grey: group the smallest ones under "Other".
+
+## Screen display
+
+Widgets in rows of 12 columns, that the user can arrange. "Modify" opens a dialog with a small copy of each widget:
+
+```html
+<m-screen-display [(layout)]="layout">
+  <h2 displayHeader>Dashboard</h2>
+  <m-screen-display-row key="charts" [breakpoints]="{ md: 1100, sm: 700 }">
+    <m-screen-display-widget key="sales" label="Sales" cols="col-4 col-md-6 col-sm-12">
+      <m-bar-chart [config]="sales" />
+    </m-screen-display-widget>
+    <m-screen-display-widget key="visits" label="Visits" cols="col-4 col-md-6 col-sm-12">
+      <m-line-chart [config]="visits" />
+    </m-screen-display-widget>
+    <m-screen-display-widget key="orders" label="Orders" cols="col-4 col-md-12">
+      <m-pie-chart [config]="orders" />
+    </m-screen-display-widget>
+  </m-screen-display-row>
+  <m-screen-display-row key="bottom">
+    <m-screen-display-widget key="table" label="Last orders" cols="col-12">
+      <m-table [config]="columns" [data]="rows" />
+    </m-screen-display-widget>
+  </m-screen-display-row>
+</m-screen-display>
+```
+
+Import `ScreenDisplayComponent`, `ScreenDisplayRowComponent` and `ScreenDisplayWidgetComponent`.
+
+**In the dialog:** drag a widget to another place, to another row, or between two rows for a new one. Drag its edge, or use - and +, to change its columns. The rows can be added and moved, and the empty ones are not kept. Large, medium and small have their own columns, in the same order. Nothing changes on the page before "Save".
+
+**Columns:** `cols` is a text, without brackets: `col-3` out of 12, `col-md-6` when the display is narrower than 992px, and `col-sm-12` when it is narrower than 640px. It is the width of the display, not of the screen. A size that is missing takes the columns of the larger one.
+
+**Breakpoints:** `[breakpoints]="{ md: 1100, sm: 700 }"` changes these widths for one row: small under 700px, medium under 1100px, large from there. You can give only one. In the dialog, the header of each row shows its size and the widths where it applies. A row that the user adds has the ones of the row its first widget comes from. When the rows are not at the same size, the dialog opens on "This screen", with each row as on the page. With server rendering, the page first has the default widths, until Angular starts.
+
+**Keep the changes:** `layout` only has texts, so it can be saved as JSON:
+
+```ts
+layout = signal<ScreenDisplayLayout>(JSON.parse(localStorage.getItem('dashboard') ?? '[]'));
+
+constructor() {
+  effect(() => localStorage.setItem('dashboard', JSON.stringify(this.layout())));
+}
+```
+
+Give each widget and each row a `key` that doesn't change: the saved layout finds them, and the breakpoints, with it. A widget added to the template later comes in a new row at the end. An empty layout is the one of the template, also after "Reset".
+
+**Your own button:** `[editable]="false"` hides "Modify", and `edit()` opens the dialog.
+
+The widgets keep their state when they move. The dialog shows a still picture of them, without their videos and their iframes.
 
 ## Pick list
 
@@ -315,18 +554,69 @@ Every component works without a mouse:
 - InputOtp: Backspace clears the cell, then the one before; left / right, Home / End move between the cells.
 - Datepicker, Table, Knob, RatingStars, Slider: arrows, Home / End, Enter.
 - PickList: arrows, Home / End; Space selects, Shift + arrows and Ctrl + A select several. Enter moves to the other list, Alt + up / down moves inside the list.
+- ScreenDisplay: in the dialog, on the first button of a widget, left / right move it in its row, up / down to another row, or to a new one at the ends.
 - Menu: arrows, Home / End, letters, Enter or Space. Right opens a submenu, left or Escape closes it.
 - Popover: Escape and Tab out of it close it.
+- Tree, TreeTable: up / down, right opens, left closes or goes to the parent, Home / End, Enter or Space. In a `reorderable` tree, Alt + arrows move the node.
+- CascadeSelect: up / down, right opens the next list, left goes back, Enter picks.
+- InputChips: Backspace removes the last chip, left goes to the chips, Delete removes the focused one.
+- CommandPalette: up / down, Enter runs, Escape closes.
+- SpeedDial: the arrows move, Escape closes.
+- BarChart, LineChart, PieChart: the arrows and Home / End go through the values, Escape hides them.
+- Image on the whole screen: + and - zoom, R turns, the arrows change the image, Escape closes.
 
 ## Customize
 
-Each component has CSS variables for its paddings, font sizes and colors:
+### Brand color
+
+```ts
+provideUi({ theme: { primary: '#7c3aed' } })
+```
+
+**Color:** any CSS hex color (its opacity is ignored). It is the shade 500, exactly; the ten others are made from it, and reversed in dark mode. The texts on it are white or black, whichever can be read. `primary` also takes a palette (`'emerald'`, `'blue'`, `'violet'`, `'orange'`, `'yellow'`, `'rose'`), or your own shades in hex: `{ 50: '#f5f3ff', 100: ..., 950: '#2e1065' }`. A wrong value gives the default color, with a warning in development.
+
+**Surface and mode:** `theme` also has `surface` (`'slate'`, `'zinc'`...) and `mode` (`'light'`, `'dark'`, `'system'`).
+
+**At runtime:** `inject(ThemeService).setPrimary('#0ea5e9')`, or `<m-theme-panel />` for the user, which shows your color first. The choice is kept in the browser, and comes before `provideUi`: with `setPrimary(theme.defaultPrimary)`, the user follows `provideUi` again.
+
+**Server-side rendering:** the shades are in the HTML of the server. Only the choices kept in the browser wait for the app to start.
+
+### CSS variables
+
+Each component has CSS variables for its paddings, font sizes and colors. [All of them, with a search](https://ahmedyounsii.github.io/marauder-ui/?path=/story/theme-component-tokens--all-tokens).
 
 ```css
+/* Every panel. Use the tag of the component: set on a parent or :root, it has no effect */
 m-panel {
   --m-panel-header-padding: 20px;
 }
+
+/* One size, in one place */
+.toolbar m-button.sm {
+  --m-btn-radius: 8px;
+}
+
+/* Shared by all the components */
+:root {
+  --m-input-radius: 8px;
+  --m-card-radius: 12px;
+}
+
+/* On the brand color. :root alone is weaker than the theme */
+:root[data-primary='custom'] {
+  --m-primary-contrast-color: #fffbeb;
+}
 ```
+
+**Readable colors:** these tokens keep 4.5:1, in light and dark mode. Use them for your own elements, rather than a shade:
+
+| Token | For |
+| ----- | --- |
+| `--m-primary-color`, `--m-primary-hover-color`, `--m-primary-active-color` | The background of a filled element |
+| `--m-primary-contrast-color` | The text on it |
+| `--m-primary-text-color` | A text in the primary color, on the page |
+
+`success`, `info`, `warn` and `danger` have the same five: `--m-danger-color`, `--m-danger-text-color`...
 
 The classes of the next sections are in `utilities.css`.
 
@@ -405,7 +695,7 @@ These are the weights of the Montserrat font that comes with the library.
 | Class | Color |
 | ----- | ----- |
 | `text-0`, `text-50`, `text-100` ... `text-950` | `--m-surface-*` |
-| `text-primary` | `--m-primary-color` |
+| `text-primary` | `--m-primary-text-color` |
 | `text-primary-50`, `text-primary-100` ... `text-primary-950` | `--m-primary-*` |
 
 They follow the selected colors. The shades are reversed in dark mode, so `text-700` stays readable in both modes.

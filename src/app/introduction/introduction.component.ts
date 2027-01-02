@@ -4,33 +4,42 @@ import { addons } from 'storybook/preview-api';
 import { ButtonComponent } from '../components/button/button.component';
 import { DatepickerComponent, type DatepickerValue } from '../components/datepicker/datepicker.component';
 import { RatingStarsComponent } from '../components/rating-stars/rating-stars.component';
+import { SearchInputComponent } from '../components/search-input/search-input.component';
 import { SelectButtonComponent, toSelectOptions } from '../components/selectbutton/selectbutton.component';
 import { SliderComponent } from '../components/slider/slider.component';
 import { TagComponent } from '../components/tag/tag.component';
 import { ThemePanelComponent } from '../components/theme-panel/theme-panel.component';
 import { ToggleSwitchComponent } from '../components/toggleswitch/toggleswitch.component';
 import { ThemeService } from '../services/theme.service';
+import type { ThemePrimary } from '../themes/palettes';
 import { CodeComponent } from './code.component';
+
+const primaryCode = (primary: ThemePrimary) =>
+  typeof primary === 'string' ? `'${primary}'` : JSON.stringify(primary);
 
 const PRICE = 35;
 const GIFT_PRICE = 5;
 
 // Names of the stories, by section of the sidebar
 const COMPONENTS: Record<string, string> = {
-  Actions: 'Button',
+  Actions: 'Button SpeedDial',
   Forms:
-    'Input Textarea InputNumber InputMask InputOtp Password SearchInput Autocomplete Select CountrySelect CurrencySelect PhoneInput Datepicker TimePicker ColorPicker FileUpload Checkbox Radio ToggleSwitch SelectButton Slider Knob RatingStars DynamicForm',
-  Overlays: 'Dialog ConfirmDialog Drawer BottomDrawer Popover Tooltip Toast LoaderMask',
+    'Input Textarea InputNumber InputMask InputOtp Password SearchInput InputChips Autocomplete Select TreeSelect CascadeSelect CountrySelect CurrencySelect PhoneInput Datepicker TimePicker ColorPicker FileUpload Checkbox Radio ToggleSwitch SelectButton Slider Knob RatingStars DynamicForm',
+  Overlays: 'Dialog ConfirmDialog Drawer BottomDrawer Popover Menu Tooltip Toast LoaderMask',
   Feedback: 'Message Empty Skeleton ProgressBar',
-  Navigation: 'Breadcrumb Stepper Sidebar HeaderNav',
+  Navigation: 'Breadcrumb Stepper Sidebar HeaderNav CommandPalette',
+  Charts: 'BarChart LineChart PieChart',
   Display:
-    'Table EditableTable Paginator NavTabs Accordion Panel Card Carousel Tree Organization Timeline PickList Splitter Divider MeterGroup Tag Badge Avatar Icon Country Currency',
+    'ScreenDisplay Table EditableTable TreeTable Paginator NavTabs Accordion Panel Card Carousel Image Gallery Tree Organization Timeline PickList Splitter Divider MeterGroup Tag Badge Avatar Icon Country Currency',
 };
 
 const GROUPS = Object.entries(COMPONENTS).map(([name, items]) => ({
   name,
   items: items.split(' ').map((item) => ({ name: item, id: `${name}-${item}--docs`.toLowerCase() })),
 }));
+
+// 'Tree select' finds TreeSelect
+const simplify = (text: string) => text.toLowerCase().replace(/[\s-]/g, '');
 
 // First page of the Storybook. Not part of the npm package
 @Component({
@@ -40,6 +49,7 @@ const GROUPS = Object.entries(COMPONENTS).map(([name, items]) => ({
     CodeComponent,
     DatepickerComponent,
     RatingStarsComponent,
+    SearchInputComponent,
     SelectButtonComponent,
     SliderComponent,
     TagComponent,
@@ -53,7 +63,20 @@ const GROUPS = Object.entries(COMPONENTS).map(([name, items]) => ({
 export class IntroductionComponent {
   private readonly theme = inject(ThemeService);
 
-  protected readonly groups = GROUPS;
+  protected readonly search = signal('');
+  // By the name of a component, or of a whole section
+  protected readonly groups = computed(() => {
+    const text = simplify(this.search());
+    return GROUPS.map(({ name, items }) => ({
+      name,
+      items: simplify(name).includes(text)
+        ? items
+        : items.filter((item) => simplify(item.name).includes(text)),
+    })).filter(({ items }) => items.length);
+  });
+  protected readonly found = computed(() =>
+    this.groups().reduce((sum, { items }) => sum + items.length, 0),
+  );
   protected readonly count = GROUPS.reduce((sum, group) => sum + group.items.length, 0);
 
   // Order
@@ -75,7 +98,7 @@ export class IntroductionComponent {
 const theme = inject(ThemeService);
 
 theme.setMode('${this.theme.mode()}');
-theme.setPrimary('${this.theme.primary()}');
+theme.setPrimary(${primaryCode(this.theme.primary())});
 theme.setSurface('${this.theme.surface()}');`,
   );
 

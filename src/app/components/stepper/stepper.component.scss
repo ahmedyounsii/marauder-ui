@@ -5,10 +5,10 @@
   --m-stepper-marker-font-size: 12px;
   --m-stepper-marker-radius: 50%;
   --m-stepper-marker-background: var(--m-surface-0);
-  --m-stepper-marker-color: var(--m-surface-500);
+  --m-stepper-marker-color: var(--m-surface-600);
   --m-stepper-marker-border-color: var(--m-surface-300);
-  --m-stepper-current-color: var(--m-primary-500);
-  --m-stepper-done-color: var(--m-primary-500);
+  --m-stepper-current-color: var(--m-primary-text-color);
+  --m-stepper-done-color: var(--m-primary-color);
   --m-stepper-line-size: 2px;
   --m-stepper-line-color: var(--m-surface-200);
   --m-stepper-label-font-size: 14px;
@@ -16,8 +16,8 @@
   --m-stepper-label-color: var(--m-surface-600);
   --m-stepper-current-label-color: var(--m-surface-800);
   --m-stepper-description-font-size: 12px;
-  --m-stepper-description-color: var(--m-surface-500);
-  --m-stepper-focus-color: var(--m-primary-500);
+  --m-stepper-description-color: var(--m-surface-600);
+  --m-stepper-focus-color: var(--m-primary-color);
   --m-stepper-content-padding: 20px 0 0;
   --m-stepper-content-font-size: 14px;
   --m-stepper-content-color: var(--m-surface-600);

@@ -34,7 +34,7 @@ export function addMonths(date: Date, months: number): Date {
   return new Date(last.getFullYear(), last.getMonth(), Math.min(date.getDate(), last.getDate()));
 }
 
-export type DatePart = 'day' | 'month' | 'year';
+export type DatePart = 'day' | 'month' | 'year' | 'hour' | 'minute';
 // separators: the text after each part but the last
 export type DatePattern = { parts: DatePart[]; separators: string[] };
 
@@ -79,6 +79,14 @@ export function rangePattern({ parts, separators }: DatePattern): DatePattern {
   };
 }
 
+// A date and its time, in 24 hours: "29/12/2026 14:30"
+export function dateTimePattern({ parts, separators }: DatePattern): DatePattern {
+  return {
+    parts: [...parts, 'hour', 'minute'],
+    separators: [...separators, ' ', ':'],
+  };
+}
+
 const join = (values: string[], separators: string[]) =>
   values.map((value, i) => (i ? separators[i - 1] : '') + value).join('');
 
@@ -86,9 +94,35 @@ const join = (values: string[], separators: string[]) =>
 export function formatDays(days: readonly Date[], { parts, separators }: DatePattern): string {
   const values = days.flatMap((date, i) => {
     const [year, month, day] = isoDay(date).split('-');
-    return parts.slice(i * 3, i * 3 + 3).map((part) => ({ day, month, year })[part]);
+    const texts: Partial<Record<DatePart, string>> = { day, month, year };
+    return parts.slice(i * 3, i * 3 + 3).map((part) => texts[part] ?? '');
   });
   return join(values, separators);
+}
+
+const two = (n: number) => String(n).padStart(2, '0');
+
+// "14:30"
+export function isoTime(date: Date): string {
+  return `${two(date.getHours())}:${two(date.getMinutes())}`;
+}
+
+// A date with its time, for a dateTimePattern
+export function formatDateTime(date: Date, pattern: DatePattern): string {
+  return `${formatDays([date], pattern)}${pattern.separators[2]}${isoTime(date)}`;
+}
+
+// The complete date and time of a text, or null. short: "5/3/26" (midnight) and "5/3/26 9" too
+export function parseDateTime(text: string, pattern: DatePattern, short = false): Date | null {
+  const values = text.split(/\D+/).filter(Boolean);
+  const [hour, minute = short ? '0' : undefined] = values.slice(3);
+  const date = { parts: pattern.parts.slice(0, 3), separators: pattern.separators.slice(0, 2) };
+  const day = parseDays(values.slice(0, 3).join('/'), date, short)?.[0];
+  if (!day || values.length > 5) return null;
+  if (hour === undefined) return short ? day : null;
+  if (minute === undefined || (!short && (hour.length < 2 || minute.length < 2))) return null;
+  if (+hour > 23 || +minute > 59) return null;
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate(), +hour, +minute);
 }
 
 const sizeOf = (part: DatePart) => (part === 'year' ? 4 : 2);

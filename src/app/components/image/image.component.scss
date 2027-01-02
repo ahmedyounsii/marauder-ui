@@ -1,0 +1,67 @@
+// Defaults of the variables. :where() keeps them weak: any rule on m-image overrides them
+:where(:host) {
+  --m-image-radius: var(--m-card-radius);
+  --m-image-fit: cover;
+  --m-image-overlay-background: rgba(0, 0, 0, 0.45);
+  --m-image-overlay-color: #fff;
+  --m-image-overlay-icon-size: 22px;
+  --m-image-missing-background: var(--m-surface-100);
+  --m-image-missing-color: var(--m-surface-600);
+  --m-image-focus-color: var(--m-primary-color);
+}
+
+:host {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--m-image-radius);
+  line-height: 0;
+}
+
+img {
+  max-width: 100%;
+  object-fit: var(--m-image-fit);
+}
+
+// Over the whole image
+.open {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: inherit;
+  background: var(--m-image-overlay-background);
+  color: var(--m-image-overlay-color);
+  opacity: 0;
+  transition: opacity 0.15s;
+  cursor: zoom-in;
+
+  i {
+    font-size: var(--m-image-overlay-icon-size);
+  }
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--m-image-focus-color);
+    outline-offset: -3px;
+  }
+}
+
+.missing {
+  display: inline-grid;
+  place-items: center;
+  min-width: 80px;
+  min-height: 80px;
+  background: var(--m-image-missing-background);
+  color: var(--m-image-missing-color);
+
+  i {
+    font-size: 24px;
+  }
+}

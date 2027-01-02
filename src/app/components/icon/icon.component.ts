@@ -32,7 +32,7 @@ export type IconSize = 'xs' | 'sm' | 'md' | 'lg';
       --m-icon-size: 36px;
       --m-icon-font-size: 20px;
       --m-icon-radius: 0px;
-      --m-icon-color: var(--m-primary-500);
+      --m-icon-color: var(--m-primary-text-color);
       --m-icon-background: color-mix(in srgb, var(--m-icon-color) 14%, transparent);
     }
 
@@ -60,19 +60,19 @@ export type IconSize = 'xs' | 'sm' | 'md' | 'lg';
 
     /* Severities (primary: above) */
     :where(:host(.icon-secondary)) {
-      --m-icon-color: var(--m-surface-500);
+      --m-icon-color: var(--m-surface-600);
     }
     :where(:host(.icon-success)) {
-      --m-icon-color: var(--m-green-500);
+      --m-icon-color: var(--m-success-text-color);
     }
     :where(:host(.icon-info)) {
-      --m-icon-color: var(--m-blue-500);
+      --m-icon-color: var(--m-info-text-color);
     }
     :where(:host(.icon-warn)) {
-      --m-icon-color: var(--m-orange-500);
+      --m-icon-color: var(--m-warn-text-color);
     }
     :where(:host(.icon-danger)) {
-      --m-icon-color: var(--m-red-500);
+      --m-icon-color: var(--m-danger-text-color);
     }
 
     :host {

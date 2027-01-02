@@ -35,6 +35,14 @@ for (const item of queue) {
         allowedHosts: ['localhost'],
       },
     );
+    // The brand color is in the page, and not in the ones of the other requests
+    const color = item.theme?.primary;
+    if (
+      color
+        ? !html.includes(`--m-primary-palette-500:${color};`)
+        : html.includes('m-primary-custom')
+    )
+      errors.push(color ? `The shades of ${color} are missing` : 'Has the color of another page');
     if (!errors.length) pages.push({ item, html });
   } catch (error) {
     errors.push(error?.stack ?? error);

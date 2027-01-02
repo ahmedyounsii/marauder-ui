@@ -5,13 +5,14 @@ import { GLOBALS_UPDATED, SET_GLOBALS, UPDATE_GLOBALS } from 'storybook/internal
 import { addons } from 'storybook/preview-api';
 import { Language, LanguageService, provideUi } from '../src/app/services/language.service';
 import { ThemeMode, ThemeService } from '../src/app/services/theme.service';
+import { applyPrimary, parsePrimary } from '../src/app/themes/brand-color';
 import {
   DEFAULT_PRIMARY_COLOR,
   DEFAULT_SURFACE_COLOR,
   PRIMARY_COLORS,
-  type PrimaryColor,
   SURFACE_COLORS,
   type SurfaceColor,
+  type ThemePrimary,
 } from '../src/app/themes/palettes';
 import '../src/app/themes/marauder-icons/marauder-icons.css';
 import '../src/app/themes/montserrat/montserrat.css';
@@ -22,7 +23,7 @@ import { createTheme, type Globals, systemDark } from './theme';
 const language = signal<Language>('en');
 
 // Theme picked in the toolbar
-type Theme = { mode: ThemeMode; primary: PrimaryColor; surface: SurfaceColor };
+type Theme = { mode: ThemeMode; primary: ThemePrimary; surface: SurfaceColor };
 const theme = signal<Theme>(
   { mode: 'light', primary: DEFAULT_PRIMARY_COLOR, surface: DEFAULT_SURFACE_COLOR },
   {
@@ -165,7 +166,7 @@ const preview: Preview = {
           ? matchMedia('(prefers-color-scheme: dark)').matches
           : globals['mode'] === 'dark';
       root.classList.toggle('m-dark', dark);
-      root.setAttribute('data-primary', globals['primary']);
+      applyPrimary(document, parsePrimary(globals['primary']) ?? DEFAULT_PRIMARY_COLOR);
       root.setAttribute('data-surface', globals['surface']);
       language.set(globals['language']);
       theme.set({

@@ -4,6 +4,45 @@ What changes for the apps that use `marauder-ui`. The versions follow [Semantic 
 
 ## Unreleased
 
+### Breaking
+
+- `ThemeService.primary()` is a `ThemePrimary`: a `PrimaryColor`, or the brand color of the app. Only the types of an app that stores it as a `PrimaryColor` change.
+- Colors: the filled elements, the links and the selected texts are darker in light mode, to be readable (see **Changed**). `--m-primary-color` is no longer always `--m-primary-500`: use `--m-primary-500` for the bright shade.
+
+### Added
+
+- Brand color: `provideUi({ theme: { primary: '#7c3aed' } })` and `ThemeService.setPrimary('#7c3aed')` make every shade from one color, or take your own shades. `theme` also sets the default `surface` and `mode`.
+- The documentation lists the CSS variables of every component, with a search.
+- Editable table: an asterisk in the header of the required columns.
+- Table: `requiredFields` puts that asterisk on the columns given, and `--m-table-required-color` sets its color.
+- New components:
+  - Forms: `m-tree-select`, `m-cascade-select` and `m-input-chips`.
+  - Data: `m-tree-table`, `m-image`, `m-image-viewer` and `m-gallery`.
+  - Navigation and actions: `m-command-palette` and `m-speed-dial`.
+  - Charts: `m-bar-chart`, `m-line-chart` and `m-pie-chart`, drawn in SVG without another library. Each one takes a single `config`, and `--m-chart-color-1` to `8` are their colors.
+  - Display: `m-screen-display`, widgets in rows of 12 columns. Its "Modify" button opens a dialog to move them by drag and drop, and to change their width and the rows. `[(layout)]` is what to save, and `[breakpoints]` sets the widths of each row.
+- Table and editable table:
+  - `exportCsv()` and `exportExcel()` download the rows, without another library.
+  - `groupBy` puts the rows together, with `[(collapsedGroups)]` and `mTableGroup` for their title.
+  - `total` in a column adds it up at the bottom, and `groupTotals` under each group.
+  - `columnChooser` and `[(hiddenColumns)]` show and hide the columns.
+  - `stateKey` keeps the sort, the filters, the rows per page and the columns after a reload.
+- Select: `optionGroup` groups the options, and `virtualScroll` is for the long lists.
+- Tree: `filter` searches in the nodes, and `reorderable` moves them by drag and drop or with Alt and the arrows.
+- Datepicker: `showTime` adds the time to the date, and `multiple` picks several dates.
+- File upload: `url` or `uploader` sends the files, with their progress, a cancel and a retry.
+- Dynamic form: `hideRequiredError` leaves the message of an empty required field to the screen readers.
+
+### Changed
+
+- Contrast: the texts of the components reach 4.5:1 (WCAG AA), in light and dark mode.
+  - Light mode: the filled elements take a darker shade under a white text. Orange and yellow stay bright, with a dark text.
+  - Dark mode: the filled buttons and badges of the statuses have a dark text instead of a white one.
+  - Placeholders, hints and other muted texts take `--m-surface-600` instead of `--m-surface-500`.
+  - New tokens: `--m-primary-text-color` for a text in the primary color, and `--m-success-*`, `--m-info-*`, `--m-warn-*` and `--m-danger-*` for the statuses. `text-primary` uses the first one.
+- Dialog: a long text without a control scrolls with the keyboard.
+- Editable table: an empty required field turns red, without the message under it.
+
 ## 0.2.0 - 2026-12-31
 
 ### Breaking

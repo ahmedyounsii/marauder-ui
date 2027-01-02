@@ -25,7 +25,7 @@
     var(--m-primary-500) 12%,
     var(--m-surface-0)
   );
-  --m-pick-list-focus-color: var(--m-primary-500);
+  --m-pick-list-focus-color: var(--m-primary-color);
 
   /* Where the dragged items would drop */
   --m-pick-list-placeholder-border: 1px dashed var(--m-surface-200);

@@ -1,0 +1,113 @@
+<dialog
+  #dialog
+  class="dialog"
+  [attr.aria-label]="'image.preview' | mTranslate"
+  (cancel)="onCancel($event)"
+  (close)="open.set(false)"
+  (keydown)="onKeydown($event)"
+>
+  @if (open() && image(); as current) {
+    <div class="bar">
+      <span class="count" aria-live="polite">
+        @if (images().length > 1) {
+          <span aria-hidden="true">{{ index() + 1 }} / {{ images().length }}</span>
+          <span class="visually-hidden"
+            >{{ 'image.thumbnail' | mTranslate: { index: index() + 1, total: images().length } }},
+            {{ current.alt }}</span
+          >
+        }
+      </span>
+      <button
+        type="button"
+        [attr.aria-label]="'image.zoomOut' | mTranslate"
+        [title]="'image.zoomOut' | mTranslate"
+        [attr.aria-disabled]="!canZoomOut() || null"
+        (click)="zoomOut()"
+      >
+        <i class="mi mi-search-1-zoom-out" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        [attr.aria-label]="'image.zoomIn' | mTranslate"
+        [title]="'image.zoomIn' | mTranslate"
+        [attr.aria-disabled]="!canZoomIn() || null"
+        (click)="zoomIn()"
+      >
+        <i class="mi mi-search-1-zoom-in" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        [attr.aria-label]="'image.rotateLeft' | mTranslate"
+        [title]="'image.rotateLeft' | mTranslate"
+        (click)="turn(-90)"
+      >
+        <i class="mi mi-undo-1" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        [attr.aria-label]="'image.rotateRight' | mTranslate"
+        [title]="'image.rotateRight' | mTranslate"
+        (click)="turn(90)"
+      >
+        <i class="mi mi-redo-1" aria-hidden="true"></i>
+      </button>
+      @if (downloadable()) {
+        <a
+          download
+          target="_blank"
+          rel="noopener"
+          [href]="current.src"
+          [attr.aria-label]="'image.download' | mTranslate"
+          [title]="'image.download' | mTranslate"
+        >
+          <i class="mi mi-download-1" aria-hidden="true"></i>
+        </a>
+      }
+      <button
+        type="button"
+        class="close"
+        autofocus
+        [attr.aria-label]="'common.close' | mTranslate"
+        [title]="'common.close' | mTranslate"
+        (click)="close()"
+      >
+        <i class="mi mi-close" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="stage" (click)="onStageClick($event)" (wheel)="onWheel($event)">
+      <img
+        draggable="false"
+        [class.zoomed]="look().zoom > 1"
+        [src]="current.src"
+        [alt]="current.alt"
+        [style.transform]="transform()"
+        (dblclick)="onDoubleClick()"
+        (pointerdown)="onPointerDown($event)"
+        (pointermove)="onPointerMove($event)"
+        (pointerup)="onPointerUp()"
+        (pointercancel)="onPointerUp()"
+      />
+    </div>
+    @if (images().length > 1) {
+      <button
+        type="button"
+        class="nav previous"
+        [attr.aria-label]="'image.previous' | mTranslate"
+        (click)="go(-1)"
+      >
+        <i class="mi mi-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        class="nav next"
+        [attr.aria-label]="'image.next' | mTranslate"
+        (click)="go(1)"
+      >
+        <i class="mi mi-chevron-right" aria-hidden="true"></i>
+      </button>
+    }
+    @if (current.caption) {
+      <p class="caption">{{ current.caption }}</p>
+    }
+  }
+</dialog>

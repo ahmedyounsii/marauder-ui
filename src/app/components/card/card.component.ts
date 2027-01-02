@@ -37,7 +37,7 @@ import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@ang
       --m-card-title-font-weight: 600;
       --m-card-title-color: var(--m-surface-800);
       --m-card-subtitle-font-size: 13px;
-      --m-card-subtitle-color: var(--m-surface-500);
+      --m-card-subtitle-color: var(--m-surface-600);
       --m-card-content-font-size: 14px;
       --m-card-content-color: var(--m-surface-600);
       --m-card-media-height: auto;
