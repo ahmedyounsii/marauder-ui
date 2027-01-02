@@ -1,3 +1,21 @@
 {
-  "theme-utilities color-contrast": "Element has insufficient color contrast of 2.47 (foreground color: #10b981, background color: #fcfcfc, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+  "actions-button color-contrast": "Element has insufficient color contrast of 2.53 (foreground color: #ffffff, background color: #10b981, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "display-card color-contrast": "Element has insufficient color contrast of 2.53 (foreground color: #ffffff, background color: #10b981, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "display-carousel color-contrast": "Element has insufficient color contrast of 2.53 (foreground color: #ffffff, background color: #10b981, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "display-navtabs color-contrast": "Element has insufficient color contrast of 3.67 (foreground color: #059669, background color: #fcfcfc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "display-tag color-contrast": "Element has insufficient color contrast of 2.53 (foreground color: #ffffff, background color: #10b981, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "display-tree color-contrast": "Element has insufficient color contrast of 3.28 (foreground color: #059669, background color: #e0f4ed, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "feedback-empty color-contrast": "Element has insufficient color contrast of 2.53 (foreground color: #ffffff, background color: #10b981, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "forms-dynamicform color-contrast": "Element has insufficient color contrast of 2.53 (foreground color: #ffffff, background color: #10b981, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "forms-fileupload color-contrast": "Element has insufficient color contrast of 3.61 (foreground color: #059669, background color: #fafafa, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "forms-selectbutton color-contrast": "Element has insufficient color contrast of 3.42 (foreground color: #059669, background color: #f4f4f5, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "introduction color-contrast": "Element has insufficient color contrast of 2.53 (foreground color: #ffffff, background color: #10b981, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "navigation-stepper color-contrast": "Element has insufficient color contrast of 2.53 (foreground color: #ffffff, background color: #10b981, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "overlays-bottomdrawer color-contrast": "Element has insufficient color contrast of 2.53 (foreground color: #ffffff, background color: #10b981, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "overlays-confirmdialog color-contrast": "Element has insufficient color contrast of 2.53 (foreground color: #ffffff, background color: #10b981, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "overlays-dialog color-contrast": "Element has insufficient color contrast of 2.53 (foreground color: #ffffff, background color: #10b981, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "overlays-drawer color-contrast": "Element has insufficient color contrast of 2.53 (foreground color: #ffffff, background color: #10b981, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "overlays-tooltip color-contrast": "Element has insufficient color contrast of 2.53 (foreground color: #ffffff, background color: #10b981, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "theme-theme-panel color-contrast": "Element has insufficient color contrast of 3.42 (foreground color: #059669, background color: #f4f4f5, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+  "theme-utilities color-contrast": "Element has insufficient color contrast of 3.67 (foreground color: #059669, background color: #fcfcfc, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
 }

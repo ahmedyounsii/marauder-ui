@@ -1,7 +1,7 @@
 import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ThemePanelComponent } from '../components/theme-panel/theme-panel.component';
-import { contrast, createShades } from '../themes/brand-color';
+import { createShades } from '../themes/brand-color';
 import { find, findAll } from '../../testing/render';
 import { provideUi } from './language.service';
 import { ThemeService } from './theme.service';
@@ -85,17 +85,16 @@ describe('ThemeService', () => {
     expect(color('primary-active-color')).toBe(rgb(shades[700]));
   });
 
-  it('keeps the text readable on every state of a light color, in both modes', () => {
+  it('keeps a white text on a light color too, and darkens the hover, in both modes', () => {
     const service = start({ primary: '#22c55e' });
     const shades = createShades('#22c55e');
     for (const mode of ['light', 'dark'] as const) {
       service.setMode(mode);
       TestBed.tick();
-      expect(color('primary-contrast-color')).toBe('rgb(0, 0, 0)');
-      expect(color('primary-hover-color')).toBe(rgb(shades[400]));
-      expect(color('primary-active-color')).toBe(rgb(shades[300]));
+      expect(color('primary-contrast-color')).toBe('rgb(255, 255, 255)');
+      expect(color('primary-hover-color')).toBe(rgb(shades[600]));
+      expect(color('primary-active-color')).toBe(rgb(shades[700]));
     }
-    expect(contrast('#000000', shades[400])).toBeGreaterThan(4.5);
   });
 
   it('takes the shades of the app and a built-in palette', () => {

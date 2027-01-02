@@ -1,6 +1,6 @@
 /* Text color classes, following the selected palettes and the dark mode:
    text-<shade> = --m-surface-<shade>, text-primary-<shade> = --m-primary-<shade>,
-   text-primary = --m-primary-text-color (readable on the page and on a tint). */
+   text-primary = --m-primary-text-color. */
 $shades: 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950;
 
 // !important: a utility class wins over the component's own styles

@@ -120,7 +120,7 @@ export const Surface: StoryObj = {
   }),
 };
 
-/** Pick the color of your brand: `provideUi({ theme: { primary: '#7c3aed' } })`, or `ThemeService.setPrimary('#7c3aed')` at runtime. It is the shade 500, the others are made from it, and the texts on it are black or white, whichever can be read. */
+/** Pick the color of your brand: `provideUi({ theme: { primary: '#7c3aed' } })`, or `ThemeService.setPrimary('#7c3aed')` at runtime. It is the shade 500, the others are made from it, and the texts on it are white. */
 export const BrandColor: StoryObj = {
   render: () => ({
     template: '<story-brand-color />',

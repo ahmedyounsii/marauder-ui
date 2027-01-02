@@ -8,8 +8,7 @@ import type { StorybookConfig } from '@storybook/angular-vite';
 const colors = () =>
   readFileSync(new URL('../src/app/themes/colors.scss', import.meta.url), 'utf8');
 
-// Selected story: same colors as a primary button (Storybook always writes it in white,
-// which can't be read on yellow)
+// Selected story: same colors as a primary button
 const selectedStory = `
   .sidebar-container [data-selected='true'],
   .sidebar-container [data-selected='true'] svg {

@@ -118,7 +118,7 @@ export function contrast(one: string, other: string): number {
   return light / dark;
 }
 
-// Text on the color: white when it can be read (4.5:1), or else black, which then always can
+// Check mark on the color, in the theme panel: white when it can be read (4.5:1), or else black, which then always can
 export const contrastColor = (hex: string) =>
   contrast('#ffffff', hex) >= 4.5 ? '#ffffff' : '#000000';
 
@@ -170,21 +170,19 @@ function textShade(shades: PrimaryShades, dark: boolean) {
 }
 
 // Same as a palette of colors.scss: reversed in dark mode, 500 stays.
-// Filled elements get darker on hover under a white text and lighter under a black one, so that it
-// stays readable. 600 and 700 do it in one of the modes, 400 and 300 in the other
+// The text on the filled elements is always white, and they get darker on hover under it: 600 and 700
+// do it in light mode, 400 and 300 in dark mode
 export function primaryCss(shades: PrimaryShades): string {
-  const text = contrastColor(shades[500]);
   const block = (dark: boolean) => {
     const values: string[] = PRIMARY_SHADES.map(
       (shade) => `--m-primary-palette-${shade}:${shades[dark ? reversed(shade) : shade]}`,
     );
-    const reverse = dark === (text === '#ffffff');
     values.push(
       '--m-primary-color:var(--m-primary-500)',
       `--m-primary-text-color:var(--m-primary-${textShade(shades, dark)})`,
-      `--m-primary-hover-color:var(--m-primary-${reverse ? 400 : 600})`,
-      `--m-primary-active-color:var(--m-primary-${reverse ? 300 : 700})`,
-      `--m-primary-contrast-color:${text}`,
+      `--m-primary-hover-color:var(--m-primary-${dark ? 400 : 600})`,
+      `--m-primary-active-color:var(--m-primary-${dark ? 300 : 700})`,
+      '--m-primary-contrast-color:#ffffff',
     );
     return `{${values.join(';')}}`;
   };

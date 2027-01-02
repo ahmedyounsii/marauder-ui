@@ -1,7 +1,8 @@
 import { applyPrimary } from './brand-color';
 import { PRIMARY_COLORS, SURFACE_COLORS, ThemePrimary } from './palettes';
 
-// The tokens of colors.scss, as the browser computes them: WCAG AA (4.5:1) with every palette
+// The tokens of colors.scss, as the browser computes them: WCAG AA (4.5:1) for the statuses, the
+// muted texts and the texts in a brand color. Not for the text on the primary color: always white
 
 const root = document.documentElement;
 const BRANDS = ['#7c3aed', '#22c55e', '#eab308', '#0b1020', '#fde68a', '#808080', '#ff0000'];
@@ -89,19 +90,33 @@ describe('contrast of the color tokens', () => {
     }
   });
 
-  it('reads the primary color, with every palette', () => {
-    expect(
-      unreadable(PRIMARY_COLORS, () => ({
-        ...filled('primary'),
-        ...texts('primary', 'primary-500'),
-      })),
-    ).toEqual([]);
+  it('has the same primary tokens with every palette, in both modes', () => {
+    for (const mode of MODES) {
+      root.classList.toggle('m-dark', mode === 'dark');
+      for (const primary of PRIMARY_COLORS) {
+        applyPrimary(document, primary);
+        const theme = `${mode} ${primary}`;
+        expect(token('primary-hover-color'), theme).toEqual(token('primary-600'));
+        expect(token('primary-active-color'), theme).toEqual(token('primary-700'));
+        expect(token('primary-contrast-color'), theme).toEqual([1, 1, 1]);
+        expect(token('primary-text-color'), theme).toEqual(token('primary-600'));
+      }
+    }
   });
 
-  it('reads a brand color', () => {
+  it('has a white text on every brand color', () => {
+    for (const mode of MODES) {
+      root.classList.toggle('m-dark', mode === 'dark');
+      for (const brand of BRANDS) {
+        applyPrimary(document, brand);
+        expect(token('primary-contrast-color'), `${mode} ${brand}`).toEqual([1, 1, 1]);
+      }
+    }
+  });
+
+  it('reads a text in a brand color', () => {
     expect(
       unreadable(BRANDS, () => ({
-        'text on primary': [token('primary-contrast-color'), token('primary-color')],
         'primary text on the page': [token('primary-text-color'), token('surface-0')],
         'primary text on gray': [token('primary-text-color'), token('surface-100')],
       })),

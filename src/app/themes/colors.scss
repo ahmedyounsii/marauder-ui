@@ -15,7 +15,7 @@
         and the texts on them
       - --m-primary-text-color: texts in the primary color, on the page or on a tint
       - --m-success-*, --m-info-*, --m-warn-*, --m-danger-*: the same five for the statuses
-      themes/contrast.spec.ts checks that they can be read (4.5:1) with every palette
+      themes/contrast.spec.ts checks that the statuses can be read (4.5:1)
 
    Plain CSS: styles.scss imports this file with url(), so it is not compiled by Sass.
    Palette values: Tailwind / Aura palettes, plus the app's own surfaces (soho to blush). */
@@ -1103,14 +1103,12 @@
   --m-surface-900: var(--m-surface-palette-900);
   --m-surface-950: var(--m-surface-palette-950);
 
-  /* Filled elements. The color is always 500, with every palette and in both modes: only set it here.
-     White can't be read on 500: the text is dark, and they get lighter under it */
+  /* The same with every palette and in both modes: only set them here */
   --m-primary-color: var(--m-primary-500);
-  --m-primary-hover-color: var(--m-primary-400);
-  --m-primary-active-color: var(--m-primary-300);
-  --m-primary-contrast-color: #09090b;
-  /* Darker than the filled elements: it is read on the page, tints and gray backgrounds */
-  --m-primary-text-color: color-mix(in srgb, var(--m-primary-700), var(--m-primary-800));
+  --m-primary-hover-color: var(--m-primary-600);
+  --m-primary-active-color: var(--m-primary-700);
+  --m-primary-contrast-color: #ffffff;
+  --m-primary-text-color: var(--m-primary-600);
 
   --m-success-color: var(--m-green-700);
   --m-success-hover-color: var(--m-green-800);
@@ -1138,23 +1136,9 @@
   --m-danger-text-color: var(--m-red-700);
 }
 
-/* :where() keeps these as weak as :root, so that an app can still set the tokens there */
-:root:where([data-primary='blue'], [data-primary='violet'], [data-primary='rose']) {
-  --m-primary-text-color: var(--m-primary-700);
-}
-
-:root:where([data-primary='orange']) {
-  --m-primary-contrast-color: #431407;
-  --m-primary-text-color: var(--m-primary-800);
-}
-
-/* Dark: the text on the filled elements is as dark as the page. The shades are reversed: 600 is lighter */
+/* Statuses in dark mode: the text on the filled elements is as dark as the page. The shades are
+   reversed: 600 is lighter. :where() keeps this as weak as :root, so that an app can still set the tokens there */
 :root:where(.m-dark) {
-  --m-primary-hover-color: var(--m-primary-600);
-  --m-primary-active-color: var(--m-primary-700);
-  --m-primary-contrast-color: var(--m-surface-0);
-  --m-primary-text-color: var(--m-primary-600);
-
   --m-success-color: var(--m-green-500);
   --m-success-hover-color: var(--m-green-600);
   --m-success-active-color: var(--m-green-700);
@@ -1178,15 +1162,4 @@
   --m-danger-active-color: var(--m-red-700);
   --m-danger-contrast-color: var(--m-surface-0);
   --m-danger-text-color: var(--m-red-600);
-}
-
-/* White can't be read on yellow: dark texts and icons, in both modes, and no dark shade under them */
-:root:where([data-primary='yellow']) {
-  --m-primary-hover-color: var(--m-primary-600);
-  --m-primary-active-color: var(--m-primary-600);
-  --m-primary-contrast-color: #422006;
-}
-
-:root:where([data-primary='yellow']:not(.m-dark)) {
-  --m-primary-text-color: var(--m-primary-800);
 }
